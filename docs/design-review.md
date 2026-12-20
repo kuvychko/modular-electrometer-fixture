@@ -24,7 +24,7 @@ The 1550H lid has six M3.5 × 12 screws: one at each corner, on a 206 × 130 mm 
 
 ### Length budget
 The lid's inner retainer rib has an outline of 209.76 × 133.76 mm with 1.51 mm walls, which leaves about 206.7 mm of clear length. Everything mounted on the lid, including connector bodies and nuts, has to fit inside the rib. A first paper budget of 28 / 20 / 100 / 32 / 30 mm came to 210 mm, which looked about 3 mm over. Two physical test fits settled this. On the casting floor ([photo](images/enclosure-fit.jpg)) and laid on the lid with calipers for scale ([photo](images/lid-layout.jpg)), the PTFE plate and terminal block fit with about 30 mm clear at each end inside the rib. The chosen positions are:
-- PTFE plate at X = −70 … +30, on an FR-4 plane at −77 … +33
+- PTFE plate (102 × 102 as received) at X = −71 … +31, on an FR-4 plane at −77 … +33
 - terminal block at +40 … +72
 - triax at −88, with the chassis link screw beside it at −88
 - the four excitation connectors (three bananas and the isolated BNC) in one row at +88, mounted on the lid
@@ -49,10 +49,19 @@ The bushing centers land about 62 mm either side of the width center line, about
 With the fixture on 80 mm rails, the screws are driven from underneath. Inboard rails leave all six heads outside the rails, so they can be reached from the side with a stubby driver. The CAD will add a driver-access envelope under each screw and check it for interference.
 
 ### Rail height and cable bend
-The rails are set at 80 mm. The mated triax plug is about 25 mm long, which leaves about 55 mm for the cable to turn from vertical to horizontal and leave along ±X. That is comfortable. The BNC and banana plugs keep a 50 mm allowance, which still leaves about 30 mm for their more flexible leads.
+The rails are set at 80 mm. The mated triax plug is about 25 mm long, which leaves about 55 mm for the cable to turn from vertical to horizontal and leave along ±X. That is comfortable. The mated BNC and banana plugs are about 20 mm, leaving about 60 mm for their more flexible leads.
 
-### Turret allocation
-The terminal block replaces the four aux turrets. The input turrets have moved onto the module's left edge, so the 16 Keystone 11306 turrets are allocated as 8 on the module and 8 spare. The 11306 bushing is 4.19 mm long, so it needs a blind hole in the 6.7 mm PTFE plate. Test the press fit in a PTFE coupon first, because PTFE creeps.
+### Rail construction
+Each rail is a Warren truss, 15 mm thick: an 11.4 mm top flange against the lid, a 5 mm bottom flange, solid end posts under the rubber pads, and 5 mm diagonals at about 60°. The triangular windows go through the thickness, with their corners rounded to 4 mm so the joints carry no sharp stress raisers. That leaves the rail about half open. It prints on its side (one 190 × 80 face on the bed), so every window is a vertical hole and nothing needs support. The first design hollowed the rail from below with open cells. It worked, but it looked solid from every side but the bottom and saved less material.
+
+Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long × 6 OD, in Ø5.6 holes) in the top flange, at X = −55, 0 and +55. They engage 7 mm of the 8 mm insert. M4 replaced the first choice of M3 heat-set inserts as the sturdier joint for something that carries the whole fixture. The screw heads sit on the lid under the FR-4, so fit the rails before the stack. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut.
+
+### Turret allocation and PTFE drilling
+The terminal block replaces the four aux turrets. The input turrets are on the module's left edge. The 16 Keystone 11306 turrets are allocated as 8 on the module, 1 in a test position on the plate's right edge, and 7 spare.
+
+The plate as received is 102 × 102 × 6.7 mm, and it is used at that size. The 11306 datasheet asks for a 0.136 in (3.45 mm) hole with a 60° entry chamfer to 0.160 in, for a Ø3.76 × 4.19 mm PTFE bushing: about 0.3 mm of interference. The holes go through the plate. The bushing fills the top 4.19 mm, and a through hole clears chips while drilling and lets a turret be pushed out from below.
+
+There is no PTFE coupon to test on. The plan therefore spends one real position on the test. The test hole is drilled to size first and fitted with a spare turret. Every other hole follows only once that fit is right. A printed jig locates 2 mm pilot holes at all 13 positions (9 turrets, 4 standoffs). The holes are then opened up in steps, using the pilot to centre each drill. The step sequence is in `hardware/mechanical/README.md`. A 3.5 mm drill is the expected final size. PTFE closes up slightly after drilling, so a 3.5 mm drill should leave a hole close to the datasheet's 3.45 mm. A #29 drill (0.136 in) is the alternative if 3.5 proves loose. No reamer is needed for 0.05 mm steps in a soft plastic. The 3.5 mm drill also gives clearance for the M3 standoff screws, so one drill finishes every hole.
 
 ### Arithmetic in the README
 All of the README's numbers check out:
@@ -65,6 +74,6 @@ All of the README's numbers check out:
 One addition: at 10 mV, a 100 µV source or thermoelectric offset is a 1 % error, so measure the applied voltage at the resistor with the source connected.
 
 ## Open items
-- Check whether the FR-4 is double-sided, and how the reverse face is connected (S2).
+- None for the base geometry. The FR-4 is single-sided (copper up, facing the PTFE), so there is no reverse face to connect.
 
 The measurements are complete enough to start the CAD (phase 2).

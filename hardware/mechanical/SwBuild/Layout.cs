@@ -1,0 +1,240 @@
+namespace SwBuild;
+
+/// <summary>
+/// Positions shared by every part, derived from params.json, plus the design rules that must hold.
+/// Fixture frame (see measurements.md): origin on the length mid-line at the far long wall, on the
+/// lid plate surface; +X toward the excitation end, +Y away from the viewer, +Z up into the shield.
+/// </summary>
+public sealed class Layout(Params p)
+{
+    public Params P { get; } = p;
+
+    /// <summary>Width center line: the cavity spans Y = 0 (far wall) to −InnerWidth.</summary>
+    public double Yc => -P.Casting.InnerWidth / 2;
+
+    // Z levels.
+    public double LidZ0 => -P.Lid.Plate;
+    public double Fr4Z0 => P.Fr4.Standoff;
+    public double Fr4Z1 => Fr4Z0 + P.Fr4.Thickness;
+    public double PtfeZ0 => Fr4Z1 + P.Ptfe.Standoff;
+    public double PtfeZ1 => PtfeZ0 + P.Ptfe.Thickness;
+    public double BlockZ0 => P.Block.BushingH;
+    public double BlockZ1 => BlockZ0 + P.Block.Thickness;
+    public double RailTop => LidZ0;
+    public double PadBottom => LidZ0 - P.Rails.Height;
+    public double RailBottom => PadBottom + P.Rails.PadH;
+    public double CastingInnerTop => P.Casting.Height - P.Casting.Floor;
+
+    public double RibInnerHalfLength => P.Lid.RibOuterLength / 2 - P.Lid.RibWall;
+    public double RibInnerHalfWidth => P.Lid.RibOuterWidth / 2 - P.Lid.RibWall;
+    public double PtfeCx => (P.Ptfe.X0 + P.Ptfe.X1) / 2;
+    public double BlockCx => (P.Block.X0 + P.Block.X1) / 2;
+
+    /// <summary>The six lid screws: corners plus mid-sides.</summary>
+    public IEnumerable<(double X, double Y)> LidScrews()
+    {
+        double hx = P.Screws.SpanX / 2, hy = P.Screws.SpanY / 2;
+        foreach (var x in new[] { -hx, 0, hx })
+            foreach (var s in new[] { -1, 1 })
+                yield return (x, Yc + s * hy);
+    }
+
+    public IEnumerable<(double X, double Y)> LowerStandoffs()
+    {
+        double i = P.Fr4.StandoffInset, hy = P.Fr4.Width / 2 - i;
+        foreach (var x in new[] { P.Fr4.X0 + i, P.Fr4.X1 - i })
+            foreach (var s in new[] { -1, 1 })
+                yield return (x, Yc + s * hy);
+    }
+
+    public IEnumerable<(double X, double Y)> UpperStandoffs()
+    {
+        double h = P.Ptfe.HolePattern / 2;
+        foreach (var sx in new[] { -1, 1 })
+            foreach (var sy in new[] { -1, 1 })
+                yield return (PtfeCx + sx * h, Yc + sy * h);
+    }
+
+    public IEnumerable<(double X, double Y)> BlockBushings()
+    {
+        double h = P.Block.Length / 2 - P.Block.BushingFromEnd;
+        yield return (BlockCx, Yc - h);
+        yield return (BlockCx, Yc + h);
+    }
+
+    public IEnumerable<(double X, double Y)> BlockPosts()
+    {
+        var b = P.Block;
+        double span = (b.Posts - 1) * b.Pitch;
+        foreach (var sx in new[] { -1, 1 })
+            for (int i = 0; i < b.Posts; i++)
+                yield return (BlockCx + sx * b.RowSpacing / 2, Yc - span / 2 + i * b.Pitch);
+    }
+
+    /// <summary>Rail-to-lid screws: heads on top of the lid, into inserts in the rails.</summary>
+    public IEnumerable<(double X, double Y)> RailScrews()
+    {
+        double ym = (P.Rails.YInner + P.Rails.YOuter) / 2;
+        foreach (var x in new[] { -55.0, 0, 55.0 })
+            foreach (var s in new[] { -1, 1 })
+                yield return (x, Yc + s * ym);
+    }
+
+    /// <summary>Excitation connectors across Y, listed from the far wall (largest Y) toward the viewer.</summary>
+    public IEnumerable<(string Name, double Y)> Excitation()
+    {
+        var e = P.Excitation;
+        double first = Yc + e.Pitch * (e.Order.Length - 1) / 2;
+        for (int i = 0; i < e.Order.Length; i++) yield return (e.Order[i], first - i * e.Pitch);
+    }
+
+    /// <summary>
+    /// Hardware that hangs below the lid where a rail might sit: (x, y, clearance diameter, depth).
+    /// The rails get a pocket wherever one of these lands on them.
+    /// </summary>
+    public IEnumerable<(double X, double Y, double D, double Depth)> UnderLidHardware()
+    {
+        var b = P.Block; var l = P.LinkScrew;
+        foreach (var (x, y) in BlockBushings()) yield return (x, y, b.ScrewHeadD, b.ScrewHeadH);
+        foreach (var (x, y) in LowerStandoffs()) yield return (x, y, P.Standoff.D, 2.0);   // nylon screw heads
+        yield return (l.X, l.Y, 6.4, 2.4);                                                  // M3 nut
+    }
+
+    public double RailY0(int side) => side < 0 ? Yc - P.Rails.YOuter : Yc + P.Rails.YInner;
+    public double RailY1(int side) => side < 0 ? Yc - P.Rails.YInner : Yc + P.Rails.YOuter;
+
+    public bool OnRail(double x, double y, double d)
+    {
+        var r = P.Rails;
+        if (x + d / 2 < r.X0 || x - d / 2 > r.X1) return false;
+        foreach (var s in new[] { -1, 1 })
+            if (y + d / 2 > RailY0(s) && y - d / 2 < RailY1(s)) return true;
+        return false;
+    }
+
+    /// <summary>Under-lid hardware that lands on a rail and needs a pocket in its top.</summary>
+    public IEnumerable<(double X, double Y, double D, double Depth)> RailPockets() =>
+        UnderLidHardware().Where(h => OnRail(h.X, h.Y, h.D));
+
+    /// <summary>End posts: solid full height under the rubber pads.</summary>
+    public double RailEndBand => 10 + P.Rails.PadD / 2 + 1;
+
+    /// <summary>Top flange depth: the insert hole plus a skin, so every insert sits in solid material.</summary>
+    public double RailTopFlange => P.Inserts.M4.Length + 1 + P.Rails.TopSkin;
+
+    /// <summary>
+    /// Triangular windows through each rail, as (X, Z) polygons: a Warren truss between the end posts
+    /// and the flanges, struts at about StrutAngle from horizontal and Strut wide. Each window is the
+    /// panel triangle shrunk about its incentre by half a strut, so every member (flange, post,
+    /// diagonal) comes out at its nominal width.
+    /// </summary>
+    public IEnumerable<(double X, double Z)[]> RailWindows()
+    {
+        var r = P.Rails; double d = r.Strut / 2;
+        double a = r.X0 + RailEndBand - d, b = r.X1 - RailEndBand + d;
+        double zt = RailTop - RailTopFlange + d, zb = RailBottom + r.BottomFlange - d;
+        double run = (zt - zb) / Math.Tan(r.StrutAngle * Math.PI / 180);
+        int m = Math.Max(2, (int)Math.Round((b - a) / run));
+        double X(int j) => a + j * (b - a) / m;
+        double Z(int j) => j % 2 == 0 ? zb : zt;   // even nodes on the bottom chord, odd on the top
+
+        var tris = new List<(double X, double Z)[]>
+        {
+            new[] { (a, zb), (a, zt), (X(1), zt) },                                   // left end
+            m % 2 == 0 ? new[] { (X(m - 1), zt), (b, zt), (b, zb) }                   // right end
+                       : new[] { (X(m - 1), zb), (b, zb), (b, zt) },
+        };
+        for (int j = 0; j + 2 <= m; j++) tris.Add(new[] { (X(j), Z(j)), (X(j + 2), Z(j)), (X(j + 1), Z(j + 1)) });
+        return tris.Select(t => Shrink(t, d));
+    }
+
+    static (double X, double Z)[] Shrink((double X, double Z)[] t, double d)
+    {
+        double L(int i, int j) => Math.Sqrt(Math.Pow(t[i].X - t[j].X, 2) + Math.Pow(t[i].Z - t[j].Z, 2));
+        double l0 = L(1, 2), l1 = L(0, 2), l2 = L(0, 1), per = l0 + l1 + l2;
+        double ix = (l0 * t[0].X + l1 * t[1].X + l2 * t[2].X) / per, iz = (l0 * t[0].Z + l1 * t[1].Z + l2 * t[2].Z) / per;
+        double area = Math.Abs((t[1].X - t[0].X) * (t[2].Z - t[0].Z) - (t[2].X - t[0].X) * (t[1].Z - t[0].Z)) / 2;
+        double k = (2 * area / per - d) / (2 * area / per);
+        return t.Select(p => (ix + (p.X - ix) * k, iz + (p.Z - iz) * k)).ToArray();
+    }
+
+    static double Inradius((double X, double Z)[] t)
+    {
+        double L(int i, int j) => Math.Sqrt(Math.Pow(t[i].X - t[j].X, 2) + Math.Pow(t[i].Z - t[j].Z, 2));
+        double area = Math.Abs((t[1].X - t[0].X) * (t[2].Z - t[0].Z) - (t[2].X - t[0].X) * (t[1].Z - t[0].Z)) / 2;
+        return 2 * area / (L(0, 1) + L(1, 2) + L(0, 2));
+    }
+
+    /// <summary>Fraction of the plain rail block the windows remove.</summary>
+    public double RailHollowFraction()
+    {
+        var r = P.Rails;
+        double area = RailWindows().Sum(t => Math.Abs((t[1].X - t[0].X) * (t[2].Z - t[0].Z) - (t[2].X - t[0].X) * (t[1].Z - t[0].Z)) / 2);
+        return area / ((r.X1 - r.X0) * (RailTop - RailBottom));
+    }
+
+    /// <summary>Turret holes in the PTFE plate (absolute X, Y): the module set plus the press-fit test hole.</summary>
+    public IEnumerable<(double X, double Y, bool Test)> TurretHoles() =>
+        P.ModuleTurrets.Select(t => (PtfeCx + t[0], Yc + t[1], false))
+            .Append((PtfeCx + P.TestTurret[0], Yc + P.TestTurret[1], true));
+
+    /// <summary>Design rules; fail early with the reason.</summary>
+    public void Check()
+    {
+        var p = P;
+        Require(p.Lid.Plate <= 3.18, $"lid plate {p.Lid.Plate} exceeds the BJ770 maximum panel thickness 3.18");
+        Require(p.Fr4.X0 >= -RibInnerHalfLength && p.Fr4.X1 <= RibInnerHalfLength, "FR-4 extends past the lid rib");
+        double bossInner = p.Screws.SpanY / 2 - p.Casting.BossD / 2;
+        Require(p.Fr4.Width / 2 + 1 <= bossInner, $"FR-4 half-width {p.Fr4.Width / 2} needs notches: mid-side bosses start at {bossInner:0.#}");
+        Require(p.Ptfe.X0 >= p.Fr4.X0 && p.Ptfe.X1 <= p.Fr4.X1 && p.Ptfe.Width <= p.Fr4.Width, "PTFE plate overhangs the FR-4");
+        Require(p.Block.Length <= p.Lid.RibOuterWidth, $"terminal block {p.Block.Length} is longer than the rib's outer width {p.Lid.RibOuterWidth}: the casting would hit it");
+        double bushEdge = p.Block.Length / 2 - p.Block.BushingFromEnd + p.Block.BushingD / 2;
+        Require(bushEdge <= RibInnerHalfWidth - 0.3, $"terminal block bushings ({bushEdge:0.##} from center) hit the rib (inner face at {RibInnerHalfWidth:0.##})");
+        Require(BlockZ0 - 0.35 > p.Lid.RibHeight, "terminal block tails do not clear the rib");
+        Require(p.Block.X0 > p.Ptfe.X1 && p.Block.X0 > p.Fr4.X1, "terminal block overlaps the FR-4 or PTFE plate");
+        Require(p.Triax.X + p.Triax.BodyD / 2 < p.Fr4.X0 - 1, "triax body reaches the FR-4 edge");
+        double exHalf = Math.Max(p.Banana.RingD, p.Bnc.NutD) / 2;
+        Require(p.Block.X1 < p.Excitation.X - exHalf - 1, "terminal block crowds the excitation connectors");
+        Require(Math.Abs(p.Triax.X) + p.Triax.NutD / 2 <= RibInnerHalfLength, "triax nut outside the rib");
+        Require(p.Excitation.X + exHalf <= RibInnerHalfLength, "excitation connectors outside the rib");
+        Require(p.Rails.YOuter + 2 <= p.Screws.SpanY / 2 - p.Screws.HeadD / 2, "rails cover the lid screw heads");
+        var rl = p.Rails; var m4 = p.Inserts.M4;
+        Require(rl.YOuter - rl.YInner >= m4.BossOd, "rail is narrower than the M4 insert boss");
+        Require(rl.TopSkin >= 1.2, "rail top skin under 1.2 mm is too thin to carry the lid");
+        double engage = rl.ScrewL - p.Lid.Plate;
+        Require(engage >= 0.8 * m4.Length && engage <= m4.Length + 0.8, $"M4 × {rl.ScrewL} rail screw engages {engage:0.#} mm of the {m4.Length} mm insert");
+        foreach (var (x, y) in RailScrews())
+            Require(!UnderLidHardware().Any(h => Math.Abs(h.X - x) < (h.D + m4.Hole) / 2 + 1 && Math.Abs(h.Y - y) < (h.D + m4.Hole) / 2 + 1),
+                $"rail insert at X {x} collides with a pocket");
+        foreach (var h in RailPockets())
+            Require(h.Depth + 0.5 < RailTopFlange - 1, "a rail pocket breaks through the top flange");
+        foreach (var w in RailWindows())
+            Require(Inradius(w) >= Math.Max(3, P.Rails.WindowRadius + 1), "a rail window is too small for its corner radius; lower strutAngle, strut or windowRadius");
+        foreach (var w in RailWindows()) Solid.RoundCorners(w.Select(q => (q.X, q.Z)).ToArray(), P.Rails.WindowRadius);   // throws if a corner arc does not fit
+        // PTFE plate: every hole inside the plate with an edge margin, and clear of the others.
+        var holes = TurretHoles().Select(t => (t.X, t.Y, D: p.Turret.FlangeD)).Concat(UpperStandoffs().Select(s => (s.X, s.Y, D: p.Standoff.D))).ToList();
+        foreach (var h in holes)
+        {
+            double margin = Math.Min(Math.Min(h.X - p.Ptfe.X0, p.Ptfe.X1 - h.X), p.Ptfe.Width / 2 - Math.Abs(h.Y - Yc)) - h.D / 2;
+            Require(margin >= 2, $"PTFE hole at ({h.X:0.#}, {h.Y:0.#}) is {margin:0.#} mm from the plate edge");
+            foreach (var o in holes)
+                if (o != h) Require(Math.Sqrt(Math.Pow(o.X - h.X, 2) + Math.Pow(o.Y - h.Y, 2)) >= (o.D + h.D) / 2 + 2, $"PTFE holes at ({h.X:0.#}, {h.Y:0.#}) and ({o.X:0.#}, {o.Y:0.#}) are too close");
+        }
+        var j = p.Jig;
+        Require(p.Turret.HoleD < p.Turret.BushingD, "turret hole must be smaller than the bushing for a press fit");
+        Require(j.Skirt < p.Ptfe.Thickness - 1, "jig skirt must be shorter than the plate so the clamp bears on the plate");
+        Require(holes.All(h => Math.Max(Math.Abs(h.X - PtfeCx), Math.Abs(h.Y - Yc)) - h.D / 2 >= j.Window / 2 + 3), "jig window reaches a guide hole");
+        double top = PtfeZ1 + p.Turret.FlangeH + p.Turret.PinH;
+        Require(top < CastingInnerTop - 10, $"module turrets ({top:0.#}) leave under 10 mm below the casting floor ({CastingInnerTop:0.#})");
+    }
+
+    static void Require(bool ok, string why)
+    {
+        if (!ok) throw new InvalidDataException("params.json: " + why);
+    }
+
+    public override string ToString() =>
+        $"  Yc {Yc:0.##}; FR-4 Z {Fr4Z0}…{Fr4Z1}; PTFE Z {PtfeZ0}…{PtfeZ1:0.##}; block Z {BlockZ0}…{BlockZ1}; rails Z {PadBottom}…{RailTop}\n" +
+        $"  excitation: {string.Join(", ", Excitation().Select(e => $"{e.Name}@Y{e.Y:0.##}"))}\n" +
+        $"  rails: {RailWindows().Count()} truss windows, {RailHollowFraction():P0} open; PTFE turret holes {TurretHoles().Count()} (incl. test)";
+}

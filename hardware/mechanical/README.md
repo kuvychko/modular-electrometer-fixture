@@ -1,0 +1,94 @@
+# Mechanical: Rev A review model
+
+A SOLIDWORKS generator (`SwBuild/`, C# over the COM API) builds the whole fixture from [`params.json`](params.json), whose values come from [`measurements.md`](measurements.md). It writes a review assembly with the casting lifted straight up off the base, and runs an interference check across every part, fastener and plug envelope. It also exports the printed parts: the two rails and a drilling jig for the PTFE plate.
+
+The model is for layout review, not for machining. Purchased parts (casting, connectors, terminal block) are simplified envelopes, and every feature is a prism: no draft or threads, and D-cut holes are modelled as round holes.
+
+| File | Contents |
+|---|---|
+| `out/fixture.step` | Assembled model, for anyone without SOLIDWORKS |
+| `out/fixture.png` | Closed, from the front right |
+| `out/fixture-exploded.png` | Casting lifted 150 mm |
+| `out/fixture-open.png` | Casting hidden |
+| `out/fixture-plan.png` | Plan view, casting hidden, triax on the left, far wall at the top |
+| `out/fixture-underside.png` | Rails, connector fronts and plug envelopes |
+| `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print on the side: one 190 × 80 face on the bed. The windows are then vertical holes, so no supports are needed |
+| `out/print/ptfe-drill-jig.*` | The PTFE drilling jig. Print top-face down (pocket up), no supports. Not part of the assembly |
+
+The PNGs render in greyscale. The colours show in SOLIDWORKS.
+
+## Colour key
+
+| Colour | Parts |
+|---|---|
+| Light aluminum | Lid (the base), terminal block bushings |
+| Translucent grey | Casting (the shield) |
+| Orange | PLA side rails |
+| Black | Rubber pads, black banana |
+| Cream | Nylon standoffs and screw heads |
+| Green | FR-4 laminate |
+| Copper | FR-4 copper plane (single-sided, facing up) |
+| White | PTFE module plate |
+| Pale gold | Keystone PTFE turrets on the module (8, plus the test position) |
+| Tan / brass | Terminal block plate / posts |
+| Dark steel | Lid screws, terminal block screws, rail screws, link-screw nut |
+| Purple | Triax bulkhead (HI / INNER / CHASSIS) |
+| Nickel | Isolated BNC (EXCITATION) |
+| Red, blue | BIAS and AUX bananas |
+| Bright green | Chassis link screw and solder lug |
+| Translucent cyan | Clearance envelopes: mated plugs and the first 70 mm of cable |
+
+## Rails
+
+Each rail is a Warren truss, 15 mm thick: an 11.4 mm top flange, a 5 mm bottom flange, solid end posts under the rubber pads, and 5 mm diagonals at about 60°. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut. The screw heads end up under the FR-4, so fit the rails before the stack.
+
+Suggested print settings: PLA, 4 perimeters, 30 % infill. Set the inserts square with a soldering iron or an insert press.
+
+## Drilling the PTFE plate
+
+The plate is 102 × 102 × 6.7 mm and gets 13 through holes. Nine take Keystone 11306 turrets: the 8 module positions and a test position at the middle of the right edge. Four take the M3 standoff screws.
+
+**The fit.** The 11306 datasheet asks for a 0.136 in (3.45 mm) hole with a 60° entry chamfer to 0.160 in (4.06 mm), for a Ø3.76 mm PTFE bushing. That is about 0.3 mm of interference. PTFE closes up slightly after it is drilled. A 3.5 mm drill is therefore the expected final size, and a #29 drill (0.136 in) is the alternative if 3.5 proves loose. A reamer is not worth buying for this. Individual 3.3, 3.4 and 3.5 mm HSS drills (or a #29) cost a few dollars each and cover every outcome.
+
+**The jig.** The jig is a printed cap that drops over the plate with 0.25 mm clearance. Its guide holes are printed 0.2 mm undersize, so first run a 2.0 mm drill through each one by hand. That sizes the guides to the drill. The notch in the skirt marks the HI (−X) edge. The plate is square, so mark that edge on the plate as soon as the pilots are in. The window in the middle shows that the plate is seated. The skirt is shorter than the plate, so a clamp on the jig presses the plate onto the backing board.
+
+**Steps.**
+
+1. Clamp the plate with the jig on top to a scrap wood or MDF backing board. The backing board stops the exit side from tearing.
+2. Drill all 13 pilots at 2.0 mm through the jig. Use a sharp HSS drill at about 1500–2500 rpm with light feed. Peck every 2–3 mm to clear the ribbons, and don't let it heat up. Remove the jig and mark the HI edge.
+3. Open the test hole (right edge, middle) in steps: 2.0 → 3.0 → 3.3. Each pilot centres the next drill. Wait a few minutes for the PTFE to recover. Then try drill shanks in the hole as plug gauges.
+4. Chamfer the entry lightly, about 4 mm across. A countersink or a 6 mm drill turned by hand both work.
+5. Press in a spare turret, straight, with the drill-press quill (spindle off) or a vise. Put a drilled block over the pin so the force goes onto the flange. A good fit takes a firm press, seats the flange flat, and won't turn or pull out under finger force.
+   - Won't start, or shaves the bushing: open the hole to 3.4, then 3.5, and retest each time with a fresh spare turret. There are 7 spares.
+   - Good: that drill is the final size.
+   - Loose: the next smaller drill is the final size, and the test position stays as a spare.
+6. Drill the 8 module turret holes in the same steps up to the final size, and chamfer each one.
+7. Open the 4 standoff holes to 3.5 mm (clearance for M3).
+8. Deburr, clean with isopropanol, and handle the plate with gloves from here on.
+
+If you only have half-millimetre drill steps (2.0, 3.0, 3.5), go straight from 3.0 to 3.5 at step 3. A 3.0 mm hole is far too tight for the 3.76 mm bushing.
+
+## Commands
+
+Requires SOLIDWORKS running (developed on 2027), with CommandManager turned off.
+
+- Validate the design rules (no SOLIDWORKS needed): `dotnet run --project hardware/mechanical/SwBuild -- check`
+- Build everything and leave the review assembly open: `dotnet run --project hardware/mechanical/SwBuild -- assembly`
+- Prove the interference check works: `dotnet run --project hardware/mechanical/SwBuild -- assembly --probe` (adds a deliberate overlap with the lid, which must be reported)
+
+Each run starts with a self-test that measures the extrude and cut direction flags on the Y and Z planes using scratch parts, and verifies them. It deletes native parts left over from earlier designs and ends by writing `out/sldprt/fixture.SLDASM`. Native files are git-ignored and regenerable.
+
+## Design rules enforced by `check`
+
+- Lid plate ≤ 3.18 mm (BJ770 maximum panel)
+- FR-4 inside the rib and clear of the mid-side bosses, so no notches are needed
+- PTFE plate within the FR-4. Every PTFE hole at least 2 mm from the edge and from its neighbours. Turret hole smaller than the bushing
+- Terminal block no longer than the rib's outer width, its bushings inside the rib, its tails above the rib
+- Triax body clear of the FR-4; terminal block clear of the excitation row; all lid connectors inside the rib
+- Rails:
+  - inboard of the lid screw heads, and at least as wide as the insert boss
+  - no insert under a pocket, and no pocket through the top flange
+  - the M4 screws engage at least 80 % of the insert
+  - every truss window large enough for its corner radius
+- Jig skirt shorter than the plate; jig window clear of every guide hole
+- At least 10 mm between the module turrets and the casting floor

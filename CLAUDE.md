@@ -25,13 +25,13 @@ This repository is public.
 | `docs/` | Design review, photos (`docs/images/`) |
 | `hardware/bom.csv` | Parts list with status and datasheet links |
 | `hardware/mechanical/measurements.md` | Caliper measurements. The source of CAD dimensions |
-| `hardware/mechanical/` | Phase 2: SolidWorks generator `SwBuild/`, `params.json`, exports in `out/` |
+| `hardware/mechanical/` | SolidWorks generator `SwBuild/`, `params.json`, exports in `out/` (see its README for the colour key) |
 | `LICENSES/` | CERN-OHL-P-2.0 for hardware, MIT for software, CC-BY-4.0 for docs and data |
 
 ## Design invariants
 
 - The frame is viewed from the experiment side. The origin is on the length mid-line, at the far long wall, where the casting's inner wall face meets the lid plate surface. +X runs toward the excitation end (triax at −X), +Y points away from the viewer (so the cavity is at negative Y), and +Z points up into the shield. The frame is right-handed.
-- Along X: triax and the chassis link screw, then the removable PTFE module (100 × 100 × 6, HI and INNER on left-edge turrets), the terminal block (32 × 134, across the width, mounted directly on the lid), and the excitation connectors (3 bananas + isolated BNC) on the lid at the right end. The FR-4 stops short of them.
+- Along X: triax and the chassis link screw, then the removable PTFE module (102 × 102 × 6.7 as received, HI and INNER on left-edge turrets), the terminal block (32 × 134, across the width, mounted directly on the lid), and the excitation connectors (3 bananas + isolated BNC) on the lid at the right end. The FR-4 stops short of them.
 - Everything mounted on the lid fits inside its retainer rib (about 206.7 mm nominal clear length). The FR-4 (about 110 × 110) sits under the PTFE plate only and clears the mid-side bosses without notches. The lid has six M3.5 screws, all reachable from below.
 - The BJ770 accepts at most 3.18 mm of panel, and the lid plate is 3.0 mm. Never add coating, shims or spacers at the triax hole.
 - Nylon M3 standoffs throughout. One FR-4 plane under the module only, with one removable link to the selected node (LO, INNER, or chassis through the lid screw). Never leave the chassis link in place when the plane follows INNER with GUARD ON.
@@ -39,9 +39,9 @@ This repository is public.
 - HI never lands on the terminal block. Leakage-critical parts go on PTFE.
 - Keep chassis, LO/COM and the inner shield (guard) separately identifiable. Never route the driven guard to an exposed jack or the enclosure.
 
-## CAD (phase 2, not started)
+## CAD
 
-The generator will be adapted from the altitude-alerter project's `cad/SwBuild`: .NET 9 over the SolidWorks COM API, interop DLLs referenced from the local install and never committed. Carry over its API lessons:
+The generator was adapted from the altitude-alerter project's `cad/SwBuild`: .NET 9 over the SolidWorks COM API, interop DLLs referenced from the local install and never committed. Carry over its API lessons:
 
 - Run SolidWorks with CommandManager off.
 - Find planes by their normal, not by name.
@@ -51,9 +51,11 @@ The generator will be adapted from the altitude-alerter project's `cad/SwBuild`:
 - Colour part documents rather than components.
 - `Orientation3` takes the view axes as matrix columns.
 
-This repo uses a right-handed frame, so model = design and there is no Z flip. Dimensions come from `measurements.md` through `params.json`. The generator is the source of truth: port any GUI edits back into it.
+All geometry is vertical prisms sketched on the plane normal to Z (`Solid.cs`). The fixture frame (X, Y, Z) maps to model (X, −Y, −Z), a 180° rotation, so nothing is mirrored. `CutFromPlane`'s direction flag is the opposite of `ExtrudeFromPlane`'s; the self-test at the start of every run proves both. Run the interference check after every geometry change. Dimensions come from `measurements.md` through `params.json`. The generator is the source of truth: port any GUI edits back into it.
 
 ## Commands
 
 <!-- Fill in as each piece lands. -->
 - Check the BOM parses: `Import-Csv hardware/bom.csv | Format-Table item,qty,mpn,status`
+- Validate the design rules (no SOLIDWORKS): `dotnet run --project hardware/mechanical/SwBuild -- check`
+- Build all parts, run the interference check, export STEP/PNG, and leave the review assembly (casting lifted) open: `dotnet run --project hardware/mechanical/SwBuild -- assembly`. Add `--probe` to prove the check reports a deliberate overlap.

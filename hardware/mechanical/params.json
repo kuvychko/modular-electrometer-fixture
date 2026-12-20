@@ -1,0 +1,70 @@
+{
+  // Rev A fixture parameters, mm. Values come from measurements.md (measured where given,
+  // otherwise the Hammond 1550H drawing or a datasheet). Frame: origin on the length mid-line at
+  // the far long wall, on the lid plate surface; +X toward the excitation end, +Y away from the
+  // viewer (the cavity is at negative Y), +Z up into the shield.
+
+  "lid": {
+    "length": 222.0, "width": 146.0, "plate": 3.0,
+    "ribOuterLength": 209.76, "ribOuterWidth": 133.76, "ribWall": 1.51, "ribHeight": 3.6,
+    "screwHoleD": 4.1, "screwReliefD": 11.0
+  },
+  "casting": {
+    "height": 101.0, "innerLength": 212.84, "innerWidth": 136.84, "floor": 4.0,
+    "bossD": 9.0
+  },
+  // Lid screws: corners on a 206 x 130 pattern, plus one at the middle of each long side.
+  "screws": { "spanX": 206.0, "spanY": 130.0, "headD": 6.5, "headH": 2.5 },
+
+  // Rails: a truss printed on its side (one 190 × 80 face on the bed), so the triangular windows are
+  // vertical holes and need no support. Top flange carries the inserts (insert + 1 + topSkin deep);
+  // struts run at strutAngle from horizontal. M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts.
+  "rails": { "height": 80.0, "padH": 3.0, "padD": 12.0, "yInner": 40.0, "yOuter": 55.0, "x0": -95.0, "x1": 95.0,
+             "topSkin": 2.4, "bottomFlange": 5.0, "strut": 5.0, "strutAngle": 60.0, "windowRadius": 4.0,
+             "screwL": 10.0, "screwHoleD": 4.5, "screwHeadD": 8.0, "screwHeadH": 3.1 },
+  // Knurled brass inserts for the rails: M4, 8 long, 6 OD, set in a 5.6 mm hole.
+  "inserts": { "m4": { "od": 6.0, "length": 8.0, "hole": 5.6, "bossOd": 10.0 } },
+
+  "fr4": { "x0": -77.0, "x1": 33.0, "width": 110.0, "thickness": 1.6, "copper": 0.035, "standoff": 10.0, "standoffInset": 5.0 },
+  "standoff": { "d": 5.5, "screwHoleD": 3.2 },
+
+  "ptfe": { "x0": -71.0, "x1": 31.0, "width": 102.0, "thickness": 6.7, "standoff": 10.0, "holePattern": 85.0, "holeD": 3.5 },
+
+  // Keystone 11306: Ø3.76 × 4.19 PTFE bushing; datasheet hole .136" (3.45) with a 60° entry chamfer to .160".
+  // holeD is the final drill: PTFE recovers a little after drilling, so a 3.5 mm drill lands near 3.45.
+  "turret": { "flangeD": 4.37, "flangeH": 1.02, "pinD": 2.36, "pinH": 7.37, "bushingD": 3.76, "bushingL": 4.19, "holeD": 3.5 },
+  // Module turrets, relative to the PTFE plate center: two at the left edge (HI, INNER), six along the long edges.
+  "moduleTurrets": [
+    [ -44.0, -10.0 ], [ -44.0, 10.0 ],
+    [ -25.0, -44.0 ], [ 0.0, -44.0 ], [ 25.0, -44.0 ],
+    [ -25.0,  44.0 ], [ 0.0,  44.0 ], [ 25.0,  44.0 ]
+  ],
+  // Press-fit test hole: drilled and tried first, then kept as a ninth turret position (right edge).
+  "testTurret": [ 44.0, 0.0 ],
+
+  // Drilling jig: a printed cap over the PTFE plate. Guide holes are printed printUnder small and then
+  // sized by running the pilot drill through them. Printed top-face down (pocket up), no supports.
+  "jig": { "clearance": 0.25, "top": 8.0, "skirt": 5.0, "wall": 3.0, "pilotD": 2.0, "printUnder": 0.2,
+           "window": 60.0, "notchW": 12.0 },
+
+  "block": {
+    "x0": 40.0, "x1": 72.0, "length": 133.6, "thickness": 3.4,
+    "bushingD": 4.5, "bushingH": 6.4, "bushingFromEnd": 4.8, "screwHoleD": 2.9,
+    "posts": 12, "pitch": 10.0, "rowSpacing": 22.5, "postD": 2.4, "postH": 8.5, "postFlangeD": 4.0, "postFlangeH": 0.8,
+    "screwHeadD": 5.5, "screwHeadH": 2.0
+  },
+
+  "triax": { "x": -88.0, "holeD": 11.25, "nutD": 14.7, "nutH": 3.2, "bodyD": 9.65, "bodyH": 14.7,
+             "flangeD": 15.24, "flangeH": 1.6, "frontD": 14.3, "frontH": 14.0, "plugD": 16.0, "plugL": 25.0, "cableD": 6.0 },
+  "bnc":   { "holeD": 9.7, "nutD": 16.0, "nutH": 2.5, "bodyD": 9.7, "bodyH": 16.8,
+             "flangeD": 12.7, "flangeH": 1.2, "frontD": 9.7, "frontH": 12.0, "plugD": 15.0, "plugL": 20.0, "cableD": 5.0 },
+  "banana": { "holeD": 11.94, "ringD": 14.5, "ringH": 5.08, "bodyD": 12.08, "bodyH": 23.0,
+              "flangeD": 14.5, "flangeH": 2.79, "plugD": 10.0, "plugL": 20.0, "cableD": 4.0 },
+  // Excitation row at x, across Y, listed from the far wall toward the viewer.
+  "excitation": { "x": 88.0, "pitch": 19.05, "order": [ "bnc", "red", "black", "blue" ] },
+
+  "linkScrew": { "x": -88.0, "y": -110.0, "holeD": 3.2, "headD": 5.5, "headH": 2.0, "lugD": 7.0, "lugH": 0.8 },
+
+  // Cables drop this far below the lid before they would turn (review envelope only).
+  "cableDrop": 70.0
+}

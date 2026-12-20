@@ -71,7 +71,7 @@ The block mounts directly on the lid with 4-40 screws from below. The 6.4 mm bus
 | # | Item | Triax | BNC | Banana |
 |---|---|---:|---:|---:|
 | K1 | Height above the lid plate, including the solder pot or tab | ≈15 | ≈17 | ≈23 |
-| K2 | Mated plug length below the lid, including strain relief | 25 | 50 (allowance) | 50 (allowance) |
+| K2 | Mated plug length below the lid, including strain relief | 25 | 20 | 20 |
 | K3 | Cable bend radius below the plug | | | |
 
 K1 sets how far the FR-4 and the terminal block have to stay from each connector. K2 and K3 set the rail height: 80 mm rails minus the 25 mm triax plug leaves about 55 mm for the cable to turn, which is comfortable.
@@ -80,7 +80,7 @@ K1 sets how far the FR-4 and the terminal block have to stay from each connector
 
 | # | Item | Nominal | Measured |
 |---|---|---:|---:|
-| S1 | PTFE plate thickness | 6 | 6.7 |
-| S2 | FR-4 thickness; single- or double-sided | 1.6 | 1.6 |
+| S1 | PTFE plate size | 100 × 100 × 6 | 102 × 102 × 6.7 |
+| S2 | FR-4 thickness; single- or double-sided | 1.6 | 1.6, single-sided (copper up, facing the PTFE) |
 | S3 | FR-4 sheet size available | | large - exceeds lid footprint |
 | S4 | Nylon M3 standoff lengths on hand (M-F and F-F) | | 6, 10, 15, plus others |

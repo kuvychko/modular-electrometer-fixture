@@ -1,0 +1,200 @@
+namespace SwBuild;
+
+using Look = Solid.Look;
+
+/// <summary>
+/// Every part of the review model, as vertical prisms in the shared fixture frame. Purchased parts
+/// (casting, connectors, terminal block) are simplified envelopes from datasheets and calipers;
+/// plug and cable envelopes are clearance volumes, not parts.
+/// </summary>
+static class Parts
+{
+    // Colour key (also in hardware/mechanical/README.md).
+    public static readonly Look Aluminum = new(0.78, 0.79, 0.82);
+    public static readonly Look Casting = new(0.55, 0.58, 0.63, 0.35);
+    public static readonly Look Pla = new(0.95, 0.50, 0.10);
+    public static readonly Look Rubber = new(0.10, 0.10, 0.10);
+    public static readonly Look Nylon = new(0.95, 0.92, 0.80);
+    public static readonly Look Fr4 = new(0.45, 0.60, 0.30);
+    public static readonly Look Copper = new(0.85, 0.45, 0.20);
+    public static readonly Look Ptfe = new(0.98, 0.98, 0.98);
+    public static readonly Look Turret = new(0.85, 0.80, 0.55);
+    public static readonly Look Fiberglass = new(0.80, 0.80, 0.55);
+    public static readonly Look Brass = new(0.80, 0.60, 0.25);
+    public static readonly Look Steel = new(0.35, 0.36, 0.40);
+    public static readonly Look Triax = new(0.55, 0.30, 0.75);
+    public static readonly Look Nickel = new(0.70, 0.72, 0.75);
+    public static readonly Look Red = new(0.85, 0.10, 0.10);
+    public static readonly Look Black = new(0.12, 0.12, 0.12);
+    public static readonly Look Blue = new(0.10, 0.30, 0.85);
+    public static readonly Look Link = new(0.10, 0.80, 0.20);
+    public static readonly Look Envelope = new(0.20, 0.80, 0.95, 0.65);
+
+    public sealed record Def(string Name, Solid Solid, Look Look, bool IsCasting = false, bool Print = false, bool Assemble = true);
+
+    public static IEnumerable<Def> All(Layout L)
+    {
+        var p = L.P; double yc = L.Yc, z0 = L.LidZ0;
+
+        // --- Lid (the base): plate, rib with reliefs at the casting screw bosses, and every hole. ---
+        var lid = new Solid()
+            .Box(-p.Lid.Length / 2, yc - p.Lid.Width / 2, p.Lid.Length / 2, yc + p.Lid.Width / 2, z0, 0)
+            .Ring(-p.Lid.RibOuterLength / 2, yc - p.Lid.RibOuterWidth / 2, p.Lid.RibOuterLength / 2, yc + p.Lid.RibOuterWidth / 2,
+                  p.Lid.RibWall, 0, p.Lid.RibHeight);
+        foreach (var (x, y) in L.LidScrews())
+            lid.CutCyl(x, y, p.Lid.ScrewReliefD, 0, p.Lid.RibHeight).CutCyl(x, y, p.Lid.ScrewHoleD, z0, 0);
+        lid.CutCyl(p.Triax.X, yc, p.Triax.HoleD, z0, 0);
+        foreach (var (n, y) in L.Excitation())
+            lid.CutCyl(p.Excitation.X, y, n == "bnc" ? p.Bnc.HoleD : p.Banana.HoleD, z0, 0);
+        foreach (var (x, y) in L.BlockBushings()) lid.CutCyl(x, y, p.Block.ScrewHoleD, z0, 0);
+        foreach (var (x, y) in L.LowerStandoffs()) lid.CutCyl(x, y, p.Standoff.ScrewHoleD, z0, 0);
+        foreach (var (x, y) in L.RailScrews()) lid.CutCyl(x, y, p.Rails.ScrewHoleD, z0, 0);
+        lid.CutCyl(p.LinkScrew.X, p.LinkScrew.Y, p.LinkScrew.HoleD, z0, 0);
+        yield return new("lid", lid, Aluminum);
+
+        // --- Casting (the shield), simplified: straight walls, floor, screw bosses with tapped holes. ---
+        double wall = (p.Lid.Length - p.Casting.InnerLength) / 2, inTop = L.CastingInnerTop;
+        var casting = new Solid()
+            .Ring(-p.Lid.Length / 2, yc - p.Lid.Width / 2, p.Lid.Length / 2, yc + p.Lid.Width / 2, wall, 0, inTop)
+            .Box(-p.Lid.Length / 2, yc - p.Lid.Width / 2, p.Lid.Length / 2, yc + p.Lid.Width / 2, inTop, p.Casting.Height);
+        foreach (var (x, y) in L.LidScrews()) casting.Cyl(x, y, p.Casting.BossD, 0, inTop);
+        foreach (var (x, y) in L.LidScrews()) casting.CutCyl(x, y, 3.5, 0, 12);
+        yield return new("casting", casting, Casting, IsCasting: true);
+
+        // --- Rails (PLA), one part each so each exports for printing: a Warren truss with triangular
+        // windows through the thickness. Printed on its side, the windows are vertical holes, so nothing
+        // overhangs. M4 × 8 × 6 knurled inserts in the top flange take M4 × 10 screws down through the lid. ---
+        var pads = new Solid();
+        var m4 = p.Inserts.M4; var rp = p.Rails;
+        foreach (var s in new[] { 1, -1 })
+        {
+            double y0 = L.RailY0(s), y1 = L.RailY1(s);
+            var rail = new Solid().Box(rp.X0, y0, rp.X1, y1, L.RailBottom, L.RailTop);
+            foreach (var w in L.RailWindows()) rail.CutPolyY(w, y0, y1, rp.WindowRadius);
+            foreach (var (x, y, d, depth) in L.RailPockets())
+                if (y > y0 - d && y < y1 + d) rail.CutCyl(x, y, d + 1.5, L.RailTop - depth - 0.5, L.RailTop);
+            foreach (var (x, y) in L.RailScrews())
+                if (y > y0 && y < y1) rail.CutCyl(x, y, m4.Hole, L.RailTop - m4.Length - 1, L.RailTop);
+            yield return new(s > 0 ? "rail-far" : "rail-near", rail, Pla, Print: true);
+            foreach (var x in new[] { rp.X0 + 10, rp.X1 - 10 })
+                pads.Cyl(x, (y0 + y1) / 2, rp.PadD, L.PadBottom, L.RailBottom);
+        }
+        yield return new("rail-pads", pads, Rubber);
+
+        // --- Nylon standoffs and screw heads. ---
+        var lower = new Solid();
+        foreach (var (x, y) in L.LowerStandoffs())
+            lower.Cyl(x, y, p.Standoff.D, 0, L.Fr4Z0)
+                 .Cyl(x, y, p.Standoff.D, z0 - 2, z0)
+                 .Cyl(x, y, p.Standoff.D, L.Fr4Z1, L.Fr4Z1 + 2);
+        yield return new("standoffs-lower", lower, Nylon);
+
+        var upper = new Solid();
+        foreach (var (x, y) in L.UpperStandoffs())
+            upper.Cyl(x, y, p.Standoff.D, L.Fr4Z1, L.PtfeZ0)
+                 .Cyl(x, y, p.Standoff.D, L.PtfeZ1, L.PtfeZ1 + 2);
+        yield return new("standoffs-upper", upper, Nylon);
+
+        // --- FR-4 plane: laminate plus a separate copper layer on top, so each gets its own colour. ---
+        double fy0 = yc - p.Fr4.Width / 2, fy1 = yc + p.Fr4.Width / 2, cu = L.Fr4Z1 - p.Fr4.Copper;
+        var fr4 = new Solid().Box(p.Fr4.X0, fy0, p.Fr4.X1, fy1, L.Fr4Z0, cu);
+        var copper = new Solid().Box(p.Fr4.X0, fy0, p.Fr4.X1, fy1, cu, L.Fr4Z1);
+        foreach (var (x, y) in L.LowerStandoffs().Concat(L.UpperStandoffs()))
+        {
+            fr4.CutCyl(x, y, p.Standoff.ScrewHoleD, L.Fr4Z0, cu);
+            copper.CutCyl(x, y, p.Standoff.ScrewHoleD, cu, L.Fr4Z1);
+        }
+        yield return new("fr4", fr4, Fr4);
+        yield return new("fr4-copper", copper, Copper);
+
+        // --- PTFE module and its turrets (above-surface part only; the bushing is press-fit, blind). ---
+        var ptfe = new Solid().Box(p.Ptfe.X0, yc - p.Ptfe.Width / 2, p.Ptfe.X1, yc + p.Ptfe.Width / 2, L.PtfeZ0, L.PtfeZ1);
+        foreach (var (x, y) in L.UpperStandoffs()) ptfe.CutCyl(x, y, p.Ptfe.HoleD, L.PtfeZ0, L.PtfeZ1);
+        foreach (var (x, y, _) in L.TurretHoles()) ptfe.CutCyl(x, y, p.Turret.HoleD, L.PtfeZ0, L.PtfeZ1);
+        yield return new("ptfe-plate", ptfe, Ptfe);
+
+        // Turrets above the surface only (the press-fit bushing would show as interference with its hole).
+        var turrets = new Solid();
+        double tf = L.PtfeZ1 + p.Turret.FlangeH;
+        foreach (var (x, y, _) in L.TurretHoles())
+            turrets.Cyl(x, y, p.Turret.FlangeD, L.PtfeZ1, tf).Cyl(x, y, p.Turret.PinD, tf, tf + p.Turret.PinH);
+        yield return new("turrets", turrets, Turret);
+
+        // --- Drilling jig (printed, not assembled): a cap over the PTFE plate with pilot guide holes at
+        // every turret and standoff position. Printed top-face down. The skirt is shorter than the plate,
+        // so a clamp on the jig bears on the plate. A notch in the skirt marks the HI (−X) edge; a window
+        // in the middle shows that the plate is seated. ---
+        var j = p.Jig;
+        double hx = p.Ptfe.Width / 2 + j.Clearance, ox = hx + j.Wall, cx = L.PtfeCx, jt = L.PtfeZ1 + j.Top;
+        var jig = new Solid()
+            .Box(cx - ox, yc - ox, cx + ox, yc + ox, L.PtfeZ1, jt)
+            .Ring(cx - ox, yc - ox, cx + ox, yc + ox, j.Wall, L.PtfeZ1 - j.Skirt, L.PtfeZ1)
+            .CutBox(cx - j.Window / 2, yc - j.Window / 2, cx + j.Window / 2, yc + j.Window / 2, L.PtfeZ1, jt)
+            .CutBox(cx - ox - 1, yc - j.NotchW / 2, cx - hx + 0.01, yc + j.NotchW / 2, L.PtfeZ1 - j.Skirt, L.PtfeZ1);
+        foreach (var (x, y, _) in L.TurretHoles()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
+        foreach (var (x, y) in L.UpperStandoffs()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
+        yield return new("ptfe-drill-jig", jig, Pla, Print: true, Assemble: false);
+
+        // --- Terminal block on the lid: plate, aluminum bushings, posts. ---
+        var b = p.Block;
+        yield return new("block-plate",
+            new Solid().Box(b.X0, yc - b.Length / 2, b.X1, yc + b.Length / 2, L.BlockZ0, L.BlockZ1), Fiberglass);
+        var bush = new Solid();
+        foreach (var (x, y) in L.BlockBushings()) bush.Cyl(x, y, b.BushingD, 0, L.BlockZ0);
+        yield return new("block-bushings", bush, Aluminum);
+        var posts = new Solid();
+        double pf = L.BlockZ1 + b.PostFlangeH;
+        foreach (var (x, y) in L.BlockPosts())
+            posts.Cyl(x, y, b.PostFlangeD, L.BlockZ1, pf).Cyl(x, y, b.PostD, pf, L.BlockZ1 + b.PostH);
+        yield return new("block-posts", posts, Brass);
+
+        // --- Steel hardware: lid screws, block screws, rail screw heads, link-screw nut. ---
+        var hw = new Solid();
+        foreach (var (x, y) in L.LidScrews())
+            hw.Cyl(x, y, p.Screws.HeadD, z0 - p.Screws.HeadH, z0).Cyl(x, y, 3.4, z0, 9);
+        foreach (var (x, y) in L.BlockBushings()) hw.Cyl(x, y, b.ScrewHeadD, z0 - b.ScrewHeadH, z0);
+        foreach (var (x, y) in L.RailScrews()) hw.Cyl(x, y, p.Rails.ScrewHeadD, 0, p.Rails.ScrewHeadH);
+        hw.Cyl(p.LinkScrew.X, p.LinkScrew.Y, 6.4, z0 - 2.4, z0);
+        yield return new("hardware", hw, Steel);
+
+        var l = p.LinkScrew;
+        yield return new("chassis-link",
+            new Solid().Cyl(l.X, l.Y, l.LugD, 0, l.LugH).Cyl(l.X, l.Y, l.HeadD, l.LugH, l.LugH + l.HeadH), Link);
+
+        // --- Connectors: above the lid (nut, body), below (flange, front). ---
+        yield return new("triax", Bulkhead(p.Triax, p.Triax.X, yc, z0), Triax);
+        foreach (var (n, y) in L.Excitation())
+        {
+            if (n == "bnc") yield return new("bnc", Bulkhead(p.Bnc, p.Excitation.X, y, z0), Nickel);
+            else yield return new("banana-" + n, Banana(p.Banana, p.Excitation.X, y, z0),
+                n switch { "red" => Red, "black" => Black, _ => Blue });
+        }
+
+        // --- Clearance envelopes below the lid: mated plugs and the first run of cable. ---
+        var env = new Solid();
+        double cableEnd = z0 - p.CableDrop;
+        void Plug(double x, double y, double d, double top, double len, double cable)
+        {
+            double bottom = z0 - len;
+            env.Cyl(x, y, d, bottom, top).Cyl(x, y, cable, cableEnd, bottom);
+        }
+        Plug(p.Triax.X, yc, p.Triax.PlugD, z0 - p.Triax.FrontH, p.Triax.PlugL, p.Triax.CableD);
+        foreach (var (n, y) in L.Excitation())
+        {
+            if (n == "bnc") Plug(p.Excitation.X, y, p.Bnc.PlugD, z0 - p.Bnc.FrontH, p.Bnc.PlugL, p.Bnc.CableD);
+            else Plug(p.Excitation.X, y, p.Banana.PlugD, z0 - p.Banana.FlangeH, p.Banana.PlugL, p.Banana.CableD);
+        }
+        yield return new("plug-envelopes", env, Envelope);
+    }
+
+    static Solid Bulkhead(ConnP c, double x, double y, double z0) => new Solid()
+        .Cyl(x, y, c.NutD, 0, c.NutH)
+        .Cyl(x, y, c.BodyD, c.NutH, c.BodyH)
+        .Cyl(x, y, c.FlangeD, z0 - c.FlangeH, z0)
+        .Cyl(x, y, c.FrontD, z0 - c.FrontH, z0 - c.FlangeH);
+
+    static Solid Banana(BananaP c, double x, double y, double z0) => new Solid()
+        .Cyl(x, y, c.RingD, 0, c.RingH)
+        .Cyl(x, y, c.BodyD, c.RingH, c.BodyH)
+        .Cyl(x, y, c.FlangeD, z0 - c.FlangeH, z0);
+}
