@@ -30,7 +30,7 @@ This repository is public.
 
 ## Design invariants
 
-- The frame is viewed from the experiment side. The origin is the center of the lid's inner plate face, +X runs toward the excitation end (triax at −X), and +Z points up into the shield.
+- The frame is viewed from the experiment side. The origin is on the length mid-line, at the far long wall, where the casting's inner wall face meets the lid plate surface. +X runs toward the excitation end (triax at −X), +Y points away from the viewer (so the cavity is at negative Y), and +Z points up into the shield. The frame is right-handed.
 - Along X: triax, then input turrets, the removable PTFE module (100 × 100 × 6), the terminal block (32 × 134, across the width), and the excitation connectors (3 bananas + isolated BNC).
 - Everything mounted on the lid fits inside its retainer rib (about 206.7 mm nominal clear length). The lid has six M3.5 screws, all reachable from below.
 - The BJ770 accepts at most 3.18 mm of panel, and the lid plate is 3.0 mm. Never add coating, shims or spacers at the triax hole.

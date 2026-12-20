@@ -8,9 +8,11 @@ All values are in mm unless marked otherwise.
 
 Viewed from the **experiment side**, the fixture is upside down: lid on the bench, rib facing up, casting removed.
 
-- **Origin:** center of the lid's top (inner) plate face, at the plate surface rather than the top of the rib.
-- **+X** runs along the length toward the excitation end. The triax is at −X, on the left.
-- **+Y** runs across the width, away from you. **+Z** points up, into the shield.
+- **Origin:** on the length mid-line, at the far ("top" in plan view) long wall, where the inner face of the casting wall meets the lid plate surface. It's a physical corner you can measure from, not a floating center point.
+- **+X** runs along the length toward the excitation end. The triax is at −X, on the left. X = 0 is the mid-line, halfway between the end walls.
+- **+Y** runs across the width, away from you. Everything inside the cavity therefore has a negative Y. Record a Y position as its distance from the far wall, as a positive number.
+- **+Z** points up, into the shield. Z = 0 is the lid plate surface, not the top of the rib.
+- With the casting removed, the wall line is about 1.5 mm outside the rib's outer face (nominal: 136.84 mm inside the casting vs 133.76 mm across the outside of the rib). Measure that offset once (L15) and reference it from the rib after that.
 - "Rim" means the casting's open edge, which sits on the lid. "Floor" means the casting's closed end, which becomes the top of the shield.
 
 Mark the lid **TRIAX** at one end before measuring, so every position refers to the same end.
@@ -55,7 +57,8 @@ Mark the lid **TRIAX** at one end before measuring, so every position refers to 
 | L11 | Screw-hole positions (same as C17, C18) | | | | |
 | L12 | Any inner-face bosses, text or ejector marks to avoid | | | | Flat area for standoffs |
 | L13 | Outer corner radius | | | | Rail and template outline |
-| L14 | Flatness: rock on a flat surface? | | | | Feet design |
+| L14 | Flatness: rock on a flat surface? | | | | Rail design |
+| L15 | Offset from the casting's inner wall to the rib's outer face, at the far wall | ≈1.5 | derived | | Datum transfer with the casting removed |
 
 ## 3. Terminal block
 
@@ -138,7 +141,7 @@ For each connector, measure with it fitted in a 3 mm scrap panel if possible, or
 | # | Choice | Proposed | Yours |
 |---|---|---:|---:|
 | D1 | Rail height, bench to lid underside | 80–100 | |
-| D2 | Rail Y position (inner edge … outer edge) | ±40 … ±55 | |
+| D2 | Rail positions, as distance from the far wall (outer edge … inner edge) | ≈13 … 28 and ≈108 … 123 (±40 … ±55 from the width center line, ≈68.4 from the far wall) | |
 | D3 | Lid to FR-4 gap (standoff length) | ≈11 | |
 | D4 | FR-4 to PTFE gap (standoff length) | ≈8 | |
 | D5 | Tallest DUT above the PTFE | | |
