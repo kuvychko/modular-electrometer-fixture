@@ -35,15 +35,18 @@ The device under test (DUT) sits on a removable 100 × 100 × 6 mm PTFE plate. A
 
 Looking down on the open fixture, put the triax at the left end and the excitation connectors at the right. Keep the HI connection short. The terminal block on the right takes bias networks and reference components.
 
-| Region from left to right | Nominal length | Mounting surface |
-|---|---:|---|
-| Triax bulkhead and tool clearance | 28 mm | Aluminum |
-| Input terminals | 20 mm | FR-4 |
-| Removable experiment | 100 mm | PTFE over FR-4 |
-| Terminal block, across the full width | 32 mm | Fiberglass over FR-4 |
-| Three banana jacks and isolated BNC | 30 mm | Aluminum |
+![Proposed layout, test-fitted on the casting floor](docs/images/enclosure-fit.jpg)
 
-The three middle regions form a **candidate backplate about 152 mm long**. It is about 115 mm wide under the module and can widen under the terminal block. Everything mounted on the lid has to fit inside its retainer rib, which leaves only about 206.7 mm of clear length. The layout above adds up to 210 mm, so it is about 3 mm over before any clearance. The casting's corner and mid-side screw bosses, the connector nuts and the installation tools all compete for the same space. Treat these widths as a space budget. The [measurement sheet](hardware/mechanical/measurements.md) settles them, and the [design review](docs/design-review.md) explains the constraints.
+The test fit above was done on the casting floor, which is the narrowest part of the cavity. When the box is inverted, the parts sit next to the lid, where the cavity is about 12 mm longer and 12 mm wider. X is measured from the length mid-line, and the positions are estimates scaled from the photo.
+
+| Region from left to right | Approximate X range | Mounting surface |
+|---|---:|---|
+| Triax bulkhead and input terminals | wall … −69 mm | Aluminum, FR-4 |
+| Removable experiment | −69 … +31 mm | PTFE over FR-4 |
+| Terminal block, across the full width | +37 … +69 mm | Fiberglass over FR-4 |
+| Three banana jacks and isolated BNC | +69 mm … wall | Aluminum |
+
+One FR-4 backplate runs under the input, the module and the terminal block. It spans the mid-line, so it needs shallow round notches to clear the two mid-side screw bosses. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
 
 Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
 

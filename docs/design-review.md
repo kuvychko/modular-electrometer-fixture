@@ -18,16 +18,16 @@ The first review of the README design against the Hammond 1550H drawing (rev 09.
 ## Findings
 
 ### Six lid screws, not four
-The 1550H lid has six M3.5 × 12 screws: one at each corner, on a 206 × 130 mm pattern, and one at the middle of each long side. The feet and the driver access have to clear all six. The casting has internal bosses for the mid-side screws at X = 0. That is the center of the removable module, so the FR-4 and PTFE widths must be checked against those bosses (sheet items C14–C15).
+The 1550H lid has six M3.5 × 12 screws: one at each corner, on a 206 × 130 mm pattern, and one at the middle of each long side. The rails and the driver access have to clear all six. The casting has internal bosses for the mid-side screws at X = 0. The FR-4 crosses the mid-line, so it gets shallow round notches to clear them (sheet E5–E6).
 
-### The 210 mm length budget does not fit inside the lid rib
-The lid's inner retainer rib has an outline of 209.76 × 133.76 mm with 1.51 mm walls, which leaves about 206.7 mm of clear length. Everything mounted on the lid, including connector bodies and nuts, has to fit inside the rib. The original budget of 30 / 20 / 100 / 30 / 30 mm adds up to 210 mm. With the terminal block in place of the aux strip it becomes 28 / 20 / 100 / 32 / 30 = 210 mm, about 3 mm over before any clearance. Measurements will decide where to recover the space. Candidates are the input strip and the triax tool room. The excitation connectors can't move under the terminal block, because the banana bodies rise about 23 mm above the lid, past the FR-4 level.
+### Length budget
+The lid's inner retainer rib has an outline of 209.76 × 133.76 mm with 1.51 mm walls, which leaves about 206.7 mm of clear length. Everything mounted on the lid, including connector bodies and nuts, has to fit inside the rib. A first paper budget of 28 / 20 / 100 / 32 / 30 mm came to 210 mm, which looked about 3 mm over. A physical test fit ([photo](images/enclosure-fit.jpg)) on the casting floor, the narrowest section, shows the PTFE plate and terminal block fitting with clear space at both ends. Near the lid the cavity is about 12 mm longer again. The plate sits left of the mid-line at about X = −69 … +31, and the block at about +37 … +69, which leaves room for the triax and input turrets at the left and the excitation connectors at the right. The excitation connectors still can't sit under the block, because the banana bodies rise about 23 mm above the lid, past the FR-4 level.
 
 ### Lid thickness and the triax bulkhead
 The lid plate is 3.00 mm, and the BJ770's maximum panel thickness is 0.125 in (3.18 mm). It fits, but only on the bare natural finish. Don't paint, powder-coat or shim the area around the triax hole. The Pomona 5931 accepts panels up to about 7 mm, and the BNC thread is long enough.
 
 ### Terminal block width
-The drawing gives an inside width of 136.84 mm at the rim. Because of the draft, it narrows to 124.84 mm at the casting floor (the top of the inverted shield). A test fit showed about 4 mm of clearance on each side. The sheet records the block length and the cavity width at the block's actual height. The block's X position also has to clear the corner bosses (X ≈ ±103) and the mid-side bosses (X = 0).
+The drawing gives an inside width of 136.84 mm at the rim. Because of the draft, it narrows to 124.84 mm at the casting floor (the top of the inverted shield). The test fit on the floor showed about 4 mm of clearance on each side, so near the lid the fit is comfortable. The block's X position also has to clear the corner bosses (X ≈ ±103) and the mid-side bosses (X = 0).
 
 ### Terminal block mounting
 The block has two aluminum bushings at diagonal corners and swaged turret tails on its underside. The proposed mount uses nylon M3 screws up through the FR-4 into the bushings. The bushing height has to exceed the tail protrusion so the tails stay clear of the copper plane. If they don't, add nylon standoffs underneath. The block is rated for vacuum-tube voltages, so the 617's 300 V guard limit is not a concern for it. It is kept off the HI node for leakage reasons only: anything that needs PTFE-grade insulation goes on the removable module.
@@ -49,8 +49,8 @@ All of the README's numbers check out:
 One addition: at 10 mV, a 100 µV source or thermoelectric offset is a 1 % error, so measure the applied voltage at the resistor with the source connected.
 
 ## Open items
-- Recover about 3 mm of length (sheet D7).
-- Confirm the mid-side boss clearance for the FR-4 and the PTFE plate (C14–C15).
-- Set the rail height from the mated plug length and cable bend (K9–K10).
-- Choose standoff lengths from the assortment (S5–S6, D3–D4).
-- Check whether the FR-4 is double-sided, and how the reverse face is connected (S3).
+- Fix the final X positions of the plate, block and connectors, and where the input turrets go (sheet D1–D6).
+- Size the FR-4 notches for the mid-side bosses (E5–E6).
+- Set the rail height from the mated plug length and cable bend (K2–K3).
+- Choose standoff lengths from the assortment (S4, D7–D8).
+- Check whether the FR-4 is double-sided, and how the reverse face is connected (S2).
