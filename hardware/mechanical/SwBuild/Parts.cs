@@ -125,6 +125,7 @@ static class Parts
         var ptfe = new Solid().Box(p.Ptfe.X0, yc - p.Ptfe.Width / 2, p.Ptfe.X1, yc + p.Ptfe.Width / 2, L.PtfeZ0, L.PtfeZ1);
         foreach (var (x, y) in L.UpperStandoffs()) ptfe.CutCyl(x, y, p.Ptfe.HoleD, L.PtfeZ0, L.PtfeZ1);
         foreach (var (x, y, _) in L.TurretHoles()) ptfe.CutCyl(x, y, p.Turret.HoleD, L.PtfeZ0, L.PtfeZ1);
+        foreach (var (x, y) in L.M3Holes()) ptfe.CutCyl(x, y, p.M3Grid.TapDrillD, L.PtfeZ0, L.PtfeZ1);   // tapped M3 through
         yield return new("ptfe-plate", ptfe, Ptfe);
 
         // Turrets above the surface only (the press-fit bushing would show as interference with its hole).
@@ -135,18 +136,20 @@ static class Parts
         yield return new("turrets", turrets, Turret);
 
         // --- Drilling jig (printed, not assembled): a cap over the PTFE plate with pilot guide holes at
-        // every turret and standoff position. Printed top-face down. The skirt is shorter than the plate,
-        // so a clamp on the jig bears on the plate. A notch in the skirt marks the HI (−X) edge; a window
-        // in the middle shows that the plate is seated. ---
+        // every turret, standoff and M3 grid position. Printed top-face down. The skirt is shorter than the
+        // plate, so a clamp on the jig bears on the plate. A notch in the skirt marks the HI (−X) edge; small
+        // sight windows between the grid holes show that the plate is seated. ---
         var j = p.Jig;
         double hx = p.Ptfe.Width / 2 + j.Clearance, ox = hx + j.Wall, cx = L.PtfeCx, jt = L.PtfeZ1 + j.Top;
         var jig = new Solid()
             .Box(cx - ox, yc - ox, cx + ox, yc + ox, L.PtfeZ1, jt)
             .Ring(cx - ox, yc - ox, cx + ox, yc + ox, j.Wall, L.PtfeZ1 - j.Skirt, L.PtfeZ1)
-            .CutBox(cx - j.Window / 2, yc - j.Window / 2, cx + j.Window / 2, yc + j.Window / 2, L.PtfeZ1, jt)
             .CutBox(cx - ox - 1, yc - j.NotchW / 2, cx - hx + 0.01, yc + j.NotchW / 2, L.PtfeZ1 - j.Skirt, L.PtfeZ1);
         foreach (var (x, y, _) in L.TurretHoles()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
         foreach (var (x, y) in L.UpperStandoffs()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
+        foreach (var (x, y) in L.M3Holes()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
+        double sw = j.SightWindow / 2;
+        foreach (var (x, y) in L.JigWindows()) jig.CutBox(x - sw, y - sw, x + sw, y + sw, L.PtfeZ1, jt);
         yield return new("ptfe-drill-jig", jig, Pla, Print: true, Assemble: false);
 
         // --- Turret press tool (printed, not assembled), standing on its tip at the origin: body with a

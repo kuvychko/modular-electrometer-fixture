@@ -196,6 +196,24 @@ public sealed class Layout(Params p)
         P.ModuleTurrets.Select(t => (PtfeCx + t[0], Yc + t[1], false))
             .Append((PtfeCx + P.TestTurret[0], Yc + P.TestTurret[1], true));
 
+    /// <summary>Sparse M3 accessory grid (absolute X, Y): Count × Count tapped holes at Pitch, centred on the plate.</summary>
+    public IEnumerable<(double X, double Y)> M3Holes()
+    {
+        var g = P.M3Grid; double first = -(g.Count - 1) * g.Pitch / 2;
+        for (int i = 0; i < g.Count; i++)
+            for (int k = 0; k < g.Count; k++)
+                yield return (PtfeCx + first + i * g.Pitch, Yc + first + k * g.Pitch);
+    }
+
+    /// <summary>Jig sight windows (centre X, Y; square of side SightWindow): one in the middle of each grid cell.</summary>
+    public IEnumerable<(double X, double Y)> JigWindows()
+    {
+        var g = P.M3Grid; double first = -(g.Count - 2) * g.Pitch / 2;
+        for (int i = 0; i < g.Count - 1; i++)
+            for (int k = 0; k < g.Count - 1; k++)
+                yield return (PtfeCx + first + i * g.Pitch, Yc + first + k * g.Pitch);
+    }
+
     /// <summary>Design rules; fail early with the reason.</summary>
     public void Check()
     {
@@ -248,7 +266,18 @@ public sealed class Layout(Params p)
         Require(bm.X + bm.Width / 2 <= rl.X1 && bm.X - bm.Width / 2 >= 0, "cross beams are off the rails");
         foreach (var w in RailWindows()) Solid.RoundCorners(w.Select(q => (q.X, q.Z)).ToArray(), P.Rails.WindowRadius);   // throws if a corner arc does not fit
         // PTFE plate: every hole inside the plate with an edge margin, and clear of the others.
-        var holes = TurretHoles().Select(t => (t.X, t.Y, D: p.Turret.FlangeD)).Concat(UpperStandoffs().Select(s => (s.X, s.Y, D: p.Standoff.D))).ToList();
+        var g = p.M3Grid;
+        Require(g.Count >= 2 && g.TapDrillD >= 2.4 && g.TapDrillD <= 2.6, $"M3 grid: at least 2 × 2, tap drill 2.4–2.6 (is {g.TapDrillD})");
+        foreach (var (x, y) in M3Holes())
+            foreach (var t in TurretHoles())
+            {
+                double dist = Math.Sqrt(Math.Pow(t.X - x, 2) + Math.Pow(t.Y - y, 2));
+                Require(dist >= g.MinToTurret, $"M3 hole at ({x - PtfeCx:0.#}, {y - Yc:0.#}) from the plate centre is {dist:0.#} mm from a turret; keep {g.MinToTurret}");
+            }
+        // M3 holes count as Ø5.5 (a screw head or washer) for spacing.
+        var holes = TurretHoles().Select(t => (t.X, t.Y, D: p.Turret.FlangeD))
+            .Concat(UpperStandoffs().Select(s => (s.X, s.Y, D: p.Standoff.D)))
+            .Concat(M3Holes().Select(m => (m.X, m.Y, D: 5.5))).ToList();
         foreach (var h in holes)
         {
             double margin = Math.Min(Math.Min(h.X - p.Ptfe.X0, p.Ptfe.X1 - h.X), p.Ptfe.Width / 2 - Math.Abs(h.Y - Yc)) - h.D / 2;
@@ -259,7 +288,9 @@ public sealed class Layout(Params p)
         var j = p.Jig;
         Require(p.Turret.HoleD < p.Turret.BushingD, "turret hole must be smaller than the bushing for a press fit");
         Require(j.Skirt < p.Ptfe.Thickness - 1, "jig skirt must be shorter than the plate so the clamp bears on the plate");
-        Require(holes.All(h => Math.Max(Math.Abs(h.X - PtfeCx), Math.Abs(h.Y - Yc)) - h.D / 2 >= j.Window / 2 + 3), "jig window reaches a guide hole");
+        foreach (var (wx, wy) in JigWindows())
+            Require(holes.All(h => Math.Max(Math.Abs(h.X - wx), Math.Abs(h.Y - wy)) - 1 >= j.SightWindow / 2 + 2),
+                $"jig sight window at ({wx - PtfeCx:0.#}, {wy - Yc:0.#}) comes within 2 mm of a guide hole");
         // Turret press tool: the bore swallows the pin, the tip bears on the flange, and the body clears
         // turrets already pressed in.
         var pt = p.PressTool; var tu = p.Turret;
@@ -283,5 +314,5 @@ public sealed class Layout(Params p)
         $"  Yc {Yc:0.##}; FR-4 Z {Fr4Z0}…{Fr4Z1}; PTFE Z {PtfeZ0}…{PtfeZ1:0.##}; block Z {BlockZ0}…{BlockZ1}; rails Z {RailBottom}…{RailTop} (recess {P.Rails.Recess} between the posts)\n" +
         $"  excitation: {string.Join(", ", Excitation().Select(e => $"{e.Name}@Y{e.Y:0.##}"))}\n" +
         $"  rails: {RailWindows().Count()} truss windows, diagonals {StrutAngle():0}°, {RailHollowFraction():P0} open; " +
-        $"beams at X ±{P.Beams.X}, Z {BeamZ0}…{BeamZ1}, counterbore {BeamCounterbore:0.#} deep\n  PTFE turret holes {TurretHoles().Count()} (incl. test)";
+        $"beams at X ±{P.Beams.X}, Z {BeamZ0}…{BeamZ1}, counterbore {BeamCounterbore:0.#} deep\n  PTFE turret holes {TurretHoles().Count()} (incl. test), M3 tapped {M3Holes().Count()} at {P.M3Grid.Pitch} pitch, standoff {UpperStandoffs().Count()}";
 }
