@@ -17,16 +17,16 @@ The first experiment is to measure the fixture itself. Once we know what it cont
 
 ## Mechanical design
 
-The device under test (DUT) sits on a removable 100 × 100 × 6 mm PTFE plate. A longer copper-clad FR-4 backplate carries the plate. At the input end it holds permanent PTFE-insulated solder terminals. At the excitation end it holds a 32 × 134 mm fiberglass terminal block with two rows of 12 posts, for bias, excitation and reference networks. This lets the input wiring and excitation wiring stay with the base when the experiment changes.
+The device under test (DUT) sits on a removable 100 × 100 × 6 mm PTFE plate. A longer copper-clad FR-4 backplate carries the plate. The triax HI lead lands on a PTFE-insulated turret at the plate's left edge, so the input connection is part of the module. At the excitation end it holds a 32 × 134 mm fiberglass terminal block with two rows of 12 posts, for bias, excitation and reference networks. This lets the input wiring and excitation wiring stay with the base when the experiment changes.
 
 ### Assembly from the bench upward
 
 | Part | Function | Design detail |
 |---|---|---|
 | Two permanent printed side rails (PLA) | Carry the base and give cables room to turn | Run lengthwise, inboard of the six lid screws. Both ends stay open for cable exits. Rubber pads, independent fasteners |
-| Original aluminum lid | Supports the entire assembly | 3.0 mm plate, retainer rib facing up. All five connectors mate from below |
+| Original aluminum lid | Supports the entire assembly | 3.0 mm plate, retainer rib facing up. All five connectors mate from below. One chassis screw inside the shield for the plane link |
 | Nylon M3 standoffs | Separate copper from chassis | Check both faces, screw heads and exposed edges |
-| Copper-clad FR-4 | Supports fixed terminals and provides a configurable plane | One plane under the input, module and terminal block. One accessible internal connection point |
+| Copper-clad FR-4 | Carries the module and terminal block and provides a configurable plane | One plane under the module and terminal block. One accessible connection point for a removable link |
 | Removable PTFE plate | Carries the experiment | Four corner fasteners and a sparse field of mounting points |
 | Fiberglass terminal block | Bias, excitation and reference wiring | 2 × 12 turret posts on two mounting bushings, across the full width |
 | Deep aluminum casting | Shields the experiment | Lifts vertically with no signal connections attached |
@@ -41,12 +41,12 @@ The test fit above was done on the casting floor, which is the narrowest part of
 
 | Region from left to right | Approximate X range | Mounting surface |
 |---|---:|---|
-| Triax bulkhead and input terminals | wall … −69 mm | Aluminum, FR-4 |
-| Removable experiment | −69 … +31 mm | PTFE over FR-4 |
+| Triax bulkhead and chassis link screw | wall … −69 mm | Aluminum |
+| Removable experiment, with HI on a left-edge turret | −69 … +31 mm | PTFE over FR-4 |
 | Terminal block, across the full width | +37 … +69 mm | Fiberglass over FR-4 |
 | Three banana jacks and isolated BNC | +69 mm … wall | Aluminum |
 
-One FR-4 backplate runs under the input, the module and the terminal block. Its right edge stops short of the excitation connectors, which mount directly on the lid. It spans the mid-line, so it needs shallow round notches to clear the two mid-side screw bosses. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
+One FR-4 backplate runs under the module and the terminal block. Its left edge stops near the plate's left edge, and its right edge stops short of the excitation connectors, which mount directly on the lid. It spans the mid-line, so it needs shallow round notches to clear the two mid-side screw bosses. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
 
 Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
 
@@ -57,6 +57,7 @@ Keep the PTFE plate centered across the width. Start the CAD model with an 85 ×
 - **Stack height.** Start with 10–12 mm below the FR-4 and 6–10 mm between the FR-4 and PTFE. Check terminal tails, fasteners, the tallest DUT and the path of the descending shield.
 - **Terminal fit.** The Keystone 11306 uses a 0.136 in mounting hole (about 3.5 mm) with a 60° countersink. Its 4.19 mm bushing protrudes about 2.6 mm below 1.6 mm FR-4, and it needs a blind hole in the 6 mm PTFE. Verify retention and underside clearance on a coupon of the actual material. Keep these holes separate from tapped M3 holes.
 - **Terminal block.** Mount it with nylon M3 screws up through the FR-4 into its two bushings. The bushings must stand taller than the swaged post tails, so the tails stay clear of the copper plane.
+- **Chassis link screw.** Fit one M3 screw in the lid, inside the shield, next to the FR-4's left edge near the triax. Use a tapped hole, or a through hole with a nut and star washer on the bare aluminum. Fit it with a solder lug so a short removable link can reach the plane's connection point. Keep it separate from the triax shell bond, so the link can be removed without disturbing the chassis bond.
 - **Triax panel thickness.** The lid plate is 3.0 mm, and the BJ770 accepts at most 3.18 mm. Keep the natural finish, and never coat or shim around the triax hole.
 - **Drawing orientation.** Dimension from one datum on the experiment side. Mark every template with its viewing side and the triax end. Test a paper print against the inverted lid to catch mirrored holes.
 
@@ -66,14 +67,15 @@ The aluminum shell shields the experiment. The copper plane can follow a selecte
 
 | Interface | Proposed label | Connection |
 |---|---|---|
-| Triax center | HI | Short supported lead to the first insulated turret |
-| Triax inner shield | INNER | Dedicated internal point whose function depends on the 617 |
+| Triax center | HI | Short supported lead to a PTFE turret on the module's left edge |
+| Triax inner shield | INNER | Dedicated point, a turret on the module's left edge, whose function depends on the 617 setup |
 | Triax outer shield | CHASSIS | Bond to the aluminum base and verify continuity to the casting |
 | Black banana | COM | Measurement return with provision for a separate lead to 617 COM |
 | Red banana | BIAS | External excitation, routed to the terminal block |
 | Blue banana | AUX | Independent connection for the experiment |
 | Isolated BNC | EXCITATION | Center and shell routed separately to the terminal block |
-| Copper plane | PLANE | One visible, removable internal link to the selected node |
+| Copper plane | PLANE | One visible, removable internal link to the selected node: LO, INNER, or CHASSIS through the lid screw |
+| Lid screw | CHASSIS LINK | M3 screw in the lid inside the shield. Target for the removable plane-to-chassis link |
 
 Check the complete two-lug to three-lug cable and bulkhead contact mapping with the instrument disconnected. Confirm that the installed BNC shell is isolated from the base. Repeat the return-path check with the intended source connected, since an earth-referenced generator can tie the BNC shell to chassis.
 
@@ -85,7 +87,7 @@ Check the complete two-lug to three-lug cable and bulkhead contact mapping with 
 | Unguarded voltage | OFF | Input LO | LO, then compare with chassis |
 | Guarded low-voltage measurement | ON | Driven guard following HI | INNER, after verifying guard loading |
 
-With GUARD ON, run a separate return to the instrument COM terminal. A permanent jumper between INNER and COM would short the guard drive to the return. Check the link position and switch setting together before every run. Never route the driven guard to an exposed banana jack or the enclosure.
+With GUARD ON, run a separate return to the instrument COM terminal. A permanent jumper between INNER and COM would short the guard drive to the return. Check the link position and switch setting together before every run. Never route the driven guard to an exposed banana jack or the enclosure. In particular, remove the plane-to-chassis link whenever the plane follows INNER with GUARD ON. Otherwise the link shorts the guard drive to chassis.
 
 Start with a passive plane. Before driving the full plane, compare settling and stability with the cable alone and with the plane attached. If the FR-4 is double-sided, document the connection of both faces. A grounded reverse face can add substantial capacitance to the guard drive.
 
@@ -105,15 +107,15 @@ The parts list with quantities, part numbers, datasheet links and status is in [
 | 1 | Copper-clad FR-4 | Cut to fit after measurement |
 | 1 | Triax cable | Two-lug instrument end to three-lug fixture end |
 | 2 | Printed side rails | PLA, with rubber pads and threaded inserts |
-| As fitted | Mounting and wiring hardware | Nylon M3 standoffs and screws, link hardware, wire and chassis bonding hardware |
+| As fitted | Mounting and wiring hardware | Nylon M3 standoffs and screws, M3 chassis link screw with solder lug, link hardware, wire and chassis bonding hardware |
 
-The 16 terminals are allocated as two at the input, eight on the removable module and six spares. Install only the terminals that serve a defined purpose.
+The 16 terminals are allocated as eight on the removable module and eight spares. Turrets on the module's left edge take HI and INNER, wired flexibly from the triax. Install only the terminals that serve a defined purpose.
 
 ## Build and commissioning
 
 1. Fill in the [measurement sheet](hardware/mechanical/measurements.md) for the casting, lid, terminal block and connector hardware. Mock up the complete underside with cables plugged in. Check access, stability and the shield removal path.
 2. Fit the rails and bulkheads to the base. Verify the contact map, chassis bond and isolation before installing the experimental hardware.
-3. Fit the isolated backplate and input terminal. Record an empty-fixture baseline before adding the PTFE module.
+3. Fit the isolated backplate, the chassis link screw and the terminal block. Record an empty-fixture baseline, with the HI lead unterminated and supported in air, before adding the PTFE module.
 4. Install the clean PTFE module, record a second baseline and photograph the wiring and plane link. Keep flux residue and fingerprints away from high-impedance surfaces.
 5. Run the tests below. Publish the measured geometry, wiring revision and results together so another builder can reproduce the setup.
 

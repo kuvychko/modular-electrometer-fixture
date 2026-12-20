@@ -22,13 +22,15 @@ This test fit was done on the casting floor, the narrowest section of the cavity
 | D1 | PTFE plate X range | ≈ −69 … +31 | |
 | D2 | Terminal block X range (block runs across the full width) | ≈ +37 … +69 | |
 | D3 | Triax center X (Y on the center line) | | |
-| D4 | Input turrets (HI, INNER): on the FR-4 left of the plate, or on the plate's left edge | | |
+| D4 | HI and INNER turrets on the PTFE plate's left edge: positions along Y | decided: left-edge module turrets | |
 | D5 | Excitation connectors (3 bananas + isolated BNC, all at the right end, on the lid): center X, and order along Y | BNC, red, black, blue | |
-| D6 | FR-4 outline X range: notched around both mid-side bosses, right edge stops short of the excitation connectors | ≈ … +72 | |
+| D6 | FR-4 outline X range: left edge near the plate's left edge, notched around both mid-side bosses, right edge stops short of the excitation connectors | ≈ −72 … +72 | |
 | D7 | Standoff length, lid to FR-4 | ≈11 | |
 | D8 | Standoff length, FR-4 to PTFE | ≈8 | |
 | D9 | Rail height, bench to lid underside | 80–100 | |
 | D10 | Tallest DUT above the PTFE | | |
+| D11 | Chassis link screw in the lid: X, Y (inside the shield, next to the FR-4's left edge, near the triax) | | |
+| D12 | Plane connection point for the link: turret or pad on the FR-4, X, Y | | |
 
 ## 1. Enclosure
 

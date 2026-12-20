@@ -5,10 +5,10 @@ item,qty,description,manufacturer,mpn,supplier,supplier_pn,unit_usd,status,datas
 4,1,"4 mm banana jack for sheathed plugs, red",Pomona,5931-2,Mouser,565-5931-2,4.54,on hand,https://www.mouser.com/datasheet/2/159/d5931_1_01-1166690.pdf,"BIAS. D-cut 11.94 mm dia, 10.67 mm across flat; panel up to 7 mm"
 5,1,"4 mm banana jack for sheathed plugs, black",Pomona,5931-0,Mouser,565-5931-0,4.54,on hand,https://www.mouser.com/datasheet/2/159/d5931_1_01-1166690.pdf,COM
 6,1,"4 mm banana jack for sheathed plugs, blue",Pomona,5931-6,Mouser,565-5931-6,4.54,on hand,https://www.mouser.com/datasheet/2/159/d5931_1_01-1166690.pdf,AUX
-7,16,"PTFE-insulated press-fit solder terminal (double turret)",Keystone,11306,Mouser,534-11306,1.81,on hand,https://www.keyelco.com/product.cfm/Top-Mount-Double-Turret/11306/p/509/id/515/c_id/935/product_id/3261,"0.136 in hole with 0.160 in x 60 deg countersink. Allocation: 2 input, 8 module, 6 spare"
+7,16,"PTFE-insulated press-fit solder terminal (double turret)",Keystone,11306,Mouser,534-11306,1.81,on hand,https://www.keyelco.com/product.cfm/Top-Mount-Double-Turret/11306/p/509/id/515/c_id/935/product_id/3261,"0.136 in hole with 0.160 in x 60 deg countersink. Allocation: 8 module (left-edge turrets take HI and INNER), 8 spare"
 8,1,"Terminal block: 32 x 134 mm fiberglass plate, 2 staggered rows of 12 swaged turret posts, 2 aluminum mounting bushings",unknown,,,,,on hand,,"Bias/excitation/reference networks; rated for vacuum-tube voltages. See docs/images/terminal-block-*.jpg"
 9,1,"PTFE plate 100 x 100 x 6 mm",,,,,,to source,,"Removable general-purpose module; virgin PTFE"
-10,1,"Copper-clad FR-4, ~152 x 115 x 1.6 mm (cut to fit)",,,,,,to source,,"Single plane under input, module and terminal block. Record single- or double-sided"
+10,1,"Copper-clad FR-4, ~145 x 115 x 1.6 mm (cut to fit)",,,,,,to source,,"Single plane under module and terminal block, notched for mid-side bosses. Record single- or double-sided"
 11,1,"Triax cable, 2-lug instrument end to 3-lug fixture end",,,,,,to source,,"Match the Keithley 617 input connector"
 12,1,"Nylon M3 standoff assortment",,,,,,on hand,,"Lid to FR-4 ~11 mm; FR-4 to PTFE ~8 mm; lengths snap to what is in the assortment"
 13,1,"Nylon M3 screws and nuts, assorted lengths",,,,,,to source,,"Standoffs, terminal block bushings, PTFE corners"
@@ -16,3 +16,4 @@ item,qty,description,manufacturer,mpn,supplier,supplier_pn,unit_usd,status,datas
 15,8,"M3 brass heat-set inserts",,,,,,to source,,"Rail-to-lid fastening; quantity set by rail design"
 16,4,"Rubber feet / pads",,,,,,to source,,"Under the rails"
 17,1,"Chassis bonding hardware: ring lug, star washer, M3 screw and nut",,,,,,to source,,"Bond triax outer shield to lid; verify continuity to casting"
+18,1,"Chassis link screw: M3 screw, nut, star washer and solder lug in the lid",,,,,,to source,,"Inside the shield near the triax; target for the removable plane-to-chassis link. Separate from the triax shell bond"
