@@ -25,7 +25,7 @@ The PNGs render in greyscale. The colours show in SOLIDWORKS.
 | Light aluminum | Lid (the base), terminal block bushings |
 | Translucent grey | Casting (the shield) |
 | Orange | PLA side rails |
-| Black | Rubber pads, black banana |
+| Black | Black banana |
 | Cream | Nylon standoffs and screw heads |
 | Green | FR-4 laminate |
 | Copper | FR-4 copper plane (single-sided, facing up) |
@@ -41,7 +41,7 @@ The PNGs render in greyscale. The colours show in SOLIDWORKS.
 
 ## Rails
 
-Each rail is a four-panel Warren truss, 15 mm thick: an 11.4 mm top flange, a 13 mm bottom flange, solid end posts under the rubber pads, and 5 mm diagonals at about 55°. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut. The screw heads end up under the FR-4, so fit the rails before the stack.
+Each rail is a four-panel Warren truss, 15 mm thick: an 11.4 mm top flange, a 13 mm bottom flange, solid 17 mm end posts, and 5 mm diagonals at about 56°. The bottom edge is recessed 1.5 mm between the end posts, so each rail stands on its two posts only and a slightly warped print cannot rock. The recess is part of the flat print profile, so it needs no support or draft. Rubber feet are optional: the rails reach the bench on their own, so the lid stays 80 mm up without them. Self-adhesive bumpers about 12 mm across fit the end posts if the fixture needs more grip. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut. The screw heads end up under the FR-4, so fit the rails before the stack.
 
 Two cross beams tie the rails together at the bottom, at X = ±60. That is inboard of the cable drops at X = ±88, so cables still leave freely through the open ends. The beams are part of `rail-far`: 12 × 13 mm, flush with its bottom flange, and 80 mm long to `rail-near`'s inner face. Print `rail-far` on its outer face so the beams stand straight up with no supports. Each beam end takes another M4 knurled insert. An M4 × 16 screw comes in from `rail-near`'s outer face, through a Ø4.5 hole from a Ø8.5 × 7 mm counterbore. That leaves 8 mm of rail clamped and 8 mm of the insert engaged. Join the rails first, then screw them to the lid. The Ø4.5 lid holes absorb the small tolerance in the beam length.
 
@@ -104,8 +104,9 @@ Requires SOLIDWORKS running (developed on 2027), with CommandManager turned off.
 - Validate the design rules (no SOLIDWORKS needed): `dotnet run --project hardware/mechanical/SwBuild -- check`
 - Build everything and leave the review assembly open: `dotnet run --project hardware/mechanical/SwBuild -- assembly`
 - Prove the interference check works: `dotnet run --project hardware/mechanical/SwBuild -- assembly --probe` (adds a deliberate overlap with the lid, which must be reported)
+- Close everything the generator opened, including the review assembly, to free memory: `dotnet run --project hardware/mechanical/SwBuild -- close`
 
-Each run starts with a self-test that measures the extrude and cut direction flags on the Y and Z planes using scratch parts, and verifies them. It deletes native parts left over from earlier designs and ends by writing `out/sldprt/fixture.SLDASM`. Native files are git-ignored and regenerable.
+Each run starts with a self-test that measures the extrude and cut direction flags on the Y and Z planes using scratch parts, and verifies them. Every document it creates is tagged with an `SwBuild` custom property. Each run first closes tagged documents a crashed or interrupted run left open, and on failure closes what it made. It never touches your own documents. It deletes native parts left over from earlier designs, and ends by writing `out/sldprt/fixture.SLDASM` and closing every generator window except that assembly. Native files are git-ignored and regenerable.
 
 ## Design rules enforced by `check`
 
@@ -116,6 +117,7 @@ Each run starts with a self-test that measures the extrude and cut direction fla
 - Triax body clear of the FR-4; terminal block clear of the excitation row; all lid connectors inside the rib; every connector cutout has its D flat inside the circle
 - Rails:
   - inboard of the lid screw heads, and at least as wide as the insert boss
+  - bottom recess 0.5–3 mm between the end posts; end posts at least 14 mm wide, enough for a 12 mm bumper
   - no insert under a pocket, and no pocket through the top flange
   - the M4 screws engage at least 80 % of the insert
   - every truss window large enough for its corner radius; an even panel count, with diagonals at 45–70°

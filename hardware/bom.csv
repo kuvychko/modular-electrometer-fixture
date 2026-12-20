@@ -14,7 +14,7 @@ item,qty,description,manufacturer,mpn,supplier,supplier_pn,unit_usd,status,datas
 13,1,"Nylon M3 screws and nuts, assorted lengths",,,,,,to source,,"Standoffs, PTFE corners"
 14,2,"Printed side rails",,,,,,to print,,"PLA (nothing is heated). hardware/mechanical/out/print/rail-{far,near}.3mf; print on the outer face, no supports. rail-far carries the two cross beams, standing up"
 15,8,"M4 knurled brass inserts, 8 L × 6 OD",,,,,,to source,,"In Ø5.6 holes: 3 per rail for the lid screws, 1 in each cross-beam end"
-16,4,"Rubber feet / pads",,,,,,to source,,"Under the rails"
+16,4,"Self-adhesive rubber bumpers, about 12 mm",,,,,,optional,,"Under the rail end posts, for grip. The rails stand on their end posts without them"
 17,1,"Chassis bonding hardware: ring lug, star washer, M3 screw and nut",,,,,,to source,,"Bond triax outer shield to lid; verify continuity to casting"
 18,1,"Chassis link screw: M3 screw, nut, star washer and solder lug in the lid",,,,,,to source,,"Inside the shield near the triax; target for the removable plane-to-chassis link. Separate from the triax shell bond"
 19,2,"4-40 screws, length to suit (lid 3.0 mm into 6.4 mm bushing)",,,,,,to source,,"Terminal block to lid, from below"

@@ -8,7 +8,7 @@ public sealed record LidP(double Length, double Width, double Plate, double RibO
     double RibWall, double RibHeight, double ScrewHoleD, double ScrewReliefD);
 public sealed record CastingP(double Height, double InnerLength, double InnerWidth, double Floor, double BossD);
 public sealed record ScrewsP(double SpanX, double SpanY, double HeadD, double HeadH);
-public sealed record RailsP(double Height, double PadH, double PadD, double YInner, double YOuter, double X0, double X1,
+public sealed record RailsP(double Height, double PostW, double Recess, double YInner, double YOuter, double X0, double X1,
     double TopSkin, double BottomFlange, double Strut, int Panels, double WindowRadius, double ScrewL, double ScrewHoleD, double ScrewHeadD, double ScrewHeadH);
 public sealed record BeamsP(double X, double Width, double ScrewL, double ScrewHoleD, double CounterboreD);
 public sealed record InsertP(double Od, double Length, double Hole, double BossOd);

@@ -16,7 +16,8 @@ static class Assembly
     public static int Build(SldWorks app, Layout L, string outDir, bool probe)
     {
         string sldprt = Path.Combine(outDir, "sldprt");
-        CloseLeftovers(app, sldprt);
+        int stale = Sw.CloseOurs(app, sldprt);   // a previous run's assembly, and anything a crashed run left open
+        if (stale > 0) Sw.Log($"closed {stale} document(s) left from an earlier run");
         SelfTest(app);
 
         var defs = Parts.All(L).ToList();
@@ -38,6 +39,7 @@ static class Assembly
 
         int year = 1992 + int.Parse(app.RevisionNumber().Split('.')[0]);
         var asmDoc = (ModelDoc2)app.NewDocument($@"C:\ProgramData\SolidWorks\SOLIDWORKS {year}\templates\Assembly.asmdot", 0, 0, 0);
+        Sw.MarkOurs(asmDoc);
         var asm = (AssemblyDoc)asmDoc;
         var math = (MathUtility)app.GetMathUtility();
         var identity = (MathTransform)math.CreateTransform(new double[] { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 });
@@ -102,7 +104,8 @@ static class Assembly
             Sw.Log("wrote fixture-exploded.png");
         }
         asmDoc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e1, ref w1);
-        Sw.Log("saved; assembly left open in SOLIDWORKS (exploded)");
+        int extra = Sw.CloseOurs(app, sldprt, keep: asmDoc);
+        Sw.Log($"saved; assembly left open in SOLIDWORKS (exploded){(extra > 0 ? $", {extra} other window(s) closed" : "")}. `SwBuild close` closes it");
         return clashes;
     }
 
@@ -146,20 +149,5 @@ static class Assembly
             File.Delete(f);
             Sw.Log($"deleted stale sldprt/{n}.SLDPRT");
         }
-    }
-
-    /// <summary>Close a previous run's assembly and any part loaded from out/sldprt, so the files can be rewritten.</summary>
-    internal static void CloseLeftovers(SldWorks app, string sldprt)
-    {
-        string root = Path.GetFullPath(sldprt);
-        foreach (ModelDoc2 d in (object[]?)app.GetDocuments() ?? [])
-        {
-            string path = d.GetPathName();
-            bool ours = path.StartsWith(root, StringComparison.OrdinalIgnoreCase)
-                || (path == "" && d.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY);
-            if (ours && d.Visible) app.CloseDoc(d.GetTitle());
-        }
-        foreach (ModelDoc2 d in (object[]?)app.GetDocuments() ?? [])
-            if (d.GetPathName().StartsWith(root, StringComparison.OrdinalIgnoreCase)) app.CloseDoc(d.GetTitle());
     }
 }

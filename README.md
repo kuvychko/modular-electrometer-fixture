@@ -23,7 +23,7 @@ The device under test (DUT) sits on a removable 102 × 102 × 6.7 mm PTFE plate.
 
 | Part | Function | Design detail |
 |---|---|---|
-| Two permanent printed side rails (PLA) | Carry the base and give cables room to turn | Run lengthwise, inboard of the six lid screws. Both ends stay open for cable exits. Truss with rounded triangular windows, printed on its side without supports; M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts. Two cross beams, printed standing up on one rail, are screwed to the other at the bottom. Rubber pads, independent fasteners |
+| Two permanent printed side rails (PLA) | Carry the base and give cables room to turn | Run lengthwise, inboard of the six lid screws. Both ends stay open for cable exits. Truss with rounded triangular windows, printed on its side without supports; M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts. Two cross beams, printed standing up on one rail, are screwed to the other at the bottom. Each rail stands on its two end posts (bottom edge recessed 1.5 mm between them); stick-on rubber bumpers optional. Independent fasteners |
 | Original aluminum lid | Supports the entire assembly | 3.0 mm plate, 3.6 mm retainer rib facing up. All five connectors mate from below. One chassis screw inside the shield for the plane link |
 | Fiberglass terminal block | Bias, excitation and reference wiring | Mounts on the lid on its two 6.4 mm aluminum bushings with 4-40 screws, across the full width. 2 × 12 turret posts |
 | Nylon M3 standoffs (10 mm) | Separate copper from chassis | Check both faces, screw heads and exposed edges |
@@ -107,7 +107,7 @@ The parts list with quantities, part numbers, datasheet links and status is in [
 | 1 | PTFE plate | 102 × 102 × 6.7 mm (as received) |
 | 1 | Copper-clad FR-4 | About 110 × 110 × 1.6 mm |
 | 1 | Triax cable | Two-lug instrument end to three-lug fixture end |
-| 2 | Printed side rails | PLA, with rubber pads and threaded inserts |
+| 2 | Printed side rails | PLA, with threaded inserts; optional stick-on rubber bumpers |
 | As fitted | Mounting and wiring hardware | Nylon M3 standoffs and screws, M3 chassis link screw with solder lug, link hardware, wire and chassis bonding hardware |
 
 The 16 terminals are allocated as eight on the removable module and eight spares. Turrets on the module's left edge take HI and INNER, wired flexibly from the triax. Install only the terminals that serve a defined purpose.

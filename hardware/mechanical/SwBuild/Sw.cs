@@ -58,7 +58,44 @@ static class Sw
             ?? throw new InvalidOperationException($"NewDocument failed for template '{template}'.");
         doc.SketchManager.AddToDB = true;
         doc.SketchManager.DisplayWhenAdded = false;
+        MarkOurs(doc);
         return doc;
+    }
+
+    /// <summary>Custom property that marks a document as made by this generator, saved or not.</summary>
+    const string OwnerProperty = "SwBuild";
+
+    /// <summary>Tag a document as ours, so CloseOurs can find it after a crash, even unsaved.</summary>
+    public static void MarkOurs(ModelDoc2 doc) =>
+        doc.Extension.get_CustomPropertyManager("").Add3(OwnerProperty, (int)swCustomInfoType_e.swCustomInfoText,
+            "modular-electrometer-fixture generator", (int)swCustomPropertyAddOption_e.swCustomPropertyReplaceValue);
+
+    static bool IsOurs(ModelDoc2 doc, string? root)
+    {
+        if (root != null && doc.GetPathName().StartsWith(root, StringComparison.OrdinalIgnoreCase)) return true;
+        var names = (object[]?)doc.Extension.get_CustomPropertyManager("").GetNames() ?? [];
+        return names.Cast<string>().Contains(OwnerProperty);
+    }
+
+    /// <summary>
+    /// Close every document this generator made (tagged, or saved under root), assemblies first so
+    /// their parts unload with them, without saving; `keep` stays open. Returns the number closed.
+    /// Never touches the user's own documents.
+    /// </summary>
+    public static int CloseOurs(SldWorks app, string? root, ModelDoc2? keep = null)
+    {
+        root = root == null ? null : Path.GetFullPath(root);
+        int closed = 0;
+        foreach (int type in new[] { (int)swDocumentTypes_e.swDocASSEMBLY, (int)swDocumentTypes_e.swDocPART })
+            foreach (ModelDoc2 d in ((object[]?)app.GetDocuments() ?? []).Cast<ModelDoc2>().ToList())
+            {
+                if (d.GetType() != type || (keep != null && d.GetTitle() == keep.GetTitle()) || !IsOurs(d, root)) continue;
+                // A part the kept assembly references stays loaded (no window) until the assembly closes.
+                if (keep != null && type == (int)swDocumentTypes_e.swDocPART && !d.Visible) continue;
+                app.CloseDoc(d.GetTitle());
+                closed++;
+            }
+        return closed;
     }
 
     /// <summary>Suppress UI and graphics churn while a model is being built; restore afterwards.</summary>

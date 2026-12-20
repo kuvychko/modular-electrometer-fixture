@@ -21,8 +21,10 @@ public sealed class Layout(Params p)
     public double BlockZ0 => P.Block.BushingH;
     public double BlockZ1 => BlockZ0 + P.Block.Thickness;
     public double RailTop => LidZ0;
-    public double PadBottom => LidZ0 - P.Rails.Height;
-    public double RailBottom => PadBottom + P.Rails.PadH;
+    /// <summary>Bench level: the end posts stand on it; between them the bottom edge is recessed.</summary>
+    public double RailBottom => LidZ0 - P.Rails.Height;
+    /// <summary>Underside of the bottom flange between the end posts.</summary>
+    public double ChordBottom => RailBottom + P.Rails.Recess;
     public double CastingInnerTop => P.Casting.Height - P.Casting.Floor;
 
     public double RibInnerHalfLength => P.Lid.RibOuterLength / 2 - P.Lid.RibWall;
@@ -116,8 +118,8 @@ public sealed class Layout(Params p)
     public IEnumerable<(double X, double Y, double D, double Depth)> RailPockets() =>
         UnderLidHardware().Where(h => OnRail(h.X, h.Y, h.D));
 
-    /// <summary>End posts: solid full height under the rubber pads.</summary>
-    public double RailEndBand => 10 + P.Rails.PadD / 2 + 1;
+    /// <summary>End posts: solid full height; the rail stands on them alone.</summary>
+    public double RailEndBand => P.Rails.PostW;
 
     /// <summary>Top flange depth: the insert hole plus a skin, so every insert sits in solid material.</summary>
     public double RailTopFlange => P.Inserts.M4.Length + 1 + P.Rails.TopSkin;
@@ -132,7 +134,7 @@ public sealed class Layout(Params p)
     {
         var r = P.Rails; double d = r.Strut / 2;
         double a = r.X0 + RailEndBand - d, b = r.X1 - RailEndBand + d;
-        double zt = RailTop - RailTopFlange + d, zb = RailBottom + r.BottomFlange - d;
+        double zt = RailTop - RailTopFlange + d, zb = ChordBottom + r.BottomFlange - d;
         int m = r.Panels;
         double X(int j) => a + j * (b - a) / m;
         double Z(int j) => j % 2 == 0 ? zb : zt;   // even nodes on the bottom chord, odd on the top
@@ -169,14 +171,14 @@ public sealed class Layout(Params p)
     {
         var r = P.Rails; double d = r.Strut / 2;
         double span = r.X1 - r.X0 - 2 * RailEndBand + 2 * d;
-        double rise = (RailTop - RailTopFlange + d) - (RailBottom + r.BottomFlange - d);
+        double rise = (RailTop - RailTopFlange + d) - (ChordBottom + r.BottomFlange - d);
         return Math.Atan2(rise, span / r.Panels) * 180 / Math.PI;
     }
 
     // Cross beams: part of rail-far, spanning the gap to rail-near's inner face, flush with the bottom flange.
     public IEnumerable<double> BeamXs() => [-P.Beams.X, P.Beams.X];
-    public double BeamZ0 => RailBottom;
-    public double BeamZ1 => RailBottom + P.Rails.BottomFlange;
+    public double BeamZ0 => ChordBottom;
+    public double BeamZ1 => ChordBottom + P.Rails.BottomFlange;
     public double BeamAxisZ => (BeamZ0 + BeamZ1) / 2;
     /// <summary>Counterbore depth in rail-near's outer face, so the screw engages the full insert length.</summary>
     public double BeamCounterbore => (P.Rails.YOuter - P.Rails.YInner) - (P.Beams.ScrewL - P.Inserts.M4.Length);
@@ -219,6 +221,8 @@ public sealed class Layout(Params p)
         var rl = p.Rails; var m4 = p.Inserts.M4;
         Require(rl.YOuter - rl.YInner >= m4.BossOd, "rail is narrower than the M4 insert boss");
         Require(rl.TopSkin >= 1.2, "rail top skin under 1.2 mm is too thin to carry the lid");
+        Require(rl.Recess >= 0.5 && rl.Recess <= 3, $"rail bottom recess {rl.Recess} should be 0.5–3 mm: enough to stop rocking, not enough to weaken the chord");
+        Require(rl.PostW >= 14, $"rail end posts {rl.PostW} wide cannot take a 12 mm stick-on bumper");
         double engage = rl.ScrewL - p.Lid.Plate;
         Require(engage >= 0.8 * m4.Length && engage <= m4.Length + 0.8, $"M4 × {rl.ScrewL} rail screw engages {engage:0.#} mm of the {m4.Length} mm insert");
         foreach (var (x, y) in RailScrews())
@@ -276,7 +280,7 @@ public sealed class Layout(Params p)
     }
 
     public override string ToString() =>
-        $"  Yc {Yc:0.##}; FR-4 Z {Fr4Z0}…{Fr4Z1}; PTFE Z {PtfeZ0}…{PtfeZ1:0.##}; block Z {BlockZ0}…{BlockZ1}; rails Z {PadBottom}…{RailTop}\n" +
+        $"  Yc {Yc:0.##}; FR-4 Z {Fr4Z0}…{Fr4Z1}; PTFE Z {PtfeZ0}…{PtfeZ1:0.##}; block Z {BlockZ0}…{BlockZ1}; rails Z {RailBottom}…{RailTop} (recess {P.Rails.Recess} between the posts)\n" +
         $"  excitation: {string.Join(", ", Excitation().Select(e => $"{e.Name}@Y{e.Y:0.##}"))}\n" +
         $"  rails: {RailWindows().Count()} truss windows, diagonals {StrutAngle():0}°, {RailHollowFraction():P0} open; " +
         $"beams at X ±{P.Beams.X}, Z {BeamZ0}…{BeamZ1}, counterbore {BeamCounterbore:0.#} deep\n  PTFE turret holes {TurretHoles().Count()} (incl. test)";

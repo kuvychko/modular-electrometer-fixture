@@ -20,7 +20,7 @@
   // vertical holes and need no support. Top flange carries the inserts (insert + 1 + topSkin deep);
   // the bottom flange is deep enough to take the cross-beam screws. `panels` is the Warren truss panel
   // count (even keeps it symmetric). M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts.
-  "rails": { "height": 80.0, "padH": 3.0, "padD": 12.0, "yInner": 40.0, "yOuter": 55.0, "x0": -95.0, "x1": 95.0,
+  "rails": { "height": 80.0, "postW": 17.0, "recess": 1.5, "yInner": 40.0, "yOuter": 55.0, "x0": -95.0, "x1": 95.0,
              "topSkin": 2.4, "bottomFlange": 13.0, "strut": 5.0, "panels": 4, "windowRadius": 4.0,
              "screwL": 10.0, "screwHoleD": 4.5, "screwHeadD": 8.0, "screwHeadH": 3.1 },
   // Cross beams tying the rails together at the bottom, at X = ±x, inboard of the cable drops. They are

@@ -20,7 +20,15 @@ switch (command)
         var L = new Layout(Params.Load(paramsPath));
         Console.WriteLine(L);
         bool probe = args.Contains("--probe");
-        int n = Assembly.Build(Connect(), L, outDir, probe);
+        var app = Connect();
+        int n;
+        try { n = Assembly.Build(app, L, outDir, probe); }
+        catch
+        {
+            // Don't leave half-built documents behind to bog SOLIDWORKS down.
+            Console.WriteLine($"  build failed; closed {Sw.CloseOurs(app, Path.Combine(outDir, "sldprt"))} generator document(s)");
+            throw;
+        }
         if (probe)
         {
             Console.WriteLine(n == 1 ? "probe detected: interference check works" : $"probe FAILED: expected 1 interference, got {n}");
@@ -30,6 +38,20 @@ switch (command)
         return n == 0 ? 0 : 1;
     }
 
+    case "close":
+    {
+        var app = Connect();
+        Console.WriteLine($"closed {Sw.CloseOurs(app, Path.Combine(outDir, "sldprt"))} generator document(s)");
+        // Report the rest without touching it: it may be the user's own work.
+        var rest = ((object[]?)app.GetDocuments() ?? []).Cast<SolidWorks.Interop.sldworks.ModelDoc2>().Where(d => d.Visible).ToList();
+        foreach (var d in rest)
+            Console.WriteLine($"  still open: {d.GetTitle()}{(d.GetPathName() == "" ? " (never saved)" : "")}");
+        if (rest.Count > 0) Console.WriteLine("  left as is: not tagged as the generator's; close them in SOLIDWORKS if they are leftovers");
+        int hidden = (((object[]?)app.GetDocuments() ?? []).Length) - rest.Count;
+        if (hidden > 0) Console.WriteLine($"  {hidden} more loaded without a window (referenced by an open assembly)");
+        return 0;
+    }
+
     default:
         Console.WriteLine("""
             usage: SwBuild <command>
@@ -37,6 +59,8 @@ switch (command)
               assembly           build all parts, check interference, export STEP/PNG, leave the
                                  review assembly (casting lifted) open in SOLIDWORKS
               assembly --probe   same, plus a deliberate overlap the check must report
+              close              close every document the generator opened, including the
+                                 review assembly; never touches your own documents
             """);
         return command == "help" ? 0 : 2;
 }

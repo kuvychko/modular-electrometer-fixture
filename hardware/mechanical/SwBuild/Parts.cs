@@ -13,7 +13,6 @@ static class Parts
     public static readonly Look Aluminum = new(0.78, 0.79, 0.82);
     public static readonly Look Casting = new(0.55, 0.58, 0.63, 0.35);
     public static readonly Look Pla = new(0.95, 0.50, 0.10);
-    public static readonly Look Rubber = new(0.10, 0.10, 0.10);
     public static readonly Look Nylon = new(0.95, 0.92, 0.80);
     public static readonly Look Fr4 = new(0.45, 0.60, 0.30);
     public static readonly Look Copper = new(0.85, 0.45, 0.20);
@@ -68,13 +67,15 @@ static class Parts
         // --- Rails (PLA), one part each so each exports for printing: a Warren truss with triangular
         // windows through the thickness. Printed on its side, the windows are vertical holes, so nothing
         // overhangs. M4 × 8 × 6 knurled inserts in the top flange take M4 × 10 screws down through the lid. ---
-        var pads = new Solid();
         var m4 = p.Inserts.M4; var rp = p.Rails;
         foreach (var s in new[] { 1, -1 })
         {
             double y0 = L.RailY0(s), y1 = L.RailY1(s);
             var rail = new Solid().Box(rp.X0, y0, rp.X1, y1, L.RailBottom, L.RailTop);
             foreach (var w in L.RailWindows()) rail.CutPolyY(w, y0, y1, rp.WindowRadius);
+            // Recess the bottom edge between the end posts, so the rail stands on its two posts and a
+            // slightly warped print cannot rock. It is part of the flat profile: no support, no draft.
+            rail.CutBox(rp.X0 + rp.PostW, y0, rp.X1 - rp.PostW, y1, L.RailBottom, L.ChordBottom);
             foreach (var (x, y, d, depth) in L.RailPockets())
                 if (y > y0 - d && y < y1 + d) rail.CutCyl(x, y, d + 1.5, L.RailTop - depth - 0.5, L.RailTop);
             foreach (var (x, y) in L.RailScrews())
@@ -92,10 +93,7 @@ static class Parts
                         .CutCylY(x, L.BeamAxisZ, bm.CounterboreD, nearOuter, nearOuter + L.BeamCounterbore);
             }
             yield return new(s > 0 ? "rail-far" : "rail-near", rail, Pla, Print: true);
-            foreach (var x in new[] { rp.X0 + 10, rp.X1 - 10 })
-                pads.Cyl(x, (y0 + y1) / 2, rp.PadD, L.PadBottom, L.RailBottom);
         }
-        yield return new("rail-pads", pads, Rubber);
 
         // --- Nylon standoffs and screw heads. ---
         var lower = new Solid();
