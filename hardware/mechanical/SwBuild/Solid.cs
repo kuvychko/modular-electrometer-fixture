@@ -42,6 +42,17 @@ public sealed class Solid
 
     public Solid CutCyl(double x, double y, double d, double z0, double z1) => Add(new(true, Axis.Z, z0, z1, new Circle(x, y, d), false));
 
+    /// <summary>Box along Y, from y0 to y1, with section x0…x1 × z0…z1.</summary>
+    public Solid BoxY(double x0, double z0, double x1, double z1, double y0, double y1) =>
+        Add(new(false, Axis.Y, Math.Min(y0, y1), Math.Max(y0, y1), R(x0, z0, x1, z1), false));
+
+    /// <summary>Cylinder along Y at (x, z), from y0 to y1.</summary>
+    public Solid CylY(double x, double z, double d, double y0, double y1) =>
+        Add(new(false, Axis.Y, Math.Min(y0, y1), Math.Max(y0, y1), new Circle(x, z, d), false));
+
+    public Solid CutCylY(double x, double z, double d, double y0, double y1) =>
+        Add(new(true, Axis.Y, Math.Min(y0, y1), Math.Max(y0, y1), new Circle(x, z, d), false));
+
     /// <summary>Convex polygon window through Y, from y0 to y1; points are (X, Z). Corners are rounded to `radius` (0 = sharp).</summary>
     public Solid CutPolyY(IEnumerable<(double X, double Z)> pts, double y0, double y1, double radius = 0) =>
         Add(new(true, Axis.Y, Math.Min(y0, y1), Math.Max(y0, y1), new Poly(pts.ToArray(), radius), false));

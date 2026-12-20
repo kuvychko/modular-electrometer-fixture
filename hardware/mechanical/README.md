@@ -12,7 +12,7 @@ The model is for layout review, not for machining. Purchased parts (casting, con
 | `out/fixture-open.png` | Casting hidden |
 | `out/fixture-plan.png` | Plan view, casting hidden, triax on the left, far wall at the top |
 | `out/fixture-underside.png` | Rails, connector fronts and plug envelopes |
-| `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print on the side: one 190 × 80 face on the bed. The windows are then vertical holes, so no supports are needed |
+| `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print each on its outer 190 × 80 face. The windows are then vertical holes and `rail-far`'s cross beams stand straight up, so no supports are needed |
 | `out/print/ptfe-drill-jig.*` | The PTFE drilling jig. Print top-face down (pocket up), no supports. Not part of the assembly |
 
 The PNGs render in greyscale. The colours show in SOLIDWORKS.
@@ -40,7 +40,9 @@ The PNGs render in greyscale. The colours show in SOLIDWORKS.
 
 ## Rails
 
-Each rail is a Warren truss, 15 mm thick: an 11.4 mm top flange, a 5 mm bottom flange, solid end posts under the rubber pads, and 5 mm diagonals at about 60°. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut. The screw heads end up under the FR-4, so fit the rails before the stack.
+Each rail is a four-panel Warren truss, 15 mm thick: an 11.4 mm top flange, a 13 mm bottom flange, solid end posts under the rubber pads, and 5 mm diagonals at about 55°. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut. The screw heads end up under the FR-4, so fit the rails before the stack.
+
+Two cross beams tie the rails together at the bottom, at X = ±60. That is inboard of the cable drops at X = ±88, so cables still leave freely through the open ends. The beams are part of `rail-far`: 12 × 13 mm, flush with its bottom flange, and 80 mm long to `rail-near`'s inner face. Print `rail-far` on its outer face so the beams stand straight up with no supports. Each beam end takes another M4 knurled insert. An M4 × 16 screw comes in from `rail-near`'s outer face, through a Ø4.5 hole from a Ø8.5 × 7 mm counterbore. That leaves 8 mm of rail clamped and 8 mm of the insert engaged. Join the rails first, then screw them to the lid. The Ø4.5 lid holes absorb the small tolerance in the beam length.
 
 Suggested print settings: PLA, 4 perimeters, 30 % infill. Set the inserts square with a soldering iron or an insert press.
 
@@ -89,6 +91,7 @@ Each run starts with a self-test that measures the extrude and cut direction fla
   - inboard of the lid screw heads, and at least as wide as the insert boss
   - no insert under a pocket, and no pocket through the top flange
   - the M4 screws engage at least 80 % of the insert
-  - every truss window large enough for its corner radius
+  - every truss window large enough for its corner radius; an even panel count, with diagonals at 45–70°
+  - cross beams at least as large as the insert boss, at least 5 mm inboard of the cable drops; the counterbore sinks the screw head, leaves 2 mm of flange around it and at least 4 mm of rail clamped
 - Jig skirt shorter than the plate; jig window clear of every guide hole
 - At least 10 mm between the module turrets and the casting floor

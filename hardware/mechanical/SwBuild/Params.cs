@@ -9,7 +9,8 @@ public sealed record LidP(double Length, double Width, double Plate, double RibO
 public sealed record CastingP(double Height, double InnerLength, double InnerWidth, double Floor, double BossD);
 public sealed record ScrewsP(double SpanX, double SpanY, double HeadD, double HeadH);
 public sealed record RailsP(double Height, double PadH, double PadD, double YInner, double YOuter, double X0, double X1,
-    double TopSkin, double BottomFlange, double Strut, double StrutAngle, double WindowRadius, double ScrewL, double ScrewHoleD, double ScrewHeadD, double ScrewHeadH);
+    double TopSkin, double BottomFlange, double Strut, int Panels, double WindowRadius, double ScrewL, double ScrewHoleD, double ScrewHeadD, double ScrewHeadH);
+public sealed record BeamsP(double X, double Width, double ScrewL, double ScrewHoleD, double CounterboreD);
 public sealed record InsertP(double Od, double Length, double Hole, double BossOd);
 public sealed record InsertsP(InsertP M4);
 public sealed record Fr4P(double X0, double X1, double Width, double Thickness, double Copper, double Standoff, double StandoffInset);
@@ -30,7 +31,7 @@ public sealed record ExcitationP(double X, double Pitch, string[] Order);
 public sealed record LinkScrewP(double X, double Y, double HoleD, double HeadD, double HeadH, double LugD, double LugH);
 
 public sealed record Params(
-    LidP Lid, CastingP Casting, ScrewsP Screws, RailsP Rails, InsertsP Inserts, Fr4P Fr4, StandoffP Standoff, PtfeP Ptfe,
+    LidP Lid, CastingP Casting, ScrewsP Screws, RailsP Rails, BeamsP Beams, InsertsP Inserts, Fr4P Fr4, StandoffP Standoff, PtfeP Ptfe,
     TurretP Turret, double[][] ModuleTurrets, double[] TestTurret, JigP Jig, BlockP Block, ConnP Triax, ConnP Bnc, BananaP Banana,
     ExcitationP Excitation, LinkScrewP LinkScrew, double CableDrop)
 {

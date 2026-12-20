@@ -75,6 +75,18 @@ static class Parts
                 if (y > y0 - d && y < y1 + d) rail.CutCyl(x, y, d + 1.5, L.RailTop - depth - 0.5, L.RailTop);
             foreach (var (x, y) in L.RailScrews())
                 if (y > y0 && y < y1) rail.CutCyl(x, y, m4.Hole, L.RailTop - m4.Length - 1, L.RailTop);
+            // Cross beams: grown from rail-far (2 mm into its bottom flange) to rail-near's inner face,
+            // with an insert hole in the free end; rail-near takes the screw through a counterbore.
+            var bm = p.Beams; double near = L.RailY1(-1), nearOuter = L.RailY0(-1);
+            foreach (var x in L.BeamXs())
+            {
+                if (s > 0)
+                    rail.BoxY(x - bm.Width / 2, L.BeamZ0, x + bm.Width / 2, L.BeamZ1, near, y0 + 2)
+                        .CutCylY(x, L.BeamAxisZ, m4.Hole, near, near + m4.Length + 1);
+                else
+                    rail.CutCylY(x, L.BeamAxisZ, bm.ScrewHoleD, y0, y1)
+                        .CutCylY(x, L.BeamAxisZ, bm.CounterboreD, nearOuter, nearOuter + L.BeamCounterbore);
+            }
             yield return new(s > 0 ? "rail-far" : "rail-near", rail, Pla, Print: true);
             foreach (var x in new[] { rp.X0 + 10, rp.X1 - 10 })
                 pads.Cyl(x, (y0 + y1) / 2, rp.PadD, L.PadBottom, L.RailBottom);
@@ -154,6 +166,8 @@ static class Parts
             hw.Cyl(x, y, p.Screws.HeadD, z0 - p.Screws.HeadH, z0).Cyl(x, y, 3.4, z0, 9);
         foreach (var (x, y) in L.BlockBushings()) hw.Cyl(x, y, b.ScrewHeadD, z0 - b.ScrewHeadH, z0);
         foreach (var (x, y) in L.RailScrews()) hw.Cyl(x, y, p.Rails.ScrewHeadD, 0, p.Rails.ScrewHeadH);
+        double cbFloor = L.RailY0(-1) + L.BeamCounterbore;   // beam screw heads, seated in rail-near's counterbores
+        foreach (var x in L.BeamXs()) hw.CylY(x, L.BeamAxisZ, p.Rails.ScrewHeadD, cbFloor - p.Rails.ScrewHeadH, cbFloor);
         hw.Cyl(p.LinkScrew.X, p.LinkScrew.Y, 6.4, z0 - 2.4, z0);
         yield return new("hardware", hw, Steel);
 

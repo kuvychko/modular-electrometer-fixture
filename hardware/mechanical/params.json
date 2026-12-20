@@ -18,10 +18,16 @@
 
   // Rails: a truss printed on its side (one 190 × 80 face on the bed), so the triangular windows are
   // vertical holes and need no support. Top flange carries the inserts (insert + 1 + topSkin deep);
-  // struts run at strutAngle from horizontal. M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts.
+  // the bottom flange is deep enough to take the cross-beam screws. `panels` is the Warren truss panel
+  // count (even keeps it symmetric). M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts.
   "rails": { "height": 80.0, "padH": 3.0, "padD": 12.0, "yInner": 40.0, "yOuter": 55.0, "x0": -95.0, "x1": 95.0,
-             "topSkin": 2.4, "bottomFlange": 5.0, "strut": 5.0, "strutAngle": 60.0, "windowRadius": 4.0,
+             "topSkin": 2.4, "bottomFlange": 13.0, "strut": 5.0, "panels": 4, "windowRadius": 4.0,
              "screwL": 10.0, "screwHoleD": 4.5, "screwHeadD": 8.0, "screwHeadH": 3.1 },
+  // Cross beams tying the rails together at the bottom, at X = ±x, inboard of the cable drops. They are
+  // part of rail-far, flush with its bottom flange (bottomFlange tall, width wide), and stand straight up
+  // when the rail is printed on its outer face. Each free end takes an M4 insert; an M4 × screwL screw
+  // comes in through a counterbore in rail-near's outer face.
+  "beams": { "x": 60.0, "width": 12.0, "screwL": 16.0, "screwHoleD": 4.5, "counterboreD": 8.5 },
   // Knurled brass inserts for the rails: M4, 8 long, 6 OD, set in a 5.6 mm hole.
   "inserts": { "m4": { "od": 6.0, "length": 8.0, "hole": 5.6, "bossOd": 10.0 } },
 

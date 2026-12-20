@@ -124,7 +124,7 @@ public sealed class Layout(Params p)
 
     /// <summary>
     /// Triangular windows through each rail, as (X, Z) polygons: a Warren truss between the end posts
-    /// and the flanges, struts at about StrutAngle from horizontal and Strut wide. Each window is the
+    /// and the flanges, Panels panels, struts Strut wide. Each window is the
     /// panel triangle shrunk about its incentre by half a strut, so every member (flange, post,
     /// diagonal) comes out at its nominal width.
     /// </summary>
@@ -133,8 +133,7 @@ public sealed class Layout(Params p)
         var r = P.Rails; double d = r.Strut / 2;
         double a = r.X0 + RailEndBand - d, b = r.X1 - RailEndBand + d;
         double zt = RailTop - RailTopFlange + d, zb = RailBottom + r.BottomFlange - d;
-        double run = (zt - zb) / Math.Tan(r.StrutAngle * Math.PI / 180);
-        int m = Math.Max(2, (int)Math.Round((b - a) / run));
+        int m = r.Panels;
         double X(int j) => a + j * (b - a) / m;
         double Z(int j) => j % 2 == 0 ? zb : zt;   // even nodes on the bottom chord, odd on the top
 
@@ -164,6 +163,23 @@ public sealed class Layout(Params p)
         double area = Math.Abs((t[1].X - t[0].X) * (t[2].Z - t[0].Z) - (t[2].X - t[0].X) * (t[1].Z - t[0].Z)) / 2;
         return 2 * area / (L(0, 1) + L(1, 2) + L(0, 2));
     }
+
+    /// <summary>Diagonal angle from horizontal, in degrees, between the flange centre lines.</summary>
+    public double StrutAngle()
+    {
+        var r = P.Rails; double d = r.Strut / 2;
+        double span = r.X1 - r.X0 - 2 * RailEndBand + 2 * d;
+        double rise = (RailTop - RailTopFlange + d) - (RailBottom + r.BottomFlange - d);
+        return Math.Atan2(rise, span / r.Panels) * 180 / Math.PI;
+    }
+
+    // Cross beams: part of rail-far, spanning the gap to rail-near's inner face, flush with the bottom flange.
+    public IEnumerable<double> BeamXs() => [-P.Beams.X, P.Beams.X];
+    public double BeamZ0 => RailBottom;
+    public double BeamZ1 => RailBottom + P.Rails.BottomFlange;
+    public double BeamAxisZ => (BeamZ0 + BeamZ1) / 2;
+    /// <summary>Counterbore depth in rail-near's outer face, so the screw engages the full insert length.</summary>
+    public double BeamCounterbore => (P.Rails.YOuter - P.Rails.YInner) - (P.Beams.ScrewL - P.Inserts.M4.Length);
 
     /// <summary>Fraction of the plain rail block the windows remove.</summary>
     public double RailHollowFraction()
@@ -208,8 +224,22 @@ public sealed class Layout(Params p)
                 $"rail insert at X {x} collides with a pocket");
         foreach (var h in RailPockets())
             Require(h.Depth + 0.5 < RailTopFlange - 1, "a rail pocket breaks through the top flange");
+        Require(rl.Panels >= 2 && rl.Panels % 2 == 0, "rails.panels must be even and at least 2, so the truss is symmetric");
+        double ang = StrutAngle();
+        Require(ang >= 45 && ang <= 70, $"truss diagonals at {ang:0}° from horizontal; keep 45–70° (change rails.panels)");
         foreach (var w in RailWindows())
-            Require(Inradius(w) >= Math.Max(3, P.Rails.WindowRadius + 1), "a rail window is too small for its corner radius; lower strutAngle, strut or windowRadius");
+            Require(Inradius(w) >= Math.Max(3, P.Rails.WindowRadius + 1), "a rail window is too small for its corner radius; raise panels' size, or lower strut or windowRadius");
+        // Cross beams.
+        var bm = p.Beams;
+        Require(bm.Width >= m4.BossOd && rl.BottomFlange >= m4.BossOd, $"beam {bm.Width} × {rl.BottomFlange} is smaller than the M4 insert boss {m4.BossOd}");
+        Require(rl.BottomFlange - bm.CounterboreD >= 2 * 2, $"beam counterbore Ø{bm.CounterboreD} leaves under 2 mm of bottom flange above and below it");
+        Require(bm.CounterboreD >= rl.ScrewHeadD + 0.4 && bm.ScrewHoleD > 4, "beam counterbore or clearance hole too small for the M4 screw");
+        double clamp = rl.YOuter - rl.YInner - BeamCounterbore;
+        Require(BeamCounterbore >= rl.ScrewHeadH + 0.5, $"M4 × {bm.ScrewL} beam screw: the counterbore ({BeamCounterbore:0.#}) cannot sink its head; use a longer screw");
+        Require(clamp >= 4, $"M4 × {bm.ScrewL} beam screw clamps only {clamp:0.#} mm of rail-near; use a shorter screw");
+        double cableEdge = Math.Min(p.Excitation.X - Math.Max(p.Bnc.PlugD, p.Banana.PlugD) / 2, -p.Triax.X - p.Triax.PlugD / 2);
+        Require(bm.X + bm.Width / 2 + 5 <= cableEdge, $"cross beams at ±{bm.X} reach within 5 mm of the cable drops (from {cableEdge:0.#})");
+        Require(bm.X + bm.Width / 2 <= rl.X1 && bm.X - bm.Width / 2 >= 0, "cross beams are off the rails");
         foreach (var w in RailWindows()) Solid.RoundCorners(w.Select(q => (q.X, q.Z)).ToArray(), P.Rails.WindowRadius);   // throws if a corner arc does not fit
         // PTFE plate: every hole inside the plate with an edge margin, and clear of the others.
         var holes = TurretHoles().Select(t => (t.X, t.Y, D: p.Turret.FlangeD)).Concat(UpperStandoffs().Select(s => (s.X, s.Y, D: p.Standoff.D))).ToList();
@@ -236,5 +266,6 @@ public sealed class Layout(Params p)
     public override string ToString() =>
         $"  Yc {Yc:0.##}; FR-4 Z {Fr4Z0}…{Fr4Z1}; PTFE Z {PtfeZ0}…{PtfeZ1:0.##}; block Z {BlockZ0}…{BlockZ1}; rails Z {PadBottom}…{RailTop}\n" +
         $"  excitation: {string.Join(", ", Excitation().Select(e => $"{e.Name}@Y{e.Y:0.##}"))}\n" +
-        $"  rails: {RailWindows().Count()} truss windows, {RailHollowFraction():P0} open; PTFE turret holes {TurretHoles().Count()} (incl. test)";
+        $"  rails: {RailWindows().Count()} truss windows, diagonals {StrutAngle():0}°, {RailHollowFraction():P0} open; " +
+        $"beams at X ±{P.Beams.X}, Z {BeamZ0}…{BeamZ1}, counterbore {BeamCounterbore:0.#} deep\n  PTFE turret holes {TurretHoles().Count()} (incl. test)";
 }

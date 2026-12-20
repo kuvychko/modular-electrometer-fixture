@@ -51,7 +51,7 @@ The generator was adapted from the altitude-alerter project's `cad/SwBuild`: .NE
 - Colour part documents rather than components.
 - `Orientation3` takes the view axes as matrix columns.
 
-All geometry is vertical prisms sketched on the plane normal to Z (`Solid.cs`). The fixture frame (X, Y, Z) maps to model (X, −Y, −Z), a 180° rotation, so nothing is mirrored. `CutFromPlane`'s direction flag is the opposite of `ExtrudeFromPlane`'s; the self-test at the start of every run proves both. Run the interference check after every geometry change. Dimensions come from `measurements.md` through `params.json`. The generator is the source of truth: port any GUI edits back into it.
+All geometry is prisms along the fixture axes, each sketched on the default plane normal to its axis (`Solid.cs`). The fixture frame (X, Y, Z) maps to model (X, −Y, −Z), a 180° rotation, so nothing is mirrored. The extrude and cut direction flags are measured at the start of every run (`Sw.CalibratePrisms`), never assumed. Run the interference check after every geometry change. Dimensions come from `measurements.md` through `params.json`. The generator is the source of truth: port any GUI edits back into it.
 
 ## Commands
 
