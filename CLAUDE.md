@@ -31,10 +31,10 @@ This repository is public.
 ## Design invariants
 
 - The frame is viewed from the experiment side. The origin is on the length mid-line, at the far long wall, where the casting's inner wall face meets the lid plate surface. +X runs toward the excitation end (triax at −X), +Y points away from the viewer (so the cavity is at negative Y), and +Z points up into the shield. The frame is right-handed.
-- Along X: triax and the chassis link screw, then the removable PTFE module (100 × 100 × 6, HI and INNER on left-edge turrets), the terminal block (32 × 134, across the width), and the excitation connectors (3 bananas + isolated BNC) on the lid at the right end. The FR-4 stops short of them.
-- Everything mounted on the lid fits inside its retainer rib (about 206.7 mm nominal clear length). The FR-4 runs nearly full width and is notched around the mid-side bosses. The lid has six M3.5 screws, all reachable from below.
+- Along X: triax and the chassis link screw, then the removable PTFE module (100 × 100 × 6, HI and INNER on left-edge turrets), the terminal block (32 × 134, across the width, mounted directly on the lid), and the excitation connectors (3 bananas + isolated BNC) on the lid at the right end. The FR-4 stops short of them.
+- Everything mounted on the lid fits inside its retainer rib (about 206.7 mm nominal clear length). The FR-4 (about 110 × 110) sits under the PTFE plate only and clears the mid-side bosses without notches. The lid has six M3.5 screws, all reachable from below.
 - The BJ770 accepts at most 3.18 mm of panel, and the lid plate is 3.0 mm. Never add coating, shims or spacers at the triax hole.
-- Nylon M3 standoffs throughout. One FR-4 plane under the module and the terminal block, with one removable link to the selected node (LO, INNER, or chassis through the lid screw). Never leave the chassis link in place when the plane follows INNER with GUARD ON.
+- Nylon M3 standoffs throughout. One FR-4 plane under the module only, with one removable link to the selected node (LO, INNER, or chassis through the lid screw). Never leave the chassis link in place when the plane follows INNER with GUARD ON.
 - Rails are PLA, run along X inboard of the screw rows, and leave both ends open for cables.
 - HI never lands on the terminal block. Leakage-critical parts go on PTFE.
 - Keep chassis, LO/COM and the inner shield (guard) separately identifiable. Never route the driven guard to an exposed jack or the enclosure.
