@@ -60,7 +60,7 @@ Keep the PTFE plate centered across the width. Start the CAD model with an 85 ×
 - **Terminal block.** Mount it directly on the lid, with two 4-40 screws from below into its 6.4 mm aluminum bushings. The swaged tails protrude only 0.35 mm, so the block plate sits at 6.4–9.8 mm with about 6 mm of air below it. It clears the 3.6 mm rib it overhangs at each end. Its posts reach about 18.3 mm. The bushings sit 4.8 mm from the block's ends, about 1 mm inside the rib's inner face, so transfer-punch the lid holes from the block itself. Bias leakage from the block goes to chassis, not into the plane, so it never loads the guard drive.
 - **Chassis link screw.** Fit one M3 screw in the lid, inside the shield, next to the FR-4's left edge near the triax. Use a tapped hole, or a through hole with a nut and star washer on the bare aluminum. Fit it with a solder lug so a short removable link can reach the plane's connection point. Keep it separate from the triax shell bond, so the link can be removed without disturbing the chassis bond.
 - **Triax panel thickness.** The lid plate is 3.0 mm, and the BJ770 accepts at most 3.18 mm. Keep the natural finish, and never coat or shim around the triax hole.
-- **Drawing orientation.** Dimension from one datum on the experiment side. Mark every template with its viewing side and the triax end. Test a paper print against the inverted lid to catch mirrored holes.
+- **Drawing orientation.** Dimension from one datum on the experiment side. Every template in `hardware/mechanical/out/templates/` names its viewing side and the triax end. Test a paper print against the inverted lid to catch mirrored holes.
 
 ## Electrical design
 
@@ -162,7 +162,7 @@ Directories are added as the corresponding work becomes available. Entries marke
 | `docs/images/` | Photographs of parts and assemblies |
 | `hardware/bom.csv` | Parts list, quantities, part numbers, datasheet links and status |
 | `hardware/mechanical/measurements.md` | Caliper measurements that drive the CAD |
-| `hardware/mechanical/` | SolidWorks generator, `params.json`, review assembly exports (STEP, PNG) and colour key. *Planned:* drilling templates, rail 3MF |
+| `hardware/mechanical/` | SolidWorks generator, `params.json`, review assembly exports (STEP, PNG), colour key, printable parts (3MF) and 1:1 fabrication templates (PDF) |
 | `hardware/electrical/` | *Planned:* wiring diagram, connector contact map and plane link configurations |
 | `modules/` | *Planned:* one directory per interchangeable assembly, beginning with `general-purpose/` |
 | `experiments/01-fixture-baseline/` | *Planned:* protocol, run metadata, representative data, analysis and figures |

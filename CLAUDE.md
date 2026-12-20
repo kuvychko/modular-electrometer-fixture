@@ -59,4 +59,5 @@ All geometry is prisms along the fixture axes, each sketched on the default plan
 - Check the BOM parses: `Import-Csv hardware/bom.csv | Format-Table item,qty,mpn,status`
 - Validate the design rules (no SOLIDWORKS): `dotnet run --project hardware/mechanical/SwBuild -- check`
 - Build all parts, run the interference check, export STEP/PNG, and leave the review assembly (casting lifted) open: `dotnet run --project hardware/mechanical/SwBuild -- assembly`. Add `--probe` to prove the check reports a deliberate overlap.
+- Write the 1:1 fabrication templates PDF (no SOLIDWORKS): `dotnet run --project hardware/mechanical/SwBuild -- templates` (`--a4` for A4). Regenerate it with any change to `params.json`.
 - Close every generator document, including the review assembly: `dotnet run --project hardware/mechanical/SwBuild -- close`. Generator documents carry an `SwBuild` custom property; close only those, never the user's own.

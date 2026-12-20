@@ -38,6 +38,14 @@ switch (command)
         return n == 0 ? 0 : 1;
     }
 
+    case "templates":
+    {
+        var L = new Layout(Params.Load(paramsPath));
+        string path = Templates.Write(L, outDir, a4: args.Contains("--a4"));
+        Console.WriteLine($"wrote {Path.GetRelativePath(mechDir, path)}");
+        return 0;
+    }
+
     case "close":
     {
         var app = Connect();
@@ -59,6 +67,8 @@ switch (command)
               assembly           build all parts, check interference, export STEP/PNG, leave the
                                  review assembly (casting lifted) open in SOLIDWORKS
               assembly --probe   same, plus a deliberate overlap the check must report
+              templates [--a4]   write 1:1 fabrication templates (lid, FR-4, hole table) to
+                                 out/templates/fabrication-templates.pdf (US Letter by default)
               close              close every document the generator opened, including the
                                  review assembly; never touches your own documents
             """);

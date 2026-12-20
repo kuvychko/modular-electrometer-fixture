@@ -15,6 +15,7 @@ The model is for layout review, not for machining. Purchased parts (casting, con
 | `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print each on its outer 190 × 80 face. The windows are then vertical holes and `rail-far`'s cross beams stand straight up, so no supports are needed |
 | `out/print/ptfe-drill-jig.*` | The PTFE drilling jig. Print top-face down (pocket up), no supports. Not part of the assembly |
 | `out/print/turret-press-tool.*` | Turret press tool for the drill press. Print tip-down (the wide end on the bed), no supports. Not part of the assembly |
+| `out/templates/fabrication-templates.pdf` | 1:1 paper templates: the lid from the experiment side, the lid from the underside, the FR-4 plane, and a hole table. See [Fabrication templates](#fabrication-templates) |
 
 The PNGs render in greyscale. The colours show in SOLIDWORKS.
 
@@ -81,6 +82,26 @@ If you only have half-millimetre drill steps (2.0, 3.0, 3.5), go straight from 3
 
 **Using the M3 grid.** PTFE threads are soft and creep under load. Prefer nylon or PEEK screws, tightened by fingers only, for light accessories. Metal screws are fine for an accessory that is meant to be at a defined potential, but keep their tips from reaching more than about 3 mm below the plate: the copper plane is 10 mm under it. Keep accessory hardware away from the HI turrets unless it is part of the experiment.
 
+## Fabrication templates
+
+`out/templates/fabrication-templates.pdf` is drawn from the same layout as the CAD, so it cannot drift from the model. Regenerate it with the `templates` command after any change to `params.json`. It has four pages:
+
+1. **Lid, experiment side (rib up).** Cut on the heavy line, the rib's inner face. The sheet then drops inside the rib, which locates it.
+2. **Lid, underside (rail side).** This is the lid flipped over its long edge, so the far wall is at the bottom of the page. Cut on the heavy line and align it with the lid's edges. Use this page or page 1, not both.
+3. **FR-4, copper side up.** The cut line plus its 8 Ø3.2 standoff holes, with the PTFE footprint dashed.
+4. **Hole table.** Every hole, measured from the centre lines and from the part's own triax-end and far edges, for marking out with a rule and square instead of paper.
+
+Every hole has a centre-punch cross and its final outline. D holes also have a dashed inner circle at the undersize drill (see the table below). On both lid pages, dashed circles mark the lid's existing screw holes: check that they line up before punching anything.
+
+**Using them.**
+
+1. Print at 100 % ("Actual size", never "fit to page"). Measure the 100 mm and 4 in bars on every page: printers often scale by 0.5–1 %. If the bars are off, fix the print settings rather than scaling by eye.
+2. Cut the sheet on its heavy line. Fix it flat with a thin, even layer of spray adhesive or a glue stick, or with masking tape all round the edge.
+3. Centre-punch through the paper at every cross, firmly enough to leave a clear dimple. Then peel the paper off before drilling, so the drill doesn't wind it up.
+4. Drill a 2–3 mm pilot at each dimple, then open to size. D holes: open to the undersize drill, then file to the D as described below. The paper is gone by then, so scribe the flat line before you peel it, or measure from the table.
+5. The two terminal-block holes are a check only: transfer-punch them from the block itself.
+6. FR-4: cut it with a fine hacksaw or by scoring deeply on both faces and snapping it, keeping outside the line. File it to the line. Drill the 8 holes at 3.2 mm and deburr the copper side. Fibreglass dust is an irritant, so cut it wet or with extraction, and wear a mask.
+
 ## Connector cutouts in the lid
 
 All three connector types specify a single-flat D cutout. The flat stops the body from turning when the nut is tightened or a plug is twisted on. Use the D for all of them:
@@ -107,6 +128,7 @@ Requires SOLIDWORKS running (developed on 2027), with CommandManager turned off.
 - Validate the design rules (no SOLIDWORKS needed): `dotnet run --project hardware/mechanical/SwBuild -- check`
 - Build everything and leave the review assembly open: `dotnet run --project hardware/mechanical/SwBuild -- assembly`
 - Prove the interference check works: `dotnet run --project hardware/mechanical/SwBuild -- assembly --probe` (adds a deliberate overlap with the lid, which must be reported)
+- Write the 1:1 fabrication templates (no SOLIDWORKS needed): `dotnet run --project hardware/mechanical/SwBuild -- templates` (add `--a4` for A4 paper; US Letter is the default)
 - Close everything the generator opened, including the review assembly, to free memory: `dotnet run --project hardware/mechanical/SwBuild -- close`
 
 Each run starts with a self-test that measures the extrude and cut direction flags on the Y and Z planes using scratch parts, and verifies them. Every document it creates is tagged with an `SwBuild` custom property. Each run first closes tagged documents a crashed or interrupted run left open, and on failure closes what it made. It never touches your own documents. It deletes native parts left over from earlier designs, and ends by writing `out/sldprt/fixture.SLDASM` and closing every generator window except that assembly. Native files are git-ignored and regenerable.
