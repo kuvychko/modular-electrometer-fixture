@@ -35,21 +35,21 @@ The FR-4 stays well clear of the bananas, whose bodies rise about 23 mm above th
 The lid plate measures 3.0 mm, and the BJ770's maximum panel thickness is 0.125 in (3.18 mm). It fits, but only on the bare natural finish. Don't paint, powder-coat or shim the area around the triax hole. The Pomona 5931 accepts panels up to about 7 mm, and the BNC thread is long enough.
 
 ### Terminal block width
-The drawing gives an inside width of 136.84 mm at the rim. The 124.84 mm figure in section A-A is most likely the width between the two mid-side bosses, not the floor width. That would mean each boss stands about 6 mm proud of the wall. A 2° draft over 101 mm narrows each side by only about 3.5 mm. The floor test is the strongest evidence: the floor is the narrowest part of the cavity, and the block (measured 133.6 mm) fitted there with about 4 mm per side. It therefore fits at its working height, 6.4–9.8 mm above the lid. The drawing's 136.84 mm rim width would leave only about 1.6 mm per side, which doesn't match the floor test, so measure the rim width (E2) for the CAD. The block's X range clears the corner bosses (X ≈ ±103) and the mid-side bosses (X = 0).
+The drawing gives an inside width of 136.84 mm at the rim. The 124.84 mm figure in section A-A is most likely the width between the two mid-side bosses, not the floor width. That would mean each boss stands about 6 mm proud of the wall. A 2° draft over 101 mm narrows each side by only about 3.5 mm. The fit is settled by a simpler comparison. The block measures 133.6 mm, slightly shorter than the rib's outer width (133.76 mm), and its bushings lift it above the rib. Whatever clears the rib therefore clears the block, and a trial fit on the lid confirmed it. The block's X range clears the corner bosses (X ≈ ±103) and the mid-side bosses (X = 0).
 
 ### Terminal block mounting
-The block has two aluminum bushings near its ends (Ø4.5 × 6.4 mm, 4-40 thread). Its swaged turret tails protrude only 0.35 mm underneath. It mounts **directly on the lid** with two 4-40 screws from below. The plate sits 6.4–9.8 mm above the lid, with about 6 mm of air under the tails, clearing the 3.6 mm rib it overhangs at each end. Mounting it on the lid rather than on the FR-4 was chosen for three reasons:
+The block has two aluminum bushings (Ø4.5 × 6.4 mm, 4-40 thread), on its width center line and 4.8 mm from each short edge. Its posts form two aligned rows of 12, at a 10.0 mm pitch with the rows 22.5 mm apart, symmetric on the plate. Its swaged turret tails protrude only 0.35 mm underneath. It mounts **directly on the lid** with two 4-40 screws from below. The plate sits 6.4–9.8 mm above the lid, with about 6 mm of air under the tails, clearing the 3.6 mm rib it overhangs at each end. Mounting it on the lid rather than on the FR-4 was chosen for three reasons:
 - The FR-4 shrinks to the module footprint with no boss notches.
 - A smaller plane means less capacitance on the guard drive.
 - Leakage from the bias posts goes to chassis instead of into the plane. With GUARD ON, the plane is the driven guard, and leakage into it would load the 617's guard output.
 
-The bushings sit close to the rib's inner face, so check the screw-hole positions against the rib before drilling. The block is rated for vacuum-tube voltages, so the 617's 300 V guard limit is not a concern for it. It is kept off the HI node for leakage reasons only: anything that needs PTFE-grade insulation goes on the removable module.
+The bushing centers land about 62 mm either side of the width center line, about 1 mm inside the rib's inner face. Transfer-punch the lid holes from the block itself, not from a drawing. The block is rated for vacuum-tube voltages, so the 617's 300 V guard limit is not a concern for it. It is kept off the HI node for leakage reasons only: anything that needs PTFE-grade insulation goes on the removable module.
 
 ### Screw access from below
 With the fixture on 80 mm rails, the screws are driven from underneath. Inboard rails leave all six heads outside the rails, so they can be reached from the side with a stubby driver. The CAD will add a driver-access envelope under each screw and check it for interference.
 
 ### Rail height and cable bend
-The rails are set at 80 mm, and a generous 50 mm allowance covers each mated plug and its strain relief. That leaves about 30 mm for the cable to turn from vertical to horizontal and leave along ±X. That's marginal for a triax cable, whose minimum bend radius is typically several times its diameter. Mock it up with the real cable. If it's tight, raise the rails to about 90 mm or use a right-angle plug.
+The rails are set at 80 mm. The mated triax plug is about 25 mm long, which leaves about 55 mm for the cable to turn from vertical to horizontal and leave along ±X. That is comfortable. The BNC and banana plugs keep a 50 mm allowance, which still leaves about 30 mm for their more flexible leads.
 
 ### Turret allocation
 The terminal block replaces the four aux turrets. The input turrets have moved onto the module's left edge, so the 16 Keystone 11306 turrets are allocated as 8 on the module and 8 spare. The 11306 bushing is 4.19 mm long, so it needs a blind hole in the 6.7 mm PTFE plate. Test the press fit in a PTFE coupon first, because PTFE creeps.
@@ -65,8 +65,6 @@ All of the README's numbers check out:
 One addition: at 10 mV, a 100 µV source or thermoelectric offset is a 1 % error, so measure the applied voltage at the resistor with the source connected.
 
 ## Open items
-- Measure the casting's inside width at the rim, because the drawing and the floor test disagree (E2).
-- Locate the terminal block bushings from the block's short edge, and check that their lid holes clear the rib (T6).
-- Confirm the post layout: 14.5 mm end offsets on a 133.6 mm block imply a 9.5 mm pitch for 12 posts, not 10 (T2–T3).
-- Mock up the triax cable bend under the 80 mm rails (K2–K3).
 - Check whether the FR-4 is double-sided, and how the reverse face is connected (S2).
+
+The measurements are complete enough to start the CAD (phase 2).
