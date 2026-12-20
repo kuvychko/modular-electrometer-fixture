@@ -2,7 +2,7 @@
 
 A SOLIDWORKS generator (`SwBuild/`, C# over the COM API) builds the whole fixture from [`params.json`](params.json), whose values come from [`measurements.md`](measurements.md). It writes a review assembly with the casting lifted straight up off the base, and runs an interference check across every part, fastener and plug envelope. It also exports the printed parts: the two rails and a drilling jig for the PTFE plate.
 
-The model is for layout review, not for machining. Purchased parts (casting, connectors, terminal block) are simplified envelopes, and every feature is a prism: no draft or threads, and D-cut holes are modelled as round holes.
+The model is for layout review, not for machining. Purchased parts (casting, connectors, terminal block) are simplified envelopes, and every feature is a prism: no draft or threads. The lid's connector cutouts are modelled as the datasheet D holes.
 
 | File | Contents |
 |---|---|
@@ -70,6 +70,25 @@ The plate is 102 × 102 × 6.7 mm and gets 13 through holes. Nine take Keystone 
 
 If you only have half-millimetre drill steps (2.0, 3.0, 3.5), go straight from 3.0 to 3.5 at step 3. A 3.0 mm hole is far too tight for the 3.76 mm bushing.
 
+## Connector cutouts in the lid
+
+All three connector types specify a single-flat D cutout. The flat stops the body from turning when the nut is tightened or a plug is twisted on. Use the D for all of them:
+
+| Connector | Round Ø | Across the flat | Centre to flat | Undersize drill, then file |
+|---|---|---|---|---|
+| BJ770 triax | 11.15–11.35 (.439–.447 in) | 10.33–10.51 | 4.75–4.83 (.187–.190 in) | 11 mm step, or 7/16 in (11.11) |
+| 031-10-RFXG1 BNC | 9.7 | 8.85 | 4.0 | 9 mm step, or 9.5 mm |
+| Pomona 5931 banana (× 3) | 11.94 | 10.67 | 4.7 | 11 mm step, or 11.5 mm |
+
+The flats run across the lid (parallel to Y) and face the nearer end: −X at the triax, +X on the excitation row. Lay out and work from the experiment side (the lid's top face).
+
+1. Mark each centre from the experiment-side datum, centre-punch it, and drill a 3 mm pilot.
+2. Open the hole to the undersize step, still round. A step drill (unibit) cuts a clean round hole in 3 mm aluminium. A large twist drill in thin plate tends to grab and leave a lobed hole, so if you use one, clamp the lid flat on scrap wood and feed gently.
+3. Scribe the flat line, square to X, at the centre-to-flat distance from the punch mark.
+4. Bring the round part to size with a half-round or round file. Check it with calipers, and with the connector's thread as a go gauge.
+5. File the flat down to the scribed line last. Check the across-flat dimension with calipers, from the far edge of the round to the flat. Stop as soon as the connector drops in; the flat should be a snug fit.
+6. Deburr lightly. Do not countersink the triax hole: the BJ770 grips at most 3.18 mm of panel, and its nut and washer need full bearing on the bare aluminium for the chassis bond.
+
 ## Commands
 
 Requires SOLIDWORKS running (developed on 2027), with CommandManager turned off.
@@ -86,7 +105,7 @@ Each run starts with a self-test that measures the extrude and cut direction fla
 - FR-4 inside the rib and clear of the mid-side bosses, so no notches are needed
 - PTFE plate within the FR-4. Every PTFE hole at least 2 mm from the edge and from its neighbours. Turret hole smaller than the bushing
 - Terminal block no longer than the rib's outer width, its bushings inside the rib, its tails above the rib
-- Triax body clear of the FR-4; terminal block clear of the excitation row; all lid connectors inside the rib
+- Triax body clear of the FR-4; terminal block clear of the excitation row; all lid connectors inside the rib; every connector cutout has its D flat inside the circle
 - Rails:
   - inboard of the lid screw heads, and at least as wide as the insert boss
   - no insert under a pocket, and no pocket through the top flange

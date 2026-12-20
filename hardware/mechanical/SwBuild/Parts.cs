@@ -43,9 +43,13 @@ static class Parts
                   p.Lid.RibWall, 0, p.Lid.RibHeight);
         foreach (var (x, y) in L.LidScrews())
             lid.CutCyl(x, y, p.Lid.ScrewReliefD, 0, p.Lid.RibHeight).CutCyl(x, y, p.Lid.ScrewHoleD, z0, 0);
-        lid.CutCyl(p.Triax.X, yc, p.Triax.HoleD, z0, 0);
+        // Connector cutouts are D holes (the datasheet cutouts), flats facing the nearer lid end.
+        lid.CutDHole(p.Triax.X, yc, p.Triax.HoleD, p.Triax.Flat, -1, 0, z0, 0);
         foreach (var (n, y) in L.Excitation())
-            lid.CutCyl(p.Excitation.X, y, n == "bnc" ? p.Bnc.HoleD : p.Banana.HoleD, z0, 0);
+        {
+            var (d, f) = n == "bnc" ? (p.Bnc.HoleD, p.Bnc.Flat) : (p.Banana.HoleD, p.Banana.Flat);
+            lid.CutDHole(p.Excitation.X, y, d, f, 1, 0, z0, 0);
+        }
         foreach (var (x, y) in L.BlockBushings()) lid.CutCyl(x, y, p.Block.ScrewHoleD, z0, 0);
         foreach (var (x, y) in L.LowerStandoffs()) lid.CutCyl(x, y, p.Standoff.ScrewHoleD, z0, 0);
         foreach (var (x, y) in L.RailScrews()) lid.CutCyl(x, y, p.Rails.ScrewHoleD, z0, 0);

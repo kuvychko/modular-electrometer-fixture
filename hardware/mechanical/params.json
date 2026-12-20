@@ -60,11 +60,14 @@
     "screwHeadD": 5.5, "screwHeadH": 2.0
   },
 
-  "triax": { "x": -88.0, "holeD": 11.25, "nutD": 14.7, "nutH": 3.2, "bodyD": 9.65, "bodyH": 14.7,
+  // Panel cutouts are D holes per the datasheets: holeD is the diameter, flat the centre-to-flat distance.
+  //   BJ770: Ø.439–.447 in, flat .187–.190 in from centre → Ø11.25, 4.79 (10.42 across the flat).
+  //   031-10-RFXG1: Ø9.7, 8.85 across the flat → 4.0.   Pomona 5931: Ø11.94, 10.67 across the flat → 4.70.
+  "triax": { "x": -88.0, "holeD": 11.25, "flat": 4.79, "nutD": 14.7, "nutH": 3.2, "bodyD": 9.65, "bodyH": 14.7,
              "flangeD": 15.24, "flangeH": 1.6, "frontD": 14.3, "frontH": 14.0, "plugD": 16.0, "plugL": 25.0, "cableD": 6.0 },
-  "bnc":   { "holeD": 9.7, "nutD": 16.0, "nutH": 2.5, "bodyD": 9.7, "bodyH": 16.8,
+  "bnc":   { "holeD": 9.7, "flat": 4.0, "nutD": 16.0, "nutH": 2.5, "bodyD": 9.7, "bodyH": 16.8,
              "flangeD": 12.7, "flangeH": 1.2, "frontD": 9.7, "frontH": 12.0, "plugD": 15.0, "plugL": 20.0, "cableD": 5.0 },
-  "banana": { "holeD": 11.94, "ringD": 14.5, "ringH": 5.08, "bodyD": 12.08, "bodyH": 23.0,
+  "banana": { "holeD": 11.94, "flat": 4.70, "ringD": 14.5, "ringH": 5.08, "bodyD": 12.08, "bodyH": 23.0,
               "flangeD": 14.5, "flangeH": 2.79, "plugD": 10.0, "plugL": 20.0, "cableD": 4.0 },
   // Excitation row at x, across Y, listed from the far wall toward the viewer.
   "excitation": { "x": 88.0, "pitch": 19.05, "order": [ "bnc", "red", "black", "blue" ] },

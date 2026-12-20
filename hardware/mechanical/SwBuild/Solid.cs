@@ -21,6 +21,8 @@ public sealed class Solid
     sealed record RingShape(double U0, double V0, double U1, double V1, double Wall) : Shape;
     sealed record Circle(double U, double V, double D) : Shape;
     sealed record Poly((double U, double V)[] Pts, double Radius) : Shape;
+    /// <summary>Circle of diameter D with one flat at distance Flat from the centre, on the side (NU, NV) points to.</summary>
+    sealed record DCircle(double U, double V, double D, double Flat, double NU, double NV) : Shape;
     sealed record Op(bool Cut, Axis Axis, double A0, double A1, Shape Shape, bool Alone);
 
     readonly List<Op> _ops = [];
@@ -41,6 +43,13 @@ public sealed class Solid
     public Solid Cyl(double x, double y, double d, double z0, double z1) => Add(new(false, Axis.Z, z0, z1, new Circle(x, y, d), false));
 
     public Solid CutCyl(double x, double y, double d, double z0, double z1) => Add(new(true, Axis.Z, z0, z1, new Circle(x, y, d), false));
+
+    /// <summary>D-shaped hole along Z: diameter d, one flat `flat` from the centre, facing the unit direction (nx, ny).</summary>
+    public Solid CutDHole(double x, double y, double d, double flat, double nx, double ny, double z0, double z1)
+    {
+        if (flat <= 0 || flat >= d / 2) throw new ArgumentException($"D hole Ø{d}: flat {flat} must be between 0 and the radius");
+        return Add(new(true, Axis.Z, z0, z1, new DCircle(x, y, d, flat, nx, ny), false));
+    }
 
     /// <summary>Box along Y, from y0 to y1, with section x0…x1 × z0…z1.</summary>
     public Solid BoxY(double x0, double z0, double x1, double z1, double y0, double y1) =>
@@ -153,6 +162,18 @@ public sealed class Solid
                         var p = Design(axis, c.U, c.V);
                         sk.Circle(p.X, p.Y, p.Z, c.D);
                         break;
+                    case DCircle dc:
+                    {
+                        // Chord at Flat along the normal; the arc runs round the far side.
+                        double r = dc.D / 2, h = Math.Sqrt(r * r - dc.Flat * dc.Flat);
+                        double fu = dc.U + dc.NU * dc.Flat, fv = dc.V + dc.NV * dc.Flat;
+                        var e1 = Design(axis, fu - dc.NV * h, fv + dc.NU * h);
+                        var e2 = Design(axis, fu + dc.NV * h, fv - dc.NU * h);
+                        var mid = Design(axis, dc.U - dc.NU * r, dc.V - dc.NV * r);
+                        sk.Arc3(e1.X, e1.Y, e1.Z, e2.X, e2.Y, e2.Z, mid.X, mid.Y, mid.Z);
+                        sk.Line(e1.X, e1.Y, e1.Z, e2.X, e2.Y, e2.Z);
+                        break;
+                    }
                     case Poly poly when poly.Radius <= 0:
                         sk.Polygon(poly.Pts.Select(q => Design(axis, q.U, q.V)).ToArray());
                         break;

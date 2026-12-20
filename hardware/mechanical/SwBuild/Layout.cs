@@ -212,6 +212,8 @@ public sealed class Layout(Params p)
         double exHalf = Math.Max(p.Banana.RingD, p.Bnc.NutD) / 2;
         Require(p.Block.X1 < p.Excitation.X - exHalf - 1, "terminal block crowds the excitation connectors");
         Require(Math.Abs(p.Triax.X) + p.Triax.NutD / 2 <= RibInnerHalfLength, "triax nut outside the rib");
+        foreach (var (name, d, f) in new[] { ("triax", p.Triax.HoleD, p.Triax.Flat), ("bnc", p.Bnc.HoleD, p.Bnc.Flat), ("banana", p.Banana.HoleD, p.Banana.Flat) })
+            Require(f >= d / 2 * 0.6 && f < d / 2 - 0.2, $"{name} D-cutout flat {f} must sit inside the Ø{d} circle (is `flat` missing from params.json?)");
         Require(p.Excitation.X + exHalf <= RibInnerHalfLength, "excitation connectors outside the rib");
         Require(p.Rails.YOuter + 2 <= p.Screws.SpanY / 2 - p.Screws.HeadD / 2, "rails cover the lid screw heads");
         var rl = p.Rails; var m4 = p.Inserts.M4;

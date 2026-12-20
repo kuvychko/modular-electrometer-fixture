@@ -13,6 +13,7 @@ The first review of the README design against the Hammond 1550H drawing (rev 09.
 | Input | HI and INNER land on turrets at the PTFE plate's left edge, wired flexibly from the triax. No separate input turret strip |
 | Plane-to-chassis link | An M3 screw in the lid, inside the shield near the triax, takes a removable link to the plane. Remove it whenever the plane follows INNER with GUARD ON |
 | Terminal block | The 32 × 134 mm fiberglass block with 2 × 12 posts replaces the auxiliary turret strip. It mounts directly on the lid (chassis), across the full width, with 4-40 screws into its own bushings |
+| Connector cutouts | D holes per each datasheet (BJ770, BNC, bananas), flats facing the nearer lid end. Drill undersize and hand-file to size; see `hardware/mechanical/README.md` |
 | Datasheets | Linked from `hardware/bom.csv` and kept locally in a git-ignored `datasheets/` folder, not redistributed |
 | Licenses | CERN-OHL-P-2.0 for hardware, MIT for software, CC-BY-4.0 for documentation and data |
 | CAD | SolidWorks generator (C#, COM API), adapted from the altitude-alerter project, built after measurement |

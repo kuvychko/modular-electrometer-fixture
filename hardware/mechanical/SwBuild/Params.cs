@@ -23,9 +23,10 @@ public sealed record BlockP(double X0, double X1, double Length, double Thicknes
     int Posts, double Pitch, double RowSpacing, double PostD, double PostH, double PostFlangeD, double PostFlangeH,
     double ScrewHeadD, double ScrewHeadH);
 /// <summary>A bulkhead connector: above the lid (nut, body), below the lid (flange, front), and the mated plug envelope.</summary>
-public sealed record ConnP(double HoleD, double NutD, double NutH, double BodyD, double BodyH,
+/// <summary>HoleD and Flat give the D-shaped panel cutout: diameter and centre-to-flat distance.</summary>
+public sealed record ConnP(double HoleD, double Flat, double NutD, double NutH, double BodyD, double BodyH,
     double FlangeD, double FlangeH, double FrontD, double FrontH, double PlugD, double PlugL, double CableD, double X = 0);
-public sealed record BananaP(double HoleD, double RingD, double RingH, double BodyD, double BodyH,
+public sealed record BananaP(double HoleD, double Flat, double RingD, double RingH, double BodyD, double BodyH,
     double FlangeD, double FlangeH, double PlugD, double PlugL, double CableD);
 public sealed record ExcitationP(double X, double Pitch, string[] Order);
 public sealed record LinkScrewP(double X, double Y, double HoleD, double HeadD, double HeadH, double LugD, double LugH);
