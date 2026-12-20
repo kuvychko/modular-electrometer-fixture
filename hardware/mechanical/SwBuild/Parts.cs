@@ -151,6 +151,15 @@ static class Parts
         foreach (var (x, y) in L.UpperStandoffs()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
         yield return new("ptfe-drill-jig", jig, Pla, Print: true, Assemble: false);
 
+        // --- Turret press tool (printed, not assembled), standing on its tip at the origin: body with a
+        // blind bore for the turret pin, then the chuck shank; the body's top face is the lip on the chuck. ---
+        var t = p.PressTool;
+        var press = new Solid()
+            .Cyl(0, 0, t.BodyD, 0, t.BodyL)
+            .Cyl(0, 0, t.ShankD, t.BodyL, t.BodyL + t.ShankL)
+            .CutCyl(0, 0, t.BoreD, 0, t.BoreDepth);
+        yield return new("turret-press-tool", press, Pla, Print: true, Assemble: false);
+
         // --- Terminal block on the lid: plate, aluminum bushings, posts. ---
         var b = p.Block;
         yield return new("block-plate",

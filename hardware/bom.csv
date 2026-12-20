@@ -21,3 +21,4 @@ item,qty,description,manufacturer,mpn,supplier,supplier_pn,unit_usd,status,datas
 20,6,"M4 × 10 screws, pan or button head",,,,,,to source,,"Rails to lid, down through Ø4.5 lid holes into the inserts (7 mm engagement); heads under the FR-4"
 21,1,"Printed PTFE drilling jig",,,,,,to print,,"hardware/mechanical/out/print/ptfe-drill-jig.3mf; print top-face down, no supports"
 22,2,"M4 × 16 screws, pan or button head",,,,,,to source,,"Rail-near to the cross beams, through Ø4.5 holes from 7 mm counterbores in its outer face; 8 mm engagement"
+23,1,"Printed turret press tool",,,,,,to print,,"hardware/mechanical/out/print/turret-press-tool.3mf; print tip-down, no supports. Drill-press pusher for the 11306 turrets"

@@ -1,6 +1,6 @@
 # Mechanical: Rev A review model
 
-A SOLIDWORKS generator (`SwBuild/`, C# over the COM API) builds the whole fixture from [`params.json`](params.json), whose values come from [`measurements.md`](measurements.md). It writes a review assembly with the casting lifted straight up off the base, and runs an interference check across every part, fastener and plug envelope. It also exports the printed parts: the two rails and a drilling jig for the PTFE plate.
+A SOLIDWORKS generator (`SwBuild/`, C# over the COM API) builds the whole fixture from [`params.json`](params.json), whose values come from [`measurements.md`](measurements.md). It writes a review assembly with the casting lifted straight up off the base, and runs an interference check across every part, fastener and plug envelope. It also exports the printed parts: the two rails, a drilling jig for the PTFE plate, and a press tool for its turrets.
 
 The model is for layout review, not for machining. Purchased parts (casting, connectors, terminal block) are simplified envelopes, and every feature is a prism: no draft or threads. The lid's connector cutouts are modelled as the datasheet D holes.
 
@@ -14,6 +14,7 @@ The model is for layout review, not for machining. Purchased parts (casting, con
 | `out/fixture-underside.png` | Rails, connector fronts and plug envelopes |
 | `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print each on its outer 190 × 80 face. The windows are then vertical holes and `rail-far`'s cross beams stand straight up, so no supports are needed |
 | `out/print/ptfe-drill-jig.*` | The PTFE drilling jig. Print top-face down (pocket up), no supports. Not part of the assembly |
+| `out/print/turret-press-tool.*` | Turret press tool for the drill press. Print tip-down (the wide end on the bed), no supports. Not part of the assembly |
 
 The PNGs render in greyscale. The colours show in SOLIDWORKS.
 
@@ -60,13 +61,20 @@ The plate is 102 × 102 × 6.7 mm and gets 13 through holes. Nine take Keystone 
 2. Drill all 13 pilots at 2.0 mm through the jig. Use a sharp HSS drill at about 1500–2500 rpm with light feed. Peck every 2–3 mm to clear the ribbons, and don't let it heat up. Remove the jig and mark the HI edge.
 3. Open the test hole (right edge, middle) in steps: 2.0 → 3.0 → 3.3. Each pilot centres the next drill. Wait a few minutes for the PTFE to recover. Then try drill shanks in the hole as plug gauges.
 4. Chamfer the entry lightly, about 4 mm across. A countersink or a 6 mm drill turned by hand both work.
-5. Press in a spare turret, straight, with the drill-press quill (spindle off) or a vise. Put a drilled block over the pin so the force goes onto the flange. A good fit takes a firm press, seats the flange flat, and won't turn or pull out under finger force.
+5. Press in a spare turret, straight, with the drill press and the turret press tool (below). A good fit takes a firm press, seats the flange flat, and won't turn or pull out under finger force.
    - Won't start, or shaves the bushing: open the hole to 3.4, then 3.5, and retest each time with a fresh spare turret. There are 7 spares.
    - Good: that drill is the final size.
    - Loose: the next smaller drill is the final size, and the test position stays as a spare.
 6. Drill the 8 module turret holes in the same steps up to the final size, and chamfer each one.
 7. Open the 4 standoff holes to 3.5 mm (clearance for M3).
 8. Deburr, clean with isopropanol, and handle the plate with gloves from here on.
+
+**The press tool.** The press tool turns the drill press into a small arbor press. It is a Ø16 × 20 mm body with a Ø10 × 25 mm shank on top. A blind Ø3 × 9 mm bore in the tip swallows the turret's pin (Ø2.36 discs, 7.37 mm tall), so the flat tip pushes only on the PTFE flange, never on the brass pin. Grip the shank in the chuck with the body's shoulder hard against the chuck nose. The press force then goes through the shoulder into the chuck, not through the jaws' grip. The Ø16 body clears neighbouring turrets that are already pressed in.
+
+1. Unplug the drill press, or at least lock the switch off. The quill is only a lever here.
+2. Lay the plate on a flat board on the table, flange side up, and start the turret in its chamfered hole by hand.
+3. Lower the quill until the pin enters the bore. Then slide the plate until the tool and turret line up, and the turret stands straight.
+4. Press with a slow, steady pull until the flange sits flat on the plate. The flange is the stop: don't keep leaning on it afterwards.
 
 If you only have half-millimetre drill steps (2.0, 3.0, 3.5), go straight from 3.0 to 3.5 at step 3. A 3.0 mm hole is far too tight for the 3.76 mm bushing.
 
@@ -113,4 +121,5 @@ Each run starts with a self-test that measures the extrude and cut direction fla
   - every truss window large enough for its corner radius; an even panel count, with diagonals at 45–70°
   - cross beams at least as large as the insert boss, at least 5 mm inboard of the cable drops; the counterbore sinks the screw head, leaves 2 mm of flange around it and at least 4 mm of rail clamped
 - Jig skirt shorter than the plate; jig window clear of every guide hole
+- Press tool: bore clears the turret pin, leaves at least 0.5 mm of flange to push on, and is deeper than the pin; shank fits a 13 mm chuck with at least a 2 mm lip; body clears the nearest neighbouring turret
 - At least 10 mm between the module turrets and the casting floor

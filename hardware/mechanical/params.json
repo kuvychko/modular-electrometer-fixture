@@ -53,6 +53,12 @@
   "jig": { "clearance": 0.25, "top": 8.0, "skirt": 5.0, "wall": 3.0, "pilotD": 2.0, "printUnder": 0.2,
            "window": 60.0, "notchW": 12.0 },
 
+  // Turret press tool: a pusher held in the drill-press chuck, used as an arbor press (spindle off).
+  // A blind bore swallows the turret pin, so the flat tip bears only on the PTFE flange. The shank
+  // goes in the chuck, and the shoulder (lip) between shank and body bears on the chuck nose, so the
+  // press force does not rely on jaw grip. Printed tip-down, no supports.
+  "pressTool": { "boreD": 3.0, "boreDepth": 9.0, "bodyD": 16.0, "bodyL": 20.0, "shankD": 10.0, "shankL": 25.0 },
+
   "block": {
     "x0": 40.0, "x1": 72.0, "length": 133.6, "thickness": 3.4,
     "bushingD": 4.5, "bushingH": 6.4, "bushingFromEnd": 4.8, "screwHoleD": 2.9,

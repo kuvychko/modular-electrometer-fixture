@@ -17,13 +17,16 @@ public sealed record Fr4P(double X0, double X1, double Width, double Thickness, 
 public sealed record StandoffP(double D, double ScrewHoleD);
 public sealed record PtfeP(double X0, double X1, double Width, double Thickness, double Standoff, double HolePattern, double HoleD);
 public sealed record TurretP(double FlangeD, double FlangeH, double PinD, double PinH, double BushingD, double BushingL, double HoleD);
+public sealed record PressToolP(double BoreD, double BoreDepth, double BodyD, double BodyL, double ShankD, double ShankL);
 public sealed record JigP(double Clearance, double Top, double Skirt, double Wall, double PilotD, double PrintUnder, double Window, double NotchW);
 public sealed record BlockP(double X0, double X1, double Length, double Thickness,
     double BushingD, double BushingH, double BushingFromEnd, double ScrewHoleD,
     int Posts, double Pitch, double RowSpacing, double PostD, double PostH, double PostFlangeD, double PostFlangeH,
     double ScrewHeadD, double ScrewHeadH);
-/// <summary>A bulkhead connector: above the lid (nut, body), below the lid (flange, front), and the mated plug envelope.</summary>
-/// <summary>HoleD and Flat give the D-shaped panel cutout: diameter and centre-to-flat distance.</summary>
+/// <summary>
+/// A bulkhead connector: the D-shaped panel cutout (HoleD, and Flat from the centre), above the lid
+/// (nut, body), below the lid (flange, front), and the mated plug envelope.
+/// </summary>
 public sealed record ConnP(double HoleD, double Flat, double NutD, double NutH, double BodyD, double BodyH,
     double FlangeD, double FlangeH, double FrontD, double FrontH, double PlugD, double PlugL, double CableD, double X = 0);
 public sealed record BananaP(double HoleD, double Flat, double RingD, double RingH, double BodyD, double BodyH,
@@ -33,7 +36,7 @@ public sealed record LinkScrewP(double X, double Y, double HoleD, double HeadD, 
 
 public sealed record Params(
     LidP Lid, CastingP Casting, ScrewsP Screws, RailsP Rails, BeamsP Beams, InsertsP Inserts, Fr4P Fr4, StandoffP Standoff, PtfeP Ptfe,
-    TurretP Turret, double[][] ModuleTurrets, double[] TestTurret, JigP Jig, BlockP Block, ConnP Triax, ConnP Bnc, BananaP Banana,
+    TurretP Turret, double[][] ModuleTurrets, double[] TestTurret, JigP Jig, PressToolP PressTool, BlockP Block, ConnP Triax, ConnP Bnc, BananaP Banana,
     ExcitationP Excitation, LinkScrewP LinkScrew, double CableDrop)
 {
     public static Params Load(string path)

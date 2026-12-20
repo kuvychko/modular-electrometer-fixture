@@ -256,6 +256,16 @@ public sealed class Layout(Params p)
         Require(p.Turret.HoleD < p.Turret.BushingD, "turret hole must be smaller than the bushing for a press fit");
         Require(j.Skirt < p.Ptfe.Thickness - 1, "jig skirt must be shorter than the plate so the clamp bears on the plate");
         Require(holes.All(h => Math.Max(Math.Abs(h.X - PtfeCx), Math.Abs(h.Y - Yc)) - h.D / 2 >= j.Window / 2 + 3), "jig window reaches a guide hole");
+        // Turret press tool: the bore swallows the pin, the tip bears on the flange, and the body clears
+        // turrets already pressed in.
+        var pt = p.PressTool; var tu = p.Turret;
+        Require(pt.BoreD >= tu.PinD + 0.5, $"press tool bore Ø{pt.BoreD} is too tight for the Ø{tu.PinD} turret pin (printed holes shrink)");
+        Require((tu.FlangeD - pt.BoreD) / 2 >= 0.5, $"press tool bore Ø{pt.BoreD} leaves under 0.5 mm of the Ø{tu.FlangeD} flange to push on");
+        Require(pt.BoreDepth >= tu.PinH + 0.25 + 1, $"press tool bore depth {pt.BoreDepth} would bottom on the pin ({tu.PinH} + 0.25 tolerance)");
+        Require(pt.ShankD <= 13 && pt.BodyD >= pt.ShankD + 4, "press tool shank must fit a 13 mm chuck, with at least a 2 mm lip");
+        var th = TurretHoles().ToList();
+        double nearest = th.SelectMany(a => th.Where(b => b != a).Select(b => Math.Sqrt(Math.Pow(a.X - b.X, 2) + Math.Pow(a.Y - b.Y, 2)))).Min();
+        Require(pt.BodyD / 2 <= nearest - tu.FlangeD / 2 - 1, $"press tool body Ø{pt.BodyD} hits a neighbouring turret ({nearest:0.#} mm away)");
         double top = PtfeZ1 + p.Turret.FlangeH + p.Turret.PinH;
         Require(top < CastingInnerTop - 10, $"module turrets ({top:0.#}) leave under 10 mm below the casting floor ({CastingInnerTop:0.#})");
     }
