@@ -1,0 +1,175 @@
+# Modular Electrometer Fixture
+
+A shielded, modular test fixture for low-current, charge, high-resistance and high-impedance voltage measurements with a Keithley 617.
+
+**Rev A · Design in progress.** The mechanical architecture is settled. The layout, wiring and measurement procedures below are proposals awaiting a prototype. No leakage floor or voltage rating has been established.
+
+## How much of the signal comes from the fixture?
+
+Suppose a conductor sits at 10 V relative to a sensitive input. If the mutual capacitance changes by just 1 fF in a second, the average displacement current is 10 fA. Moving a cable to close a box could change the very signal we're trying to measure.
+
+That's why this box is upside down. The flat lid of a Hammond 1550H becomes a stationary work surface on two permanent printed rails. The cables plug in underneath. The deep aluminum casting lifts straight off, leaving the sample, wiring and cables in place.
+
+The first experiment is to measure the fixture itself. Once we know what it contributes, we can use the same platform to compare two ways of generating a picoamp, study dielectric relaxation or measure charge by induction.
+
+> [!WARNING]
+> Rev A is intended for low-energy bench experiments with controlled low voltages. The Keithley 617 can put up to 300 V on the inner triax shield in guarded operation. Keep hazardous sources and guarded resistance measurements out of the initial build. Disable sources, discharge stored energy and verify safe potentials before opening the shield or changing links. This design has no interlock. See the [617 guarding instructions](https://www.manualslib.com/manual/1313241/Keithley-617.html?page=30).
+
+## Mechanical design
+
+The device under test (DUT) sits on a removable 100 × 100 × 6 mm PTFE plate. A longer copper-clad FR-4 backplate carries the plate. At the input end it holds permanent PTFE-insulated solder terminals. At the excitation end it holds a 32 × 134 mm fiberglass terminal block with two rows of 12 posts, for bias, excitation and reference networks. This lets the input wiring and excitation wiring stay with the base when the experiment changes.
+
+### Assembly from the bench upward
+
+| Part | Function | Design detail |
+|---|---|---|
+| Two permanent printed side rails (PLA) | Carry the base and give cables room to turn | Run lengthwise, inboard of the six lid screws. Both ends stay open for cable exits. Rubber pads, independent fasteners |
+| Original aluminum lid | Supports the entire assembly | 3.0 mm plate, retainer rib facing up. All five connectors mate from below |
+| Nylon M3 standoffs | Separate copper from chassis | Check both faces, screw heads and exposed edges |
+| Copper-clad FR-4 | Supports fixed terminals and provides a configurable plane | One plane under the input, module and terminal block. One accessible internal connection point |
+| Removable PTFE plate | Carries the experiment | Four corner fasteners and a sparse field of mounting points |
+| Fiberglass terminal block | Bias, excitation and reference wiring | 2 × 12 turret posts on two mounting bushings, across the full width |
+| Deep aluminum casting | Shields the experiment | Lifts vertically with no signal connections attached |
+
+### First layout to mock up
+
+Looking down on the open fixture, put the triax at the left end and the excitation connectors at the right. Keep the HI connection short. The terminal block on the right takes bias networks and reference components.
+
+| Region from left to right | Nominal length | Mounting surface |
+|---|---:|---|
+| Triax bulkhead and tool clearance | 28 mm | Aluminum |
+| Input terminals | 20 mm | FR-4 |
+| Removable experiment | 100 mm | PTFE over FR-4 |
+| Terminal block, across the full width | 32 mm | Fiberglass over FR-4 |
+| Three banana jacks and isolated BNC | 30 mm | Aluminum |
+
+The three middle regions form a **candidate backplate about 152 mm long**. It is about 115 mm wide under the module and can widen under the terminal block. Everything mounted on the lid has to fit inside its retainer rib, which leaves only about 206.7 mm of clear length. The layout above adds up to 210 mm, so it is about 3 mm over before any clearance. The casting's corner and mid-side screw bosses, the connector nuts and the installation tools all compete for the same space. Treat these widths as a space budget. The [measurement sheet](hardware/mechanical/measurements.md) settles them, and the [design review](docs/design-review.md) explains the constraints.
+
+Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
+
+### Details to resolve before drilling
+
+- **Rails.** Mock up the actual mated triax plug, strain relief and relaxed cable bend. Try 80–100 mm of clearance first. Allow room to turn the coupling by hand and to route the cable without side load. Test stability with the casting removed.
+- **Shield closure.** The lid has six M3.5 screws: four at the corners and one at the middle of each long side. Preserve access to every one of them from below. Check that a driver can actually reach the screws with the fixture on the bench. If access is awkward, test a short right-angle driver or change the foot geometry. Verify electrical continuity between casting and base after each closure.
+- **Stack height.** Start with 10–12 mm below the FR-4 and 6–10 mm between the FR-4 and PTFE. Check terminal tails, fasteners, the tallest DUT and the path of the descending shield.
+- **Terminal fit.** The Keystone 11306 uses a 0.136 in mounting hole (about 3.5 mm) with a 60° countersink. Its 4.19 mm bushing protrudes about 2.6 mm below 1.6 mm FR-4, and it needs a blind hole in the 6 mm PTFE. Verify retention and underside clearance on a coupon of the actual material. Keep these holes separate from tapped M3 holes.
+- **Terminal block.** Mount it with nylon M3 screws up through the FR-4 into its two bushings. The bushings must stand taller than the swaged post tails, so the tails stay clear of the copper plane.
+- **Triax panel thickness.** The lid plate is 3.0 mm, and the BJ770 accepts at most 3.18 mm. Keep the natural finish, and never coat or shim around the triax hole.
+- **Drawing orientation.** Dimension from one datum on the experiment side. Mark every template with its viewing side and the triax end. Test a paper print against the inverted lid to catch mirrored holes.
+
+## Electrical design
+
+The aluminum shell shields the experiment. The copper plane can follow a selected potential to control leakage paths and capacitive coupling. Keep chassis, measurement return and the inner shield individually identifiable throughout the build.
+
+| Interface | Proposed label | Connection |
+|---|---|---|
+| Triax center | HI | Short supported lead to the first insulated turret |
+| Triax inner shield | INNER | Dedicated internal point whose function depends on the 617 |
+| Triax outer shield | CHASSIS | Bond to the aluminum base and verify continuity to the casting |
+| Black banana | COM | Measurement return with provision for a separate lead to 617 COM |
+| Red banana | BIAS | External excitation, routed to the terminal block |
+| Blue banana | AUX | Independent connection for the experiment |
+| Isolated BNC | EXCITATION | Center and shell routed separately to the terminal block |
+| Copper plane | PLANE | One visible, removable internal link to the selected node |
+
+Check the complete two-lug to three-lug cable and bulkhead contact mapping with the instrument disconnected. Confirm that the installed BNC shell is isolated from the base. Repeat the return-path check with the intended source connected, since an earth-referenced generator can tie the BNC shell to chassis.
+
+### Keithley 617 configurations
+
+| Measurement | Rear V, Ω GUARD switch | Inner shield | Initial plane connection |
+|---|---|---|---|
+| Current or charge | OFF | Input LO | LO |
+| Unguarded voltage | OFF | Input LO | LO, then compare with chassis |
+| Guarded low-voltage measurement | ON | Driven guard following HI | INNER, after verifying guard loading |
+
+With GUARD ON, run a separate return to the instrument COM terminal. A permanent jumper between INNER and COM would short the guard drive to the return. Check the link position and switch setting together before every run. Never route the driven guard to an exposed banana jack or the enclosure.
+
+Start with a passive plane. Before driving the full plane, compare settling and stability with the cable alone and with the plane attached. If the FR-4 is double-sided, document the connection of both faces. A grounded reverse face can add substantial capacitance to the guard drive.
+
+## Rev A parts
+
+The parts list with quantities, part numbers, datasheet links and status is in [`hardware/bom.csv`](hardware/bom.csv). The main parts:
+
+| Qty | Item | Manufacturer or specification |
+|---:|---|---|
+| 1 | Die-cast enclosure | [Hammond 1550H drawing](https://www.hammfg.com/files/parts/pdf/1550H.pdf) |
+| 1 | Three-lug triax bulkhead | Trompeter BJ770 |
+| 1 | Isolated BNC bulkhead | [Amphenol 031-10-RFXG1](https://www.amphenolrf.com/en-us/part/031-10-rfxg1/1690/) |
+| 3 | Sheathed banana jacks | Pomona 5931-2 red, 5931-0 black, 5931-6 blue |
+| 16 | PTFE-insulated solder terminals | [Keystone 11306](https://www.keyelco.com/product.cfm/Top-Mount-Double-Turret/11306/p/509/id/515/c_id/935/product_id/3261), including spares |
+| 1 | Terminal block | 32 × 134 mm fiberglass, 2 × 12 turret posts (on hand, maker unknown) |
+| 1 | PTFE plate | 100 × 100 × 6 mm |
+| 1 | Copper-clad FR-4 | Cut to fit after measurement |
+| 1 | Triax cable | Two-lug instrument end to three-lug fixture end |
+| 2 | Printed side rails | PLA, with rubber pads and threaded inserts |
+| As fitted | Mounting and wiring hardware | Nylon M3 standoffs and screws, link hardware, wire and chassis bonding hardware |
+
+The 16 terminals are allocated as two at the input, eight on the removable module and six spares. Install only the terminals that serve a defined purpose.
+
+## Build and commissioning
+
+1. Fill in the [measurement sheet](hardware/mechanical/measurements.md) for the casting, lid, terminal block and connector hardware. Mock up the complete underside with cables plugged in. Check access, stability and the shield removal path.
+2. Fit the rails and bulkheads to the base. Verify the contact map, chassis bond and isolation before installing the experimental hardware.
+3. Fit the isolated backplate and input terminal. Record an empty-fixture baseline before adding the PTFE module.
+4. Install the clean PTFE module, record a second baseline and photograph the wiring and plane link. Keep flux residue and fingerprints away from high-impedance surfaces.
+5. Run the tests below. Publish the measured geometry, wiring revision and results together so another builder can reproduce the setup.
+
+### What does the fixture add?
+
+| Test | Controlled comparison | Observable |
+|---|---|---|
+| Background | Manufacturer-recommended instrument baseline, shielded cable end, empty fixture, then blank module | Offset, drift and scatter at each stage |
+| Shielding | Same wiring with casting off and secured, sources disabled | Noise and settling after each change |
+| Cable sensitivity | Fixed cable versus repeatable gentle movement | Peak transient and recovery time |
+| Leakage | Blank module with a defined bias electrode, HI separated by the intended gap | Settled current versus voltage and polarity |
+| Dielectric memory | Return the bias to zero after a fixed dwell | Residual current versus time |
+| Repeatability | Remove and reinstall the same module | Run-to-run variation |
+
+For the leakage test, use current mode with GUARD OFF. Hold the bias geometry fixed and apply equal-duration **+V, −V, −V, +V** blocks. Record the full transient and average the same settled window in each block. With equally spaced block means, the polarity-dependent current estimate is
+
+$$
+I_{\mathrm{odd}} = \frac{I_1-I_2-I_3+I_4}{4}.
+$$
+
+This cancels a constant offset and linear drift. Polarity-dependent settling can still mimic leakage. Repeat with longer dwell times and reversed starting polarity. Compare against a control with the same source and cable arrangement.
+
+The initial design goal is **less than 10 fA of incremental leakage at 10 V** for a documented blank geometry, equivalent to more than 1 PΩ for an ohmic path. Report an uncertainty interval or upper bound when the background limits resolution. A near-zero mean alone cannot establish that the fixture meets the goal.
+
+Record instrument settings, integration time, range, zero procedure, cable placement, plane connection, temperature, relative humidity, bias history and time since handling. Keep raw timestamps and readings alongside the analysis.
+
+## First experiments
+
+**Make 1 pA two ways.** Apply 10 mV across two nominal 5 GΩ resistors in series. Then drive a 100 pF capacitor with a 10 mV/s ramp. Compare the currents predicted by $I=V/R$ and $I=C\,dV/dt$. At 10 mV, a 100 µV offset is a 1 % error, so measure the applied voltage at the resistor with the source connected. Reverse both stimuli. Measure the actual ramp slope and component values, and exclude ramp reversals from the steady-current estimate.
+
+**Watch a dielectric relax.** Give two capacitors the same charging and discharge history. Compare their residual current curves and repeat with a different charging time. Run the blank fixture through the same sequence.
+
+**Measure charge by induction.** Replace the plate with an insulated Faraday cup. Record insertion, grounding, isolation and withdrawal of a charged object without touching the cup. This module will need a separate shielding and access arrangement.
+
+## Repository layout
+
+Directories are added as the corresponding work becomes available. Entries marked *planned* don't exist yet.
+
+| Path | Contents |
+|---|---|
+| `README.md` | Design overview, build status and entry points |
+| `docs/design-review.md` | Rev A review findings, decisions and open items |
+| `docs/images/` | Photographs of parts and assemblies |
+| `hardware/bom.csv` | Parts list, quantities, part numbers, datasheet links and status |
+| `hardware/mechanical/measurements.md` | Caliper measurements that drive the CAD |
+| `hardware/mechanical/` | *Planned:* SolidWorks generator, parameters, rails, drilling templates, and exported STEP, 3MF and PDF files |
+| `hardware/electrical/` | *Planned:* wiring diagram, connector contact map and plane link configurations |
+| `modules/` | *Planned:* one directory per interchangeable assembly, beginning with `general-purpose/` |
+| `experiments/01-fixture-baseline/` | *Planned:* protocol, run metadata, representative data, analysis and figures |
+| `experiments/02-picoamp-comparison/` | *Planned:* resistive and capacitive current comparison |
+| `software/` | *Planned:* shared acquisition and analysis utilities, once multiple experiments use them |
+| `LICENSES/` | License texts |
+
+Keep each experiment readable on its own. Give it a short README with the question, wiring photograph, procedure, result and limitations. Tag the hardware revision used for each run. Keep large raw captures in versioned release assets or a data archive with checksums. Publish a small example dataset in the repository so readers can rerun the analysis.
+
+**First release milestone.** A second builder can make the base and general-purpose module from the released drawings, verify the wiring, and reproduce the blank-fixture experiment with a documented uncertainty estimate.
+
+## License
+
+- Hardware design files (`hardware/`, `modules/`): [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt)
+- Software, including the CAD generator: [MIT](LICENSES/MIT.txt)
+- Documentation, photographs and data: [CC-BY-4.0](LICENSES/CC-BY-4.0.txt)

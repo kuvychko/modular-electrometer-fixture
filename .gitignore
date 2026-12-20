@@ -1,0 +1,33 @@
+# .NET (CAD generator, phase 2)
+bin/
+obj/
+*.user
+
+# SolidWorks lock / backup / temp files and native (watermarked, regenerable) outputs
+~$*
+*.SLDBAK
+*.swbak
+hardware/mechanical/out/scratch/
+hardware/mechanical/out/sldprt/
+
+# Vendor datasheets: link to them, don't redistribute (see CLAUDE.md)
+datasheets/
+/*.pdf
+
+# Purchase records never belong in this public repo
+*receipt*
+*Receipt*
+*RECEIPT*
+*invoice*
+*Invoice*
+
+# Raw captures and local-only files
+captures/
+*.local.*
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

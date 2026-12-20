@@ -1,0 +1,59 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository.
+
+## Project
+
+A shielded, modular test fixture for a Keithley 617 electrometer, built on an inverted Hammond 1550H die-cast box. The lid is the base, standing on printed rails. The casting is a shield that lifts straight off. `README.md` is the design overview. `docs/design-review.md` records the decisions and open items. Update both in the same change when a design decision changes.
+
+Rev A is design in progress, with no established leakage floor or voltage rating. Never word anything as if it is a qualified instrument or safe for hazardous voltages.
+
+## Public repo rules
+
+This repository is public.
+
+- Never commit personal names, addresses, email addresses, order, invoice, customer or tracking numbers, or receipts. The owner's name in `LICENSES/MIT.txt` and git authorship is the only exception.
+- Never commit vendor datasheets or drawings. They live in the git-ignored `datasheets/` folder, and `hardware/bom.csv` links to them.
+- Strip EXIF metadata from photos before committing them (camera model, timestamps, unique ID, GPS).
+- Never commit proprietary binaries such as SolidWorks interop DLLs.
+- Before any commit, grep the staged files for personal identifiers and secrets.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `docs/` | Design review, photos (`docs/images/`) |
+| `hardware/bom.csv` | Parts list with status and datasheet links |
+| `hardware/mechanical/measurements.md` | Caliper measurements. The source of CAD dimensions |
+| `hardware/mechanical/` | Phase 2: SolidWorks generator `SwBuild/`, `params.json`, exports in `out/` |
+| `LICENSES/` | CERN-OHL-P-2.0 for hardware, MIT for software, CC-BY-4.0 for docs and data |
+
+## Design invariants
+
+- The frame is viewed from the experiment side. The origin is the center of the lid's inner plate face, +X runs toward the excitation end (triax at −X), and +Z points up into the shield.
+- Along X: triax, then input turrets, the removable PTFE module (100 × 100 × 6), the terminal block (32 × 134, across the width), and the excitation connectors (3 bananas + isolated BNC).
+- Everything mounted on the lid fits inside its retainer rib (about 206.7 mm nominal clear length). The lid has six M3.5 screws, all reachable from below.
+- The BJ770 accepts at most 3.18 mm of panel, and the lid plate is 3.0 mm. Never add coating, shims or spacers at the triax hole.
+- Nylon M3 standoffs throughout. One FR-4 plane under the input, the module and the terminal block, with one removable link to the selected node.
+- Rails are PLA, run along X inboard of the screw rows, and leave both ends open for cables.
+- HI never lands on the terminal block. Leakage-critical parts go on PTFE.
+- Keep chassis, LO/COM and the inner shield (guard) separately identifiable. Never route the driven guard to an exposed jack or the enclosure.
+
+## CAD (phase 2, not started)
+
+The generator will be adapted from the altitude-alerter project's `cad/SwBuild`: .NET 9 over the SolidWorks COM API, interop DLLs referenced from the local install and never committed. Carry over its API lessons:
+
+- Run SolidWorks with CommandManager off.
+- Find planes by their normal, not by name.
+- Select topology by geometry, never by screen coordinates.
+- Build inside `Sw.Quiet` with `AddToDB` sketching, and assert volumes or bounding boxes.
+- Clear the selection before `CreateExplodedView`.
+- Colour part documents rather than components.
+- `Orientation3` takes the view axes as matrix columns.
+
+This repo uses a right-handed frame, so model = design and there is no Z flip. Dimensions come from `measurements.md` through `params.json`. The generator is the source of truth: port any GUI edits back into it.
+
+## Commands
+
+<!-- Fill in as each piece lands. -->
+- Check the BOM parses: `Import-Csv hardware/bom.csv | Format-Table item,qty,mpn,status`
