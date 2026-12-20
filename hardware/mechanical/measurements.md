@@ -33,7 +33,7 @@ On the lid, the plate and block leave about 30 mm clear at each end inside the r
 | D10 | Tallest DUT above the PTFE | | |
 | D11 | Chassis link screw in the lid: X, Y (inside the shield, next to the FR-4's left edge, near the triax) | | |
 | D12 | Plane connection point for the link: turret or pad on the FR-4, X, Y | | |
-| D13 | FR-4 width: ≤ ≈122 where it crosses X = 0 (clears the mid-side bosses without notches), or wider with notches | | |
+| D13 | FR-4 width: about full width (≈130) under the block, because its bushings sit near the block's ends; round notches (≈6 deep) where it crosses the mid-side bosses at X = 0 | ≈130, notched | |
 
 The earlier test fit on the casting floor is in [`docs/images/enclosure-fit.jpg`](../../docs/images/enclosure-fit.jpg).
 
