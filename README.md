@@ -19,6 +19,25 @@ The first experiment is to measure the fixture itself. Once we know what it cont
 
 The device under test (DUT) sits on a removable 102 × 102 × 6.7 mm PTFE plate. A copper-clad FR-4 plane underneath carries the plate. The triax HI lead lands on a PTFE-insulated turret at the plate's left edge, so the input connection is part of the module. At the excitation end, a 32 × 134 mm fiberglass terminal block with two rows of 12 posts mounts directly on the lid, for bias, excitation and reference networks. This lets the input wiring and excitation wiring stay with the base when the experiment changes.
 
+<table>
+  <tr>
+    <td width="50%"><img src="hardware/mechanical/out/fixture-exploded.png" alt="Review assembly with the casting lifted 150 mm straight up off the base"></td>
+    <td width="50%"><img src="hardware/mechanical/out/fixture-open.png" alt="The base with the casting removed: PTFE plate on its FR-4 plane, terminal block and excitation connectors on the lid, truss rails below"></td>
+  </tr>
+  <tr>
+    <td><b>The shield lifts off.</b> The casting rises straight up. The lid, rails, PTFE module, terminal block and every cable stay put.</td>
+    <td><b>The open base.</b> The PTFE plate on its FR-4 plane at the left, the terminal block and excitation connectors at the right, and the truss rails with their cross beams below.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="hardware/mechanical/out/fixture-plan.png" alt="Plan view of the base, triax on the left, far wall at the top"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><b>Plan view, from the experiment side.</b> The triax is at the left, the far wall at the top. Across the PTFE plate are the eight module turrets, the right-edge test turret, the 3 × 3 M3 accessory grid and the four corner standoffs. Then come the terminal block's 2 × 12 posts and the excitation row (BNC, red, black, blue).</td>
+  </tr>
+</table>
+
+The renders come from the SOLIDWORKS review model that [`hardware/mechanical`](hardware/mechanical/README.md) generates from `params.json`. They are greyscale; the colour-coded assembly opens in SOLIDWORKS.
+
 ### Assembly from the bench upward
 
 | Part | Function | Design detail |
