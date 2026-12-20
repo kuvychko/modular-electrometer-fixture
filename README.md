@@ -36,7 +36,7 @@ The device under test (DUT) sits on a removable 102 × 102 × 6.7 mm PTFE plate.
   </tr>
 </table>
 
-The renders come from the SOLIDWORKS review model that [`hardware/mechanical`](hardware/mechanical/README.md) generates from `params.json`. They are greyscale; the colour-coded assembly opens in SOLIDWORKS.
+The renders come from the SOLIDWORKS review model that [`hardware/mechanical`](hardware/mechanical/README.md) generates from `params.json`. Colours follow the [colour key](hardware/mechanical/README.md#colour-key): orange PLA rails, aluminium lid, copper plane on green FR-4, white PTFE, a translucent casting.
 
 ### Assembly from the bench upward
 

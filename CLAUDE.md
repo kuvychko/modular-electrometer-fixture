@@ -48,7 +48,7 @@ The generator was adapted from the altitude-alerter project's `cad/SwBuild`: .NE
 - Select topology by geometry, never by screen coordinates.
 - Build inside `Sw.Quiet` with `AddToDB` sketching, and assert volumes or bounding boxes.
 - Clear the selection before `CreateExplodedView`.
-- Colour part documents rather than components.
+- Colour the bodies of each part document, not components. The part template adds a grey `color.p2m` appearance that overrides any colour, and `ModelDoc2.MaterialPropertyValues` is ignored (2027): delete the appearance, then set `Body2.MaterialPropertyValues2` (`Sw.Colour`).
 - `Orientation3` takes the view axes as matrix columns.
 
 All geometry is prisms along the fixture axes, each sketched on the default plane normal to its axis (`Solid.cs`). The fixture frame (X, Y, Z) maps to model (X, −Y, −Z), a 180° rotation, so nothing is mirrored. The extrude and cut direction flags are measured at the start of every run (`Sw.CalibratePrisms`), never assumed. Run the interference check after every geometry change. Dimensions come from `measurements.md` through `params.json`. The generator is the source of truth: port any GUI edits back into it.

@@ -573,6 +573,21 @@ static class Sw
         return [v[0] / n, v[1] / n, v[2] / n];
     }
 
+    /// <summary>
+    /// Colours every solid body of a part (RGB 0–1, transparency 0–1). The part template brings a
+    /// grey colour.p2m appearance that wins over any colour, and the part-level
+    /// ModelDoc2.MaterialPropertyValues is ignored outright (2027), so the template appearance is
+    /// removed and the colour goes on the bodies.
+    /// </summary>
+    public static void Colour(ModelDoc2 doc, double r, double g, double b, double transparency)
+    {
+        foreach (RenderMaterial rm in (object[]?)doc.Extension.GetRenderMaterials2((int)swDisplayStateOpts_e.swAllDisplayState, null) ?? [])
+            doc.Extension.DeleteRenderMaterial(rm.MaterialID, false);
+        double[] values = [r, g, b, 0.5, 0.8, 0.4, 0.3, transparency, 0.0];
+        foreach (Body2 body in (object[]?)((PartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, false) ?? [])
+            body.MaterialPropertyValues2 = values;
+    }
+
     /// <summary>Save or export by file extension (.SLDPRT, .step, .stl, .3mf, .png ...).</summary>
     public static void SaveAs(ModelDoc2 doc, string path)
     {

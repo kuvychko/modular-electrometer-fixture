@@ -17,7 +17,7 @@ The model is for layout review, not for machining. Purchased parts (casting, con
 | `out/print/turret-press-tool.*` | Turret press tool for the drill press. Print tip-down (the wide end on the bed), no supports. Not part of the assembly |
 | `out/templates/fabrication-templates.pdf` | 1:1 paper templates: the lid from the experiment side, the lid from the underside, the FR-4 plane, and a hole table. See [Fabrication templates](#fabrication-templates) |
 
-The PNGs render in greyscale. The colours show in SOLIDWORKS.
+The PNGs show the colours below. The STEP and 3MF exports carry no colour.
 
 ## Colour key
 

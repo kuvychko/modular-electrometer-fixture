@@ -100,7 +100,7 @@ public sealed class Solid
             }
             double v = Sw.VolumeMm3(doc);
             if (v <= 0) throw new InvalidOperationException($"{name}: empty part.");
-            doc.MaterialPropertyValues = new[] { look.R, look.G, look.B, 0.5, 0.8, 0.4, 0.3, look.Transparency, 0.0 };
+            Sw.Colour(doc, look.R, look.G, look.B, look.Transparency);
             string path = Path.Combine(dir, name + ".SLDPRT");
             Sw.SaveAs(doc, path);
             if (printDir != null)
