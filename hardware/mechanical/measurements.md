@@ -13,24 +13,29 @@ The fixture is viewed from the experiment side: lid on the bench, rib facing up,
 
 ## Proposed layout
 
-![Proposed layout, test-fitted on the casting floor](../../docs/images/enclosure-fit.jpg)
+![PTFE plate and terminal block laid on the lid, calipers for scale](../../docs/images/lid-layout.jpg)
 
-This test fit was done on the casting floor, the narrowest section of the cavity. Once the box is inverted, the parts sit near the lid, where the cavity is about 12 mm longer and 12 mm wider. The X ranges below are estimates scaled from the photo. Replace them with your chosen positions.
+This is the intended arrangement: the PTFE plate and terminal block laid on the lid, with the FR-4 to go between them and the lid. The photo is oriented with the triax end at the top, so −X runs up the page. The estimates below are scaled from the caliper scale in the photo and are good to about ±3 mm. Replace them with your chosen positions.
+
+On the lid, the plate and block leave about 30 mm clear at each end inside the rib: at the top of the photo for the triax, and at the bottom for the four excitation connectors.
 
 | # | Item | Estimate | Yours |
 |---|---|---:|---:|
-| D1 | PTFE plate X range | ≈ −69 … +31 | |
-| D2 | Terminal block X range (block runs across the full width) | ≈ +37 … +69 | |
-| D3 | Triax center X (Y on the center line) | | |
+| D1 | PTFE plate X range (centered across the width) | ≈ −75 … +30 | |
+| D2 | Terminal block X range (block runs across the full width) | ≈ +36 … +68 | |
+| D3 | Triax center X (Y on the center line) | ≈ −88 | |
 | D4 | HI and INNER turrets on the PTFE plate's left edge: positions along Y | decided: left-edge module turrets | |
-| D5 | Excitation connectors (3 bananas + isolated BNC, all at the right end, on the lid): center X, and order along Y | BNC, red, black, blue | |
-| D6 | FR-4 outline X range: left edge near the plate's left edge, notched around both mid-side bosses, right edge stops short of the excitation connectors | ≈ −72 … +72 | |
+| D5 | Excitation connectors (3 bananas + isolated BNC, one row across Y at the right end, on the lid): center X, and order along Y | ≈ +88; BNC, red, black, blue | |
+| D6 | FR-4 outline X range: left edge near the plate's left edge, right edge just past the block and short of the excitation connectors | ≈ −77 … +70 | |
 | D7 | Standoff length, lid to FR-4 | ≈11 | |
 | D8 | Standoff length, FR-4 to PTFE | ≈8 | |
 | D9 | Rail height, bench to lid underside | 80–100 | |
 | D10 | Tallest DUT above the PTFE | | |
 | D11 | Chassis link screw in the lid: X, Y (inside the shield, next to the FR-4's left edge, near the triax) | | |
 | D12 | Plane connection point for the link: turret or pad on the FR-4, X, Y | | |
+| D13 | FR-4 width: ≤ ≈122 where it crosses X = 0 (clears the mid-side bosses without notches), or wider with notches | | |
+
+The earlier test fit on the casting floor is in [`docs/images/enclosure-fit.jpg`](../../docs/images/enclosure-fit.jpg).
 
 ## 1. Enclosure
 
@@ -38,10 +43,11 @@ This test fit was done on the casting floor, the narrowest section of the cavity
 |---|---|---:|---:|---|
 | E1 | Lid plate thickness at the triax hole | 3.00 | | BJ770 accepts at most 3.18 |
 | E2 | Casting inside length × width at the rim | 212.84 × 136.84 | | Cavity outline |
+| E2a | Casting inside width at the terminal block's height, about 15–25 mm above the rim | 136.84 minus draft | | **Block fit: T1 must be smaller** |
 | E3 | Lid rib outer outline, length × width | 209.76 × 133.76 | | Lid-mounted parts sit inside it |
 | E4 | Rib height above the plate | ≈1.0 | | |
-| E5 | Mid-side boss diameter, near the lid | | | FR-4 notch |
-| E6 | Mid-side boss intrusion from the wall, near the lid | | | FR-4 notch |
+| E5 | Mid-side boss diameter, near the lid | | | FR-4 width at X = 0 |
+| E6 | Mid-side boss intrusion from the wall, near the lid | ≈6 (drawing: 124.84 between bosses) | | FR-4 width at X = 0 |
 | E7 | Corner boss extent along X and Y from the inside corner, near the lid | | | FR-4 corners, connector spacing |
 | E8 | Lid screw spacing: corners X × Y (mid-side screws at X = 0) | 206 × 130 | | Rails |
 

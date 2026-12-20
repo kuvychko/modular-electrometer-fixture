@@ -35,18 +35,18 @@ The device under test (DUT) sits on a removable 100 × 100 × 6 mm PTFE plate. A
 
 Looking down on the open fixture, put the triax at the left end and the excitation connectors at the right. Keep the HI connection short. The terminal block on the right takes bias networks and reference components.
 
-![Proposed layout, test-fitted on the casting floor](docs/images/enclosure-fit.jpg)
+<img src="docs/images/lid-layout.jpg" alt="PTFE plate and terminal block laid on the lid, calipers for scale" width="420">
 
-The test fit above was done on the casting floor, which is the narrowest part of the cavity. When the box is inverted, the parts sit next to the lid, where the cavity is about 12 mm longer and 12 mm wider. X is measured from the length mid-line, and the positions are estimates scaled from the photo.
+The photo shows the PTFE plate and terminal block laid on the lid, with the triax end at the top. The FR-4 plane goes between them and the lid. An [earlier test fit](docs/images/enclosure-fit.jpg) on the casting floor, the narrowest part of the cavity, confirmed the terminal block fits across the width. X is measured from the length mid-line. The positions are scaled from the calipers in the photo and are good to about ±3 mm.
 
 | Region from left to right | Approximate X range | Mounting surface |
 |---|---:|---|
-| Triax bulkhead and chassis link screw | wall … −69 mm | Aluminum |
-| Removable experiment, with HI on a left-edge turret | −69 … +31 mm | PTFE over FR-4 |
-| Terminal block, across the full width | +37 … +69 mm | Fiberglass over FR-4 |
-| Three banana jacks and isolated BNC | +69 mm … wall | Aluminum |
+| Triax bulkhead (center ≈ −88) and chassis link screw | rib … −75 mm | Aluminum |
+| Removable experiment, with HI on a left-edge turret | −75 … +30 mm | PTFE over FR-4 |
+| Terminal block, across the full width | +36 … +68 mm | Fiberglass over FR-4 |
+| Three banana jacks and isolated BNC in one row (center ≈ +88) | +68 mm … rib | Aluminum |
 
-One FR-4 backplate runs under the module and the terminal block. Its left edge stops near the plate's left edge, and its right edge stops short of the excitation connectors, which mount directly on the lid. It spans the mid-line, so it needs shallow round notches to clear the two mid-side screw bosses. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
+One FR-4 backplate, about −77 … +70 mm, runs under the module and the terminal block. Its right edge stops short of the excitation connectors, which mount directly on the lid. It crosses the mid-line, where the mid-side screw bosses stand about 6 mm proud of the walls. Kept no wider than about 122 mm there, it clears them. If it's wider, it needs shallow round notches. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
 
 Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
 
