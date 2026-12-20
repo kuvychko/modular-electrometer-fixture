@@ -46,7 +46,7 @@ The test fit above was done on the casting floor, which is the narrowest part of
 | Terminal block, across the full width | +37 … +69 mm | Fiberglass over FR-4 |
 | Three banana jacks and isolated BNC | +69 mm … wall | Aluminum |
 
-One FR-4 backplate runs under the input, the module and the terminal block. It spans the mid-line, so it needs shallow round notches to clear the two mid-side screw bosses. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
+One FR-4 backplate runs under the input, the module and the terminal block. Its right edge stops short of the excitation connectors, which mount directly on the lid. It spans the mid-line, so it needs shallow round notches to clear the two mid-side screw bosses. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
 
 Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
 

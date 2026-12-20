@@ -23,8 +23,8 @@ This test fit was done on the casting floor, the narrowest section of the cavity
 | D2 | Terminal block X range (block runs across the full width) | ≈ +37 … +69 | |
 | D3 | Triax center X (Y on the center line) | | |
 | D4 | Input turrets (HI, INNER): on the FR-4 left of the plate, or on the plate's left edge | | |
-| D5 | Excitation connectors: center X, and order along Y | BNC, red, black, blue | |
-| D6 | FR-4 outline X range (notched around both mid-side bosses) | | |
+| D5 | Excitation connectors (3 bananas + isolated BNC, all at the right end, on the lid): center X, and order along Y | BNC, red, black, blue | |
+| D6 | FR-4 outline X range: notched around both mid-side bosses, right edge stops short of the excitation connectors | ≈ … +72 | |
 | D7 | Standoff length, lid to FR-4 | ≈11 | |
 | D8 | Standoff length, FR-4 to PTFE | ≈8 | |
 | D9 | Rail height, bench to lid underside | 80–100 | |
