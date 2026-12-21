@@ -60,11 +60,11 @@ static class Templates
             var f = p.Fr4; double cx = (f.X0 + f.X1) / 2;
             var pg = Sheet(pdf, pw, ph, paper,
                 "FR-4 PLANE - COPPER SIDE UP - 1:1",
-                "Triax (HI) end LEFT, far wall at the TOP. Cut outside the heavy line and file to it; drill the 8 holes Ø3.2.",
-                "Dashed: the PTFE plate's footprint above. Deburr the copper around every hole so no burr reaches a standoff.");
+                $"Triax (HI) end LEFT, far wall at the TOP. Cut outside the heavy line (keep the stud tab, near-left) and file to it; drill the {fr4.Count} holes Ø3.2.",
+                "Dashed: the PTFE plate's footprint above. Deburr the copper around every hole so no burr reaches a standoff. Round the tab's outer corners.");
             var map = Map(pw, ph, cx, yc, +1);
             pg.Pen(0.6);
-            Outline(pg, map, f.X0, yc - f.Width / 2, f.X1, yc + f.Width / 2);
+            pg.Polyline(L.Fr4Outline().Select(q => map(q.X, q.Y)).ToList(), closed: true);
             CentreLines(pg, map, f.X0, yc - f.Width / 2, f.X1, yc + f.Width / 2);
             pg.Pen(0.15, 0.6, 1.5, 1.5);
             Outline(pg, map, p.Ptfe.X0, yc - p.Ptfe.Width / 2, p.Ptfe.X1, yc + p.Ptfe.Width / 2);
@@ -92,7 +92,7 @@ static class Templates
         foreach (var (x, y) in L.RailScrews()) yield return new("lid", "RAIL", x, y, p.Rails.ScrewHoleD, Note: "M4 x 10 to rail insert");
         foreach (var (x, y) in L.LowerStandoffs()) yield return new("lid", "FR-4 SO", x, y, p.Standoff.ScrewHoleD, Note: "nylon M3 to FR-4 standoff");
         foreach (var (x, y) in L.BlockBushings()) yield return new("lid", "BLOCK", x, y, p.Block.ScrewHoleD, Note: "4-40; transfer-punch from the block");
-        yield return new("lid", "LINK", p.LinkScrew.X, p.LinkScrew.Y, p.LinkScrew.HoleD, Note: "M3 chassis link screw");
+        yield return new("lid", "CHASSIS STUD", L.ChassisStud.X, L.ChassisStud.Y, p.Link.HoleD, Note: $"M3 x {p.Link.ChassisScrewL:0} pan head up; star washer, nut");
     }
 
     static IEnumerable<Hole> Fr4Holes(Layout L)
@@ -100,6 +100,7 @@ static class Templates
         var p = L.P;
         foreach (var (x, y) in L.LowerStandoffs()) yield return new("fr4", "TO LID", x, y, p.Standoff.ScrewHoleD, Note: "standoff down to the lid");
         foreach (var (x, y) in L.UpperStandoffs()) yield return new("fr4", "TO PTFE", x, y, p.Standoff.ScrewHoleD, Note: "standoff up to the PTFE plate");
+        yield return new("fr4", "PLANE STUD", L.PlaneStud.X, L.PlaneStud.Y, p.Link.HoleD, Note: $"on the tab; M3 x {p.Link.PlaneScrewL:0} pan head up");
     }
 
     /// <summary>Fixture (X, Y) to page mm: (cx, cy) lands mid-page, a little below centre; ySign −1 mirrors for the underside.</summary>
@@ -211,6 +212,6 @@ static class Templates
             y -= 2;
         }
         Table("Lid (222 x 146; existing screw holes on a 206 x 130 pattern plus the mid-sides)", lid, -p.Lid.Length / 2, yc + p.Lid.Width / 2);
-        Table($"FR-4 ({p.Fr4.X1 - p.Fr4.X0:0} x {p.Fr4.Width:0}, copper up)", fr4, p.Fr4.X0, yc + p.Fr4.Width / 2);
+        Table($"FR-4 ({p.Fr4.X1 - p.Fr4.X0:0} x {p.Fr4.Width:0} plus the stud tab, copper up; triax edge is the main edge, so the tab hole is negative)", fr4, p.Fr4.X0, yc + p.Fr4.Width / 2);
     }
 }

@@ -13,7 +13,8 @@ public sealed record RailsP(double Height, double PostW, double Recess, double Y
 public sealed record BeamsP(double X, double Width, double ScrewL, double ScrewHoleD, double CounterboreD);
 public sealed record InsertP(double Od, double Length, double Hole, double BossOd);
 public sealed record InsertsP(InsertP M4);
-public sealed record Fr4P(double X0, double X1, double Width, double Thickness, double Copper, double Standoff, double StandoffInset);
+public sealed record Fr4P(double X0, double X1, double Width, double Thickness, double Copper, double Standoff, double StandoffInset,
+    double TabX0, double TabY1);
 public sealed record StandoffP(double D, double ScrewHoleD);
 public sealed record PtfeP(double X0, double X1, double Width, double Thickness, double Standoff, double HolePattern, double HoleD);
 public sealed record TurretP(double FlangeD, double FlangeH, double PinD, double PinH, double BushingD, double BushingL, double HoleD);
@@ -33,12 +34,17 @@ public sealed record ConnP(double HoleD, double Flat, double NutD, double NutH, 
 public sealed record BananaP(double HoleD, double Flat, double RingD, double RingH, double BodyD, double BodyH,
     double FlangeD, double FlangeH, double PlugD, double PlugL, double CableD);
 public sealed record ExcitationP(double X, double Pitch, string[] Order);
-public sealed record LinkScrewP(double X, double Y, double HoleD, double HeadD, double HeadH, double LugD, double LugH);
+/// <summary>
+/// The braided plane link and its two M3 studs (chassis in the lid, plane on the FR-4 tab), as (X, Y).
+/// Each stud: pan-head screw from below, hex nut on top, then ring terminals and a knurled thumb nut.
+/// </summary>
+public sealed record LinkP(double[] Chassis, double[] Plane, double HoleD, double HeadD, double HeadH, double NutD, double NutH,
+    double WasherH, double LugD, double LugH, double ThumbD, double ThumbH, double ChassisScrewL, double PlaneScrewL);
 
 public sealed record Params(
     LidP Lid, CastingP Casting, ScrewsP Screws, RailsP Rails, BeamsP Beams, InsertsP Inserts, Fr4P Fr4, StandoffP Standoff, PtfeP Ptfe,
     TurretP Turret, double[][] ModuleTurrets, double[] TestTurret, M3GridP M3Grid, JigP Jig, PressToolP PressTool, BlockP Block, ConnP Triax, ConnP Bnc, BananaP Banana,
-    ExcitationP Excitation, LinkScrewP LinkScrew, double CableDrop)
+    ExcitationP Excitation, LinkP Link, double CableDrop)
 {
     public static Params Load(string path)
     {

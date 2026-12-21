@@ -52,7 +52,7 @@ static class Parts
         foreach (var (x, y) in L.BlockBushings()) lid.CutCyl(x, y, p.Block.ScrewHoleD, z0, 0);
         foreach (var (x, y) in L.LowerStandoffs()) lid.CutCyl(x, y, p.Standoff.ScrewHoleD, z0, 0);
         foreach (var (x, y) in L.RailScrews()) lid.CutCyl(x, y, p.Rails.ScrewHoleD, z0, 0);
-        lid.CutCyl(p.LinkScrew.X, p.LinkScrew.Y, p.LinkScrew.HoleD, z0, 0);
+        lid.CutCyl(L.ChassisStud.X, L.ChassisStud.Y, p.Link.HoleD, z0, 0);
         yield return new("lid", lid, Aluminum);
 
         // --- Casting (the shield), simplified: straight walls, floor, screw bosses with tapped holes. ---
@@ -109,10 +109,14 @@ static class Parts
                  .Cyl(x, y, p.Standoff.D, L.PtfeZ1, L.PtfeZ1 + 2);
         yield return new("standoffs-upper", upper, Nylon);
 
-        // --- FR-4 plane: laminate plus a separate copper layer on top, so each gets its own colour. ---
+        // --- FR-4 plane: laminate plus a separate copper layer on top, so each gets its own colour. The
+        // tab at the near-left corner carries the plane stud. ---
         double fy0 = yc - p.Fr4.Width / 2, fy1 = yc + p.Fr4.Width / 2, cu = L.Fr4Z1 - p.Fr4.Copper;
-        var fr4 = new Solid().Box(p.Fr4.X0, fy0, p.Fr4.X1, fy1, L.Fr4Z0, cu);
-        var copper = new Solid().Box(p.Fr4.X0, fy0, p.Fr4.X1, fy1, cu, L.Fr4Z1);
+        var outline = L.Fr4Outline().ToList();
+        var fr4 = new Solid().PolyZ(outline, L.Fr4Z0, cu);
+        var copper = new Solid().PolyZ(outline, cu, L.Fr4Z1);
+        fr4.CutCyl(L.PlaneStud.X, L.PlaneStud.Y, p.Link.HoleD, L.Fr4Z0, cu);
+        copper.CutCyl(L.PlaneStud.X, L.PlaneStud.Y, p.Link.HoleD, cu, L.Fr4Z1);
         foreach (var (x, y) in L.LowerStandoffs().Concat(L.UpperStandoffs()))
         {
             fr4.CutCyl(x, y, p.Standoff.ScrewHoleD, L.Fr4Z0, cu);
@@ -174,7 +178,7 @@ static class Parts
             posts.Cyl(x, y, b.PostFlangeD, L.BlockZ1, pf).Cyl(x, y, b.PostD, pf, L.BlockZ1 + b.PostH);
         yield return new("block-posts", posts, Brass);
 
-        // --- Steel hardware: lid screws, block screws, rail screw heads, link-screw nut. ---
+        // --- Steel hardware: lid screws, block screws, rail screw heads, link stud screw heads and hex nuts. ---
         var hw = new Solid();
         foreach (var (x, y) in L.LidScrews())
             hw.Cyl(x, y, p.Screws.HeadD, z0 - p.Screws.HeadH, z0).Cyl(x, y, 3.4, z0, 9);
@@ -182,12 +186,21 @@ static class Parts
         foreach (var (x, y) in L.RailScrews()) hw.Cyl(x, y, p.Rails.ScrewHeadD, 0, p.Rails.ScrewHeadH);
         double cbFloor = L.RailY0(-1) + L.BeamCounterbore;   // beam screw heads, seated in rail-near's counterbores
         foreach (var x in L.BeamXs()) hw.CylY(x, L.BeamAxisZ, p.Rails.ScrewHeadD, cbFloor - p.Rails.ScrewHeadH, cbFloor);
-        hw.Cyl(p.LinkScrew.X, p.LinkScrew.Y, 6.4, z0 - 2.4, z0);
+        var l = p.Link; var (sx, sy) = L.ChassisStud; var (px, py) = L.PlaneStud;
+        hw.Cyl(sx, sy, l.HeadD, z0 - l.HeadH, z0).Cyl(sx, sy, l.NutD, 0, L.ChassisNutTop);              // chassis stud
+        hw.Cyl(px, py, l.HeadD, L.Fr4Z0 - l.HeadH, L.Fr4Z0).Cyl(px, py, l.NutD, L.PlaneNutTop - l.NutH, L.PlaneNutTop);   // plane stud
         yield return new("hardware", hw, Steel);
 
-        var l = p.LinkScrew;
-        yield return new("chassis-link",
-            new Solid().Cyl(l.X, l.Y, l.LugD, 0, l.LugH).Cyl(l.X, l.Y, l.HeadD, l.LugH, l.LugH + l.HeadH), Link);
+        // --- Plane link, parked: both braid terminals on the plane stud (the braid itself is not modelled),
+        // the upper one under the knurled brass thumb nut. To link the plane to chassis, the upper terminal
+        // and the thumb nut move to the chassis stud. The INNER lead's terminal sits on the braid's fixed
+        // terminal, under the hex nut: permanent, but removable with a wrench for the cable-only test. ---
+        double inner0 = L.Fr4Z1 + l.LugH;
+        yield return new("plane-link",
+            new Solid().Cyl(px, py, l.LugD, L.Fr4Z1, inner0).Cyl(px, py, l.LugD, L.PlaneNutTop, L.PlaneNutTop + l.LugH), Link);
+        yield return new("inner-terminal", new Solid().Cyl(px, py, l.LugD, inner0, inner0 + l.LugH), Triax);
+        yield return new("thumb-nut",
+            new Solid().Cyl(px, py, l.ThumbD, L.PlaneNutTop + l.LugH, L.PlaneThumbTop).CutCyl(px, py, l.HoleD, L.PlaneNutTop + l.LugH, L.PlaneThumbTop), Brass);
 
         // --- Connectors: above the lid (nut, body), below (flange, front). ---
         yield return new("triax", Bulkhead(p.Triax, p.Triax.X, yc, z0), Triax);

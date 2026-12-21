@@ -33,16 +33,18 @@ The PNGs show the colours below. The STEP and 3MF exports carry no colour.
 | White | PTFE module plate |
 | Pale gold | Keystone PTFE turrets on the module (8, plus the test position) |
 | Tan / brass | Terminal block plate / posts |
-| Dark steel | Lid screws, terminal block screws, rail screws, link-screw nut |
+| Dark steel | Lid screws, terminal block screws, rail screws, link stud screw heads and hex nuts |
 | Purple | Triax bulkhead (HI / INNER / CHASSIS) |
 | Nickel | Isolated BNC (EXCITATION) |
 | Red, blue | BIAS and AUX bananas |
-| Bright green | Chassis link screw and solder lug |
+| Bright green | Plane link ring terminals, parked on the plane stud (the braid is not modelled) |
+| Purple (on the plane stud) | INNER lead ring terminal, under the hex nut |
+| Brass | Knurled thumb nut on the plane stud |
 | Translucent cyan | Clearance envelopes: mated plugs and the first 70 mm of cable |
 
 ## Rails
 
-Each rail is a four-panel Warren truss, 15 mm thick: an 11.4 mm top flange, a 13 mm bottom flange, solid 17 mm end posts, and 5 mm diagonals at about 56°. The bottom edge is recessed 1.5 mm between the end posts, so each rail stands on its two posts only and a slightly warped print cannot rock. The recess is part of the flat print profile, so it needs no support or draft. Rubber feet are optional: the rails reach the bench on their own, so the lid stays 80 mm up without them. Self-adhesive bumpers about 12 mm across fit the end posts if the fixture needs more grip. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads and the chassis link nut. The screw heads end up under the FR-4, so fit the rails before the stack.
+Each rail is a four-panel Warren truss, 15 mm thick: an 11.4 mm top flange, a 13 mm bottom flange, solid 17 mm end posts, and 5 mm diagonals at about 56°. The bottom edge is recessed 1.5 mm between the end posts, so each rail stands on its two posts only and a slightly warped print cannot rock. The recess is part of the flat print profile, so it needs no support or draft. Rubber feet are optional: the rails reach the bench on their own, so the lid stays 80 mm up without them. Self-adhesive bumpers about 12 mm across fit the end posts if the fixture needs more grip. The window corners are rounded to 4 mm (`rails.windowRadius`). Three M4 × 10 screws per rail go down through Ø4.5 holes in the lid into M4 knurled inserts (8 long, 6 OD) set in Ø5.6 holes in the top flange. Pockets in the rail tops clear the FR-4 standoff screw heads. The screw heads end up under the FR-4, so fit the rails before the stack.
 
 Two cross beams tie the rails together at the bottom, at X = ±60. That is inboard of the cable drops at X = ±88, so cables still leave freely through the open ends. The beams are part of `rail-far`: 12 × 13 mm, flush with its bottom flange, and 80 mm long to `rail-near`'s inner face. Print `rail-far` on its outer face so the beams stand straight up with no supports. Each beam end takes another M4 knurled insert. An M4 × 16 screw comes in from `rail-near`'s outer face, through a Ø4.5 hole from a Ø8.5 × 7 mm counterbore. That leaves 8 mm of rail clamped and 8 mm of the insert engaged. Join the rails first, then screw them to the lid. The Ø4.5 lid holes absorb the small tolerance in the beam length.
 

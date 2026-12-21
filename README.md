@@ -43,10 +43,10 @@ The renders come from the SOLIDWORKS review model that [`hardware/mechanical`](h
 | Part | Function | Design detail |
 |---|---|---|
 | Two permanent printed side rails (PLA) | Carry the base and give cables room to turn | Run lengthwise, inboard of the six lid screws. Both ends stay open for cable exits. Truss with rounded triangular windows, printed on its side without supports; M4 × 10 screws down through the lid into M4 × 8 × 6 knurled inserts. Two cross beams, printed standing up on one rail, are screwed to the other at the bottom. Each rail stands on its two end posts (bottom edge recessed 1.5 mm between them); stick-on rubber bumpers optional. Independent fasteners |
-| Original aluminum lid | Supports the entire assembly | 3.0 mm plate, 3.6 mm retainer rib facing up. All five connectors mate from below. One chassis screw inside the shield for the plane link |
+| Original aluminum lid | Supports the entire assembly | 3.0 mm plate, 3.6 mm retainer rib facing up. All five connectors mate from below. One M3 chassis stud inside the shield for the plane link |
 | Fiberglass terminal block | Bias, excitation and reference wiring | Mounts on the lid on its two 6.4 mm aluminum bushings with 4-40 screws, across the full width. 2 × 12 turret posts |
 | Nylon M3 standoffs (10 mm) | Separate copper from chassis | Check both faces, screw heads and exposed edges |
-| Copper-clad FR-4 (about 110 × 110) | Carries the module and provides a configurable plane | One accessible connection point for a removable link |
+| Copper-clad FR-4 (about 110 × 110) | Carries the module and provides a plane tied to INNER | A tab at the near-left corner carries the M3 plane stud for the INNER lead and the braided link |
 | Nylon M3 standoffs (10 mm) | Carry the PTFE plate above the plane | |
 | Removable PTFE plate | Carries the experiment | Four corner fasteners and a sparse field of mounting points |
 | Deep aluminum casting | Shields the experiment | Lifts vertically with no signal connections attached |
@@ -61,12 +61,12 @@ The photo shows the PTFE plate and terminal block laid on the lid, with the tria
 
 | Region from left to right | X range | Mounting surface |
 |---|---:|---|
-| Triax bulkhead (center −88) and chassis link screw | rib … −77 mm | Aluminum |
+| Triax bulkhead (center −88), the chassis stud, and the FR-4's stud tab | rib … −77 mm (tab to −89) | Aluminum |
 | Removable experiment, with HI on a left-edge turret | −71 … +31 mm | PTFE over FR-4 |
 | Terminal block, across the full width | +40 … +72 mm | Fiberglass on the lid |
 | Three banana jacks and isolated BNC in one row (center +88) | +72 mm … rib | Aluminum |
 
-The FR-4 plane, about −77 … +33 mm and 110 mm wide, sits under the PTFE plate only. At 110 mm wide it clears the mid-side screw bosses, which stand about 6 mm proud of the walls, so it needs no notches. The plane is also kept small, which limits its capacitance when it is driven as a guard. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
+The FR-4 plane, about −77 … +33 mm and 110 mm wide, sits under the PTFE plate only. A 12 × 22 mm tab at its near-left corner, outside the plate's footprint, carries the plane stud. At 110 mm wide it clears the mid-side screw bosses, which stand about 6 mm proud of the walls, so it needs no notches. The plane is also kept small, which limits its capacitance when it is driven as a guard. Lid-mounted parts must stay inside the lid's retainer rib, which is about 206.7 mm long. The [measurement sheet](hardware/mechanical/measurements.md) fixes the final positions.
 
 Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
 
@@ -77,13 +77,13 @@ Keep the PTFE plate centered across the width. Start the CAD model with an 85 ×
 - **Stack height.** Use 10 mm nylon standoffs from the lid to the FR-4 and from the FR-4 to the PTFE. Then the FR-4 sits at 10–11.6 mm above the lid plate and the 6.7 mm PTFE plate at 21.6–28.3 mm, with turret tops at about 36.7 mm. Check terminal tails, fasteners, the tallest DUT and the path of the descending shield.
 - **Terminal fit.** The Keystone 11306 uses a 0.136 in (3.45 mm) mounting hole with a 60° entry chamfer. Its Ø3.76 × 4.19 mm PTFE bushing fills the top of a through hole in the 6.7 mm plate. With no PTFE coupon, a ninth test hole on the plate's right edge is drilled and fitted first; see the drilling plan in `hardware/mechanical/README.md`. A printed jig guides the pilot holes. Keep these holes separate from tapped M3 holes.
 - **Terminal block.** Mount it directly on the lid, with two 4-40 screws from below into its 6.4 mm aluminum bushings. The swaged tails protrude only 0.35 mm, so the block plate sits at 6.4–9.8 mm with about 6 mm of air below it. It clears the 3.6 mm rib it overhangs at each end. Its posts reach about 18.3 mm. The bushings sit 4.8 mm from the block's ends, about 1 mm inside the rib's inner face, so transfer-punch the lid holes from the block itself. Bias leakage from the block goes to chassis, not into the plane, so it never loads the guard drive.
-- **Chassis link screw.** Fit one M3 screw in the lid, inside the shield, next to the FR-4's left edge near the triax. Use a tapped hole, or a through hole with a nut and star washer on the bare aluminum. Fit it with a solder lug so a short removable link can reach the plane's connection point. Keep it separate from the triax shell bond, so the link can be removed without disturbing the chassis bond.
+- **Plane link.** A short braided copper strap (solder wick) with an M3 ring terminal at each end joins two M3 studs. Each stud is a pan-head screw from below, locked by a hex nut on top, and takes a knurled brass thumb nut (M3, Ø11 × 6.5 mm, through hole). The plane stud is an M3 × 12 up through the FR-4 tab at (−83, −112). Under its hex nut, it clamps the braid's fixed terminal on the copper and, on top of that, the ring terminal of the INNER lead from the module's left-edge INNER turret. That ties the plane to INNER permanently. Only a wrench removes it, for the cable-only commissioning test. The chassis stud is an M3 × 12 up through the lid at (−95, −95), with a star washer on the bare aluminum under its hex nut. The free terminal either parks on the plane stud under the thumb nut, so the plane follows INNER alone, or moves with the thumb nut to the chassis stud, which ties INNER to chassis (GUARD OFF only). Label the chassis stud GUARD OFF ONLY. The studs are 21 mm apart, which leaves finger room between the nuts. The thumb nut on the plane stud clears the PTFE plate by 6.5 mm. Cut the braid to about 35 mm between hole centres, so it reaches the chassis stud and folds back on itself when parked. Keep the chassis stud separate from the triax shell bond, so the link can be moved without disturbing the chassis bond.
 - **Triax panel thickness.** The lid plate is 3.0 mm, and the BJ770 accepts at most 3.18 mm. Keep the natural finish, and never coat or shim around the triax hole.
 - **Drawing orientation.** Dimension from one datum on the experiment side. Every template in `hardware/mechanical/out/templates/` names its viewing side and the triax end. Test a paper print against the inverted lid to catch mirrored holes.
 
 ## Electrical design
 
-The aluminum shell shields the experiment. The copper plane can follow a selected potential to control leakage paths and capacitive coupling. Keep chassis, measurement return and the inner shield individually identifiable throughout the build.
+The aluminum shell shields the experiment. The copper plane follows INNER, which is input LO with GUARD OFF and the driven guard with GUARD ON, to control leakage paths and capacitive coupling. Keep chassis, measurement return and the inner shield individually identifiable throughout the build.
 
 | Interface | Proposed label | Connection |
 |---|---|---|
@@ -94,22 +94,24 @@ The aluminum shell shields the experiment. The copper plane can follow a selecte
 | Red banana | BIAS | External excitation, routed to the terminal block |
 | Blue banana | AUX | Independent connection for the experiment |
 | Isolated BNC | EXCITATION | Center and shell routed separately to the terminal block |
-| Copper plane | PLANE | One visible, removable internal link to the selected node: LO, INNER, or CHASSIS through the lid screw |
-| Lid screw | CHASSIS LINK | M3 screw in the lid inside the shield. Target for the removable plane-to-chassis link |
+| Copper plane | PLANE | Tied permanently to INNER through the INNER lead under the plane stud's hex nut, on the FR-4 tab. It follows LO with GUARD OFF and the guard with GUARD ON |
+| Chassis stud | CHASSIS LINK | M3 stud in the lid inside the shield. The braided link's free end lands here, under the thumb nut, to tie the plane, and so INNER, to chassis. GUARD OFF only |
 
 Check the complete two-lug to three-lug cable and bulkhead contact mapping with the instrument disconnected. Confirm that the installed BNC shell is isolated from the base. Repeat the return-path check with the intended source connected, since an earth-referenced generator can tie the BNC shell to chassis.
 
 ### Keithley 617 configurations
 
-| Measurement | Rear V, Ω GUARD switch | Inner shield | Initial plane connection |
+The plane is tied to INNER, so it follows the GUARD switch without a separate selector. Only the braid's free end changes.
+
+| Measurement | Rear V, Ω GUARD switch | Inner shield, and so the plane | Braid free end |
 |---|---|---|---|
-| Current or charge | OFF | Input LO | LO |
-| Unguarded voltage | OFF | Input LO | LO, then compare with chassis |
-| Guarded low-voltage measurement | ON | Driven guard following HI | INNER, after verifying guard loading |
+| Current or charge | OFF | Input LO | Parked |
+| Unguarded voltage | OFF | Input LO | Parked, then compare with it on the chassis stud |
+| Guarded low-voltage measurement | ON | Driven guard following HI, after verifying guard loading | Parked. Never on the chassis stud |
 
-With GUARD ON, run a separate return to the instrument COM terminal. A permanent jumper between INNER and COM would short the guard drive to the return. Check the link position and switch setting together before every run. Never route the driven guard to an exposed banana jack or the enclosure. In particular, remove the plane-to-chassis link whenever the plane follows INNER with GUARD ON. Otherwise the link shorts the guard drive to chassis.
+With GUARD ON, run a separate return to the instrument COM terminal. A permanent jumper between INNER and COM would short the guard drive to the return. Check the link position and switch setting together before every run. The free end of the braid is always visible, either parked on the plane stud or on the chassis stud. Never route the driven guard to an exposed banana jack or the enclosure. In particular, park the braid on the plane stud before switching GUARD ON. With the plane tied to INNER, the braid on the chassis stud shorts the guard drive to chassis. With GUARD ON, the plane, its stud and the thumb nut sit at the guard potential, which follows HI.
 
-Start with a passive plane. Before driving the full plane, compare settling and stability with the cable alone and with the plane attached. If the FR-4 is double-sided, document the connection of both faces. A grounded reverse face can add substantial capacitance to the guard drive.
+Start with a passive plane. Before driving the full plane, compare settling and stability with the cable alone and with the plane attached. For the cable-only run, take the INNER lead's terminal off the plane stud and insulate it, then refit it under the hex nut. If the FR-4 is double-sided, document the connection of both faces. A grounded reverse face can add substantial capacitance to the guard drive.
 
 ## Rev A parts
 
@@ -127,7 +129,7 @@ The parts list with quantities, part numbers, datasheet links and status is in [
 | 1 | Copper-clad FR-4 | About 110 × 110 × 1.6 mm |
 | 1 | Triax cable | Two-lug instrument end to three-lug fixture end |
 | 2 | Printed side rails | PLA, with threaded inserts; optional stick-on rubber bumpers |
-| As fitted | Mounting and wiring hardware | Nylon M3 standoffs and screws, M3 chassis link screw with solder lug, link hardware, wire and chassis bonding hardware |
+| As fitted | Mounting and wiring hardware | Nylon M3 standoffs and screws, two M3 link studs with hex nuts and knurled brass thumb nuts, a braided copper link with M3 ring terminals, wire and chassis bonding hardware |
 
 The 16 terminals are allocated as eight on the removable module and eight spares. Turrets on the module's left edge take HI and INNER, wired flexibly from the triax. Install only the terminals that serve a defined purpose.
 
@@ -135,7 +137,7 @@ The 16 terminals are allocated as eight on the removable module and eight spares
 
 1. Fill in the [measurement sheet](hardware/mechanical/measurements.md) for the casting, lid, terminal block and connector hardware. Mock up the complete underside with cables plugged in. Check access, stability and the shield removal path.
 2. Fit the rails and bulkheads to the base. Verify the contact map, chassis bond and isolation before installing the experimental hardware.
-3. Fit the terminal block, the chassis link screw and the isolated backplate. Record an empty-fixture baseline, with the HI lead unterminated and supported in air, before adding the PTFE module.
+3. Fit the terminal block, the chassis stud and the isolated backplate. Record an empty-fixture baseline, with the HI lead unterminated and supported in air, before adding the PTFE module.
 4. Install the clean PTFE module, record a second baseline and photograph the wiring and plane link. Keep flux residue and fingerprints away from high-impedance surfaces.
 5. Run the tests below. Publish the measured geometry, wiring revision and results together so another builder can reproduce the setup.
 

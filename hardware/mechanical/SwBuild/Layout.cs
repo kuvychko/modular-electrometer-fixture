@@ -96,10 +96,36 @@ public sealed class Layout(Params p)
     /// </summary>
     public IEnumerable<(double X, double Y, double D, double Depth)> UnderLidHardware()
     {
-        var b = P.Block; var l = P.LinkScrew;
+        var b = P.Block; var l = P.Link;
         foreach (var (x, y) in BlockBushings()) yield return (x, y, b.ScrewHeadD, b.ScrewHeadH);
         foreach (var (x, y) in LowerStandoffs()) yield return (x, y, P.Standoff.D, 2.0);   // nylon screw heads
-        yield return (l.X, l.Y, 6.4, 2.4);                                                  // M3 nut
+        yield return (ChassisStud.X, ChassisStud.Y, l.NutD, l.HeadH + 0.6);                // chassis stud screw head
+    }
+
+    // --- Plane link studs (see params.json "link"). ---
+    public (double X, double Y) ChassisStud => (P.Link.Chassis[0], P.Link.Chassis[1]);
+    public (double X, double Y) PlaneStud => (P.Link.Plane[0], P.Link.Plane[1]);
+    /// <summary>FR-4 tab outline: X from TabX0 to the board's edge, Y from the near edge to TabY1.</summary>
+    public (double X0, double Y0, double X1, double Y1) Fr4Tab => (P.Fr4.TabX0, Yc - P.Fr4.Width / 2, P.Fr4.X0, P.Fr4.TabY1);
+    /// <summary>FR-4 outline with the tab, counter-clockwise from the tab's near-left corner.</summary>
+    public IEnumerable<(double X, double Y)> Fr4Outline()
+    {
+        var f = P.Fr4; var t = Fr4Tab; double y1 = Yc + f.Width / 2;
+        return [(t.X0, t.Y0), (f.X1, t.Y0), (f.X1, y1), (f.X0, y1), (f.X0, t.Y1), (t.X0, t.Y1)];
+    }
+    /// <summary>Chassis stud, above the lid: star washer, hex nut, then the terminal and thumb nut when linked.</summary>
+    public double ChassisNutTop => P.Link.WasherH + P.Link.NutH;
+    /// <summary>Plane stud, above the copper: braid's fixed terminal, INNER lead terminal, hex nut, then the parked terminal and thumb nut.</summary>
+    public double PlaneNutTop => Fr4Z1 + 2 * P.Link.LugH + P.Link.NutH;
+    public double PlaneThumbTop => PlaneNutTop + P.Link.LugH + P.Link.ThumbH;
+
+    static double Dist((double X, double Y) a, (double X, double Y) b) => Math.Sqrt(Math.Pow(a.X - b.X, 2) + Math.Pow(a.Y - b.Y, 2));
+
+    /// <summary>Plan gap between a circle and an axis-aligned rectangle (negative when they overlap).</summary>
+    static double GapToRect((double X, double Y) c, double d, (double X0, double Y0, double X1, double Y1) r)
+    {
+        double dx = Math.Max(Math.Max(r.X0 - c.X, c.X - r.X1), 0), dy = Math.Max(Math.Max(r.Y0 - c.Y, c.Y - r.Y1), 0);
+        return Math.Sqrt(dx * dx + dy * dy) - d / 2;
     }
 
     public double RailY0(int side) => side < 0 ? Yc - P.Rails.YOuter : Yc + P.Rails.YInner;
@@ -229,6 +255,7 @@ public sealed class Layout(Params p)
         Require(BlockZ0 - 0.35 > p.Lid.RibHeight, "terminal block tails do not clear the rib");
         Require(p.Block.X0 > p.Ptfe.X1 && p.Block.X0 > p.Fr4.X1, "terminal block overlaps the FR-4 or PTFE plate");
         Require(p.Triax.X + p.Triax.BodyD / 2 < p.Fr4.X0 - 1, "triax body reaches the FR-4 edge");
+        CheckLink();
         double exHalf = Math.Max(p.Banana.RingD, p.Bnc.NutD) / 2;
         Require(p.Block.X1 < p.Excitation.X - exHalf - 1, "terminal block crowds the excitation connectors");
         Require(Math.Abs(p.Triax.X) + p.Triax.NutD / 2 <= RibInnerHalfLength, "triax nut outside the rib");
@@ -303,6 +330,40 @@ public sealed class Layout(Params p)
         Require(pt.BodyD / 2 <= nearest - tu.FlangeD / 2 - 1, $"press tool body Ø{pt.BodyD} hits a neighbouring turret ({nearest:0.#} mm away)");
         double top = PtfeZ1 + p.Turret.FlangeH + p.Turret.PinH;
         Require(top < CastingInnerTop - 10, $"module turrets ({top:0.#}) leave under 10 mm below the casting floor ({CastingInnerTop:0.#})");
+    }
+
+    /// <summary>
+    /// Plane link studs. Both positions of the free terminal must fit: parked on the plane stud (as
+    /// modelled) and linked to the chassis stud, each time with the thumb nut on top. Finger room is a
+    /// 2 mm plan gap around each Ø11 thumb nut, more toward the other stud.
+    /// </summary>
+    void CheckLink()
+    {
+        var p = P; var l = p.Link; var f = p.Fr4; var tab = Fr4Tab;
+        var cs = ChassisStud; var ps = PlaneStud; double r = l.ThumbD / 2;
+        Require(f.TabX0 < f.X0 && f.TabX0 >= -RibInnerHalfLength + 2, $"FR-4 tab x0 {f.TabX0} must lie between the rib and the board edge {f.X0}");
+        Require(f.TabY1 > tab.Y0, "FR-4 tab: tabY1 must lie above the board's near edge");
+        Require(GapToRect((p.Triax.X, Yc), p.Triax.NutD, tab) >= 5, "FR-4 tab comes within 5 mm of the triax nut");
+        // Plane stud: on the tab, terminals on copper, thumb nut outside the PTFE plate and clear of the standoffs.
+        double lugEdge = Math.Min(Math.Min(ps.X - tab.X0, tab.Y1 - ps.Y), ps.Y - tab.Y0) - l.LugD / 2;
+        Require(ps.X < f.X0 && lugEdge >= 1, $"plane stud ring terminal comes {lugEdge:0.#} mm from the tab edge (keep 1)");
+        var ptfe = (p.Ptfe.X0, Yc - p.Ptfe.Width / 2, p.Ptfe.X1, Yc + p.Ptfe.Width / 2);
+        double gPtfe = GapToRect(ps, l.ThumbD, ptfe);
+        Require(PlaneThumbTop < PtfeZ0 || gPtfe >= 2, $"plane stud thumb nut (top Z {PlaneThumbTop:0.#}) comes {gPtfe:0.#} mm from the PTFE plate (keep 2)");
+        foreach (var s in LowerStandoffs().Concat(UpperStandoffs()))
+            Require(Dist(ps, s) - r - p.Standoff.D / 2 >= 2, $"plane stud thumb nut comes within 2 mm of the standoff at ({s.X:0.#}, {s.Y:0.#})");
+        // Chassis stud: in the lid, clear of the tab (its screw tip rises toward it), the triax nut and the rib.
+        Require(GapToRect(cs, l.ThumbD, tab) >= 2 && GapToRect(cs, l.ThumbD, (f.X0, tab.Y0, f.X1, Yc + f.Width / 2)) >= 2,
+            "chassis stud thumb nut comes within 2 mm of the FR-4 in plan");
+        Require(Dist(cs, (p.Triax.X, Yc)) - r - p.Triax.NutD / 2 >= 5, "chassis stud thumb nut comes within 5 mm of the triax nut");
+        Require(RibInnerHalfLength - Math.Abs(cs.X) - r >= 2 && RibInnerHalfWidth - Math.Abs(cs.Y - Yc) - r >= 2, "chassis stud thumb nut is within 2 mm of the rib");
+        Require(Dist(cs, ps) >= l.ThumbD + 5, $"link studs {Dist(cs, ps):0.#} apart leave under 5 mm of finger room between the thumb nuts");
+        // Screw lengths: each thumb nut takes 3 mm of thread to its full height, and the chassis screw tip stays under the FR-4.
+        double planeEngage = l.PlaneScrewL - f.Thickness - (PlaneNutTop - Fr4Z1) - l.LugH;
+        double chassisEngage = l.ChassisScrewL - p.Lid.Plate - ChassisNutTop - l.LugH;
+        Require(planeEngage >= 3 && planeEngage <= l.ThumbH, $"M3 × {l.PlaneScrewL} plane stud engages {planeEngage:0.#} mm of the thumb nut (3 … {l.ThumbH})");
+        Require(chassisEngage >= 3 && chassisEngage <= l.ThumbH, $"M3 × {l.ChassisScrewL} chassis stud engages {chassisEngage:0.#} mm of the thumb nut (3 … {l.ThumbH})");
+        Require(Fr4Z0 - l.HeadH >= 2, "plane stud screw head under the FR-4 comes within 2 mm of the lid");
     }
 
     static void Require(bool ok, string why)

@@ -31,8 +31,8 @@ On the lid, the plate and block leave about 30 mm clear at each end inside the r
 | D8 | Standoff length, FR-4 to PTFE | ≈8 | 10 |
 | D9 | Rail height, bench to lid underside | 80–100 | 80 |
 | D10 | Tallest DUT above the PTFE | | tbd - there is plenty of space |
-| D11 | Chassis link screw in the lid: X, Y (inside the shield, next to the FR-4's left edge, near the triax) | | X=-88, Y=110 |
-| D12 | Plane connection point for the link: turret or pad on the FR-4, X, Y | | left edge, soldered  |
+| D11 | Chassis stud in the lid: X, Y (inside the shield, between the triax and the FR-4 tab) | | X=-95, Y=95 (was -88, 110 before the FR-4 tab) |
+| D12 | Plane stud for the link: on an FR-4 tab at the near-left corner (X −89 … −77, near edge to Y 101), X, Y | | X=-83, Y=112 (M3 stud with a thumb nut; the INNER lead and the braid's fixed end clamp under its hex nut; was soldered at the left edge) |
 | D13 | FR-4 width (centered). At 110 it clears the mid-side bosses (≈124.8 apart) without notches | ≈110 | 110 (was 130 notched before the block moved to the lid) |
 
 The earlier test fit on the casting floor is in [`docs/images/enclosure-fit.jpg`](../../docs/images/enclosure-fit.jpg).

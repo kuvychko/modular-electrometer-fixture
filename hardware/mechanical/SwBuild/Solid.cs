@@ -40,6 +40,10 @@ public sealed class Solid
         return Add(new(false, Axis.Z, z0, z1, new RingShape(r.U0, r.V0, r.U1, r.V1, wall), true));
     }
 
+    /// <summary>Polygon prism along Z, sharp corners; points are (X, Y) and need not be convex.</summary>
+    public Solid PolyZ(IEnumerable<(double X, double Y)> pts, double z0, double z1) =>
+        Add(new(false, Axis.Z, z0, z1, new Poly(pts.Select(q => (q.X, q.Y)).ToArray(), 0), false));
+
     public Solid Cyl(double x, double y, double d, double z0, double z1) => Add(new(false, Axis.Z, z0, z1, new Circle(x, y, d), false));
 
     public Solid CutCyl(double x, double y, double d, double z0, double z1) => Add(new(true, Axis.Z, z0, z1, new Circle(x, y, d), false));
