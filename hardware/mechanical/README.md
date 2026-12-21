@@ -40,7 +40,7 @@ The PNGs show the colours below. The STEP and 3MF exports carry no colour.
 | Bright green | Plane link ring terminals, parked on the plane stud (the braid is not modelled) |
 | Purple (on the plane stud) | INNER lead ring terminal, under the hex nut |
 | Brass | Knurled thumb nut on the plane stud |
-| Translucent cyan | Clearance envelopes: mated plugs and the first 70 mm of cable |
+| Translucent cyan | Clearance envelopes: mated plugs and the first 70 mm of cable, and Ø16 × 8.5 heads for the planned M4 thumb screws under the lid |
 
 ## Rails
 

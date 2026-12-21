@@ -61,7 +61,7 @@ static class Parts
             .Ring(-p.Lid.Length / 2, yc - p.Lid.Width / 2, p.Lid.Length / 2, yc + p.Lid.Width / 2, wall, 0, inTop)
             .Box(-p.Lid.Length / 2, yc - p.Lid.Width / 2, p.Lid.Length / 2, yc + p.Lid.Width / 2, inTop, p.Casting.Height);
         foreach (var (x, y) in L.LidScrews()) casting.Cyl(x, y, p.Casting.BossD, 0, inTop);
-        foreach (var (x, y) in L.LidScrews()) casting.CutCyl(x, y, 3.5, 0, 12);
+        foreach (var (x, y) in L.LidScrews()) casting.CutCyl(x, y, 3.5, 0, p.Casting.BossHoleDepth);
         yield return new("casting", casting, Casting, IsCasting: true);
 
         // --- Rails (PLA), one part each so each exports for printing: a Warren truss with triangular
@@ -226,6 +226,13 @@ static class Parts
             else Plug(p.Excitation.X, y, p.Banana.PlugD, z0 - p.Banana.FlangeH, p.Banana.PlugL, p.Banana.CableD);
         }
         yield return new("plug-envelopes", env, Envelope);
+
+        // --- Clearance for the planned M4 thumb-screw upgrade: each lid screw's thumb head, less the
+        // fitted M3.5 head it would replace. The interference check keeps the rails and beams out of it. ---
+        var th = p.Screws.Thumb; var thumbs = new Solid();
+        foreach (var (x, y) in L.LidScrews())
+            thumbs.Cyl(x, y, th.HeadD, z0 - th.HeadH, z0).CutCyl(x, y, p.Screws.HeadD + 0.2, z0 - p.Screws.HeadH - 0.1, z0);
+        yield return new("thumb-screw-envelopes", thumbs, Envelope);
     }
 
     static Solid Bulkhead(ConnP c, double x, double y, double z0) => new Solid()

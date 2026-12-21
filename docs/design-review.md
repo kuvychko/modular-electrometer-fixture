@@ -49,7 +49,16 @@ The block has two aluminum bushings (Ø4.5 × 6.4 mm, 4-40 thread), on its width
 The bushing centers land about 62 mm either side of the width center line, about 1 mm inside the rib's inner face. Transfer-punch the lid holes from the block itself, not from a drawing. The block is rated for vacuum-tube voltages, so the 617's 300 V guard limit is not a concern for it. It is kept off the HI node for leakage reasons only: anything that needs PTFE-grade insulation goes on the removable module.
 
 ### Screw access from below
-With the fixture on 80 mm rails, the screws are driven from underneath. Inboard rails leave all six heads outside the rails, so they can be reached from the side with a stubby driver. The CAD will add a driver-access envelope under each screw and check it for interference.
+With the fixture on 80 mm rails, the screws are driven from underneath. Inboard rails leave all six heads outside the rails, so they can be reached from the side with a stubby driver.
+
+### M4 thumb screws (planned upgrade)
+M3.5 thumb screws are hard to find, so the lid screws stay as the supplied M3.5 × 12 for now. The design keeps room for M4 knurled thumb screws instead. The model carries a Ø16 × 8.5 head envelope under each lid screw (DIN 464 size class, the largest common M4 knurled head), and the interference check keeps the rails and beams out of it. The corner screws are beyond the rail ends and have plenty of room. The mid-side screws are the limit: their heads come 2 mm from the rails' outer faces. That is enough, because the head is pinched from the ±X sides and the outboard side, along the rail. A larger head would need the rails moved inboard. The upgrade:
+- Drill the six lid holes from Ø4.1 to Ø4.5.
+- Drill the casting bosses Ø3.3 and tap M4. The Ø9 bosses keep 2.5 mm of wall.
+- Use a 10–12 mm thread: 7–9 mm into the boss, the same reach as the supplied screws. Measure the boss hole depth (E9) before going longer.
+- Choose steel or stainless. A black-anodized aluminum head insulates, and the screws are part of the casting-to-lid bond.
+
+`SwBuild check` asserts the head clearance, the boss wall and the thread reach.
 
 ### Rail height and cable bend
 The rails are set at 80 mm. The mated triax plug is about 25 mm long, which leaves about 55 mm for the cable to turn from vertical to horizontal and leave along ±X. That is comfortable. The mated BNC and banana plugs are about 20 mm, leaving about 60 mm for their more flexible leads.

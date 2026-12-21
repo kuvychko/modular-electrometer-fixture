@@ -49,6 +49,7 @@ The earlier test fit on the casting floor is in [`docs/images/enclosure-fit.jpg`
 | E6 | Mid-side boss intrusion from the wall, near the lid | 6 (drawing: 124.84 between bosses) | | FR-4 width at X = 0 |
 | E7 | Corner boss extent along X and Y from the inside corner, near the lid | | | FR-4 corners, connector spacing |
 | E8 | Lid screw spacing: corners X × Y (mid-side screws at X = 0) | 206 × 130 | | Rails |
+| E9 | Casting boss holes: tapped M3.5 or plain, and depth from the rim | M3.5, ≈12 | | M4 thumb-screw upgrade: tap drill 3.3 and thread reach |
 
 ## 2. Terminal block
 

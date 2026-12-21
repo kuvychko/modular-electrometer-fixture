@@ -83,7 +83,7 @@ static class Templates
     static IEnumerable<Hole> LidHoles(Layout L)
     {
         var p = L.P; double yc = L.Yc;
-        foreach (var (x, y) in L.LidScrews()) yield return new("lid", "existing", x, y, p.Lid.ScrewHoleD, Existing: true, Note: "M3.5 lid screw, check only");
+        foreach (var (x, y) in L.LidScrews()) yield return new("lid", "existing", x, y, p.Lid.ScrewHoleD, Existing: true, Note: $"M3.5 lid screw, check only (M4 thumb-screw upgrade: drill Ø{p.Screws.Thumb.HoleD})");
         yield return new("lid", "TRIAX D", p.Triax.X, yc, p.Triax.HoleD, p.Triax.Flat, -1, Note: "BJ770; drill 11 / 7/16 in, file", UnderD: 11);
         foreach (var (n, y) in L.Excitation())
             yield return n == "bnc"

@@ -6,8 +6,10 @@ namespace SwBuild;
 
 public sealed record LidP(double Length, double Width, double Plate, double RibOuterLength, double RibOuterWidth,
     double RibWall, double RibHeight, double ScrewHoleD, double ScrewReliefD);
-public sealed record CastingP(double Height, double InnerLength, double InnerWidth, double Floor, double BossD);
-public sealed record ScrewsP(double SpanX, double SpanY, double HeadD, double HeadH);
+public sealed record CastingP(double Height, double InnerLength, double InnerWidth, double Floor, double BossD, double BossHoleDepth);
+/// <summary>Planned M4 thumb-screw upgrade for the lid screws: head envelope, lid clearance hole, boss tap drill, thread length.</summary>
+public sealed record ThumbScrewP(double HeadD, double HeadH, double HoleD, double TapDrillD, double ThreadL);
+public sealed record ScrewsP(double SpanX, double SpanY, double HeadD, double HeadH, ThumbScrewP Thumb);
 public sealed record RailsP(double Height, double PostW, double Recess, double YInner, double YOuter, double X0, double X1,
     double TopSkin, double BottomFlange, double Strut, int Panels, double WindowRadius, double ScrewL, double ScrewHoleD, double ScrewHeadD, double ScrewHeadH);
 public sealed record BeamsP(double X, double Width, double ScrewL, double ScrewHoleD, double CounterboreD);

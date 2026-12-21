@@ -263,6 +263,18 @@ public sealed class Layout(Params p)
             Require(f >= d / 2 * 0.6 && f < d / 2 - 0.2, $"{name} D-cutout flat {f} must sit inside the Ø{d} circle (is `flat` missing from params.json?)");
         Require(p.Excitation.X + exHalf <= RibInnerHalfLength, "excitation connectors outside the rib");
         Require(p.Rails.YOuter + 2 <= p.Screws.SpanY / 2 - p.Screws.HeadD / 2, "rails cover the lid screw heads");
+        // Planned M4 thumb screws: heads clear of the rails by 2 mm, a sound boss wall, and reach inside the boss hole.
+        var thumb = p.Screws.Thumb;
+        foreach (var (x, y) in LidScrews())
+            foreach (var s in new[] { -1, 1 })
+            {
+                double gap = GapToRect((x, y), thumb.HeadD, (p.Rails.X0, RailY0(s), p.Rails.X1, RailY1(s)));
+                Require(gap >= 2, $"M4 thumb screw head Ø{thumb.HeadD} at ({x:0}, {y:0.#}) comes {gap:0.#} mm from a rail (keep 2)");
+            }
+        Require(thumb.HoleD >= 4.3 && thumb.HoleD <= 4.8, $"M4 lid clearance hole Ø{thumb.HoleD} should be 4.3–4.8");
+        Require((p.Casting.BossD - 4) / 2 >= 2, $"Ø{p.Casting.BossD} boss leaves under 2 mm of wall round an M4 thread");
+        double reach = thumb.ThreadL - p.Lid.Plate;
+        Require(reach >= 6 && reach <= p.Casting.BossHoleDepth - 1, $"M4 × {thumb.ThreadL} thumb screw reaches {reach:0.#} mm into the boss: keep 6 … {p.Casting.BossHoleDepth - 1} (boss hole depth less 1)");
         var rl = p.Rails; var m4 = p.Inserts.M4;
         Require(rl.YOuter - rl.YInner >= m4.BossOd, "rail is narrower than the M4 insert boss");
         Require(rl.TopSkin >= 1.2, "rail top skin under 1.2 mm is too thin to carry the lid");
