@@ -3,8 +3,8 @@ namespace SwBuild;
 /// <summary>
 /// 1:1 paper templates for hand fabrication, drawn from the same Layout as the CAD so they cannot
 /// drift from it: the lid from the experiment side (cut to drop inside the rib), the lid from the
-/// underside (cut to the lid edge), the FR-4 plane (cut line and holes), and a coordinate table for
-/// marking out with a rule and square instead of paper.
+/// underside (cut to the lid edge), the FR-4 plane (cut line and holes), the PTFE plate (a hole and drill
+/// reference beside the jig), and a coordinate table for marking out with a rule and square instead of paper.
 /// </summary>
 static class Templates
 {
@@ -72,7 +72,50 @@ static class Templates
             Label(pg, map, f.X0 + 1, yc + f.Width / 2 + 2, "CUT: FR-4 edge   (triax / HI end <-)");
         }
 
-        // 4. Coordinate table, for marking out with a rule and square.
+        // 4. PTFE plate, flange side up: every hole at its final size, with its own table and the drill steps.
+        // The plate is used as received, so the outline is for laying the plate on, not a cut line.
+        {
+            var t = p.Ptfe; double h = t.Width / 2, x0 = t.X0, cx = L.PtfeCx;
+            var holes = PtfeHoles(L).ToList();
+            var pg = Sheet(pdf, pw, ph, paper,
+                "PTFE PLATE - FLANGE SIDE UP - 1:1 - hole reference",
+                $"HI edge LEFT, far wall at the TOP. The plate is used as received ({t.X1 - t.X0:0} x {t.Width:0} x {t.Thickness}): lay it on the heavy outline, nothing to cut.",
+                $"The jig drills every pilot at Ø{p.Jig.PilotD} first. Without the jig, centre-punch through this sheet instead. Full steps: hardware/mechanical/README.md.");
+            var map = Map(pw, ph, cx + 62, yc, +1);   // plate left of centre, table on the right
+            pg.Pen(0.6);
+            Outline(pg, map, x0, yc - h, t.X1, yc + h);
+            CentreLines(pg, map, x0, yc - h, t.X1, yc + h);
+            // A 20 mm grid: side labels would collide, so label above, or below near the top edge.
+            foreach (var hole in holes) Mark(pg, map, hole, cx, vert: hole.Y > yc + h - 12 ? -1 : 1);
+            Label(pg, map, x0, yc + h + 2, "HI EDGE <-   (mark it on the plate when the pilots are in)");
+
+            double tx = pw / 2 - 2, y = ph - 34, row = 3.9;
+            double[] col = [tx, tx + 12, tx + 30, tx + 46, tx + 62, tx + 80];
+            void Row(bool bold, params string[] cells)
+            {
+                for (int i = 0; i < cells.Length; i++) pg.Text(col[i], y, 6, cells[i], bold: bold);
+                y -= row;
+            }
+            pg.Pen(0.1);
+            Row(true, "Hole", "Final size", "X from CL", "Y from CL", "From HI edge", "From far edge");
+            string[] order = ["T", "TEST", "SO", "M3"];
+            foreach (var hole in holes.OrderBy(q => Array.IndexOf(order, q.Label)).ThenBy(q => q.X).ThenByDescending(q => q.Y))
+                Row(false, hole.Label, $"Ø{hole.D:0.0#}", $"{hole.X - cx:0.0}", $"{hole.Y - yc:0.0}", $"{hole.X - x0:0.0}", $"{yc + h - hole.Y:0.0}");
+            y -= 2;
+            var tu = p.Turret;
+            foreach (var (bold, text) in new (bool, string)[]
+            {
+                (true, "Drill steps (all through, peck every 2-3 mm, backing board under the plate)"),
+                (false, $"T, TEST  Keystone 11306 turret: Ø{p.Jig.PilotD} > 3.0 > 3.3 > 3.4 > {tu.HoleD}; final size set by the TEST hole."),
+                (false, $"              Datasheet hole Ø3.45 (#29, 0.136 in), 60° entry chamfer to Ø4.06. Chamfer each about 4 mm across."),
+                (false, $"SO       M3 standoff clearance: Ø{p.Jig.PilotD} > 3.0 > {t.HoleD}. Generous on purpose. Ø7 washer under each head, hand-tight."),
+                (false, $"M3       Accessory grid: Ø{p.Jig.PilotD} > {p.M3Grid.TapDrillD} tap drill, then tap M3 right through."),
+                (false, "Drill and fit the TEST hole first; the others follow once its fit is right."),
+            })
+            { pg.Text(tx, y, 6, text, bold: bold); y -= row; }
+        }
+
+        // 5. Coordinate table, for marking out with a rule and square.
         HoleTable(pdf, pw, ph, paper, L, lid, fr4);
 
         string path = Path.Combine(outDir, "templates", "fabrication-templates.pdf");
@@ -103,6 +146,15 @@ static class Templates
         yield return new("fr4", "PLANE STUD", L.PlaneStud.X, L.PlaneStud.Y, p.Link.HoleD, Note: $"on the tab; M3 x {p.Link.PlaneScrewL:0} pan head up");
     }
 
+    /// <summary>PTFE plate holes at their final sizes: turrets (T, plus the TEST position), standoffs (SO), M3 grid (tap drill).</summary>
+    static IEnumerable<Hole> PtfeHoles(Layout L)
+    {
+        var p = L.P;
+        foreach (var (x, y, test) in L.TurretHoles()) yield return new("ptfe", test ? "TEST" : "T", x, y, p.Turret.HoleD);
+        foreach (var (x, y) in L.UpperStandoffs()) yield return new("ptfe", "SO", x, y, p.Ptfe.HoleD);
+        foreach (var (x, y) in L.M3Holes()) yield return new("ptfe", "M3", x, y, p.M3Grid.TapDrillD);
+    }
+
     /// <summary>Fixture (X, Y) to page mm: (cx, cy) lands mid-page, a little below centre; ySign −1 mirrors for the underside.</summary>
     static Func<double, double, (double X, double Y)> Map(double pw, double ph, double cx, double cy, int ySign) =>
         (x, y) => (pw / 2 + (x - cx), ph / 2 - 6 + ySign * (y - cy));
@@ -129,8 +181,8 @@ static class Templates
         pg.Pen(0.1, 0).Text(q.X, q.Y, 6, text, bold: true);
     }
 
-    /// <summary>Centre-punch cross, final outline (circle or D), and a label on the side toward midX.</summary>
-    static void Mark(Pdf.Page pg, Func<double, double, (double X, double Y)> map, Hole h, double midX)
+    /// <summary>Centre-punch cross, final outline (circle or D), and a label on the side toward midX, or centred above (vert +1) or below (vert -1).</summary>
+    static void Mark(Pdf.Page pg, Func<double, double, (double X, double Y)> map, Hole h, double midX, int vert = 0)
     {
         var c = map(h.X, h.Y); double r = h.D / 2;
         if (h.Existing)
@@ -157,6 +209,7 @@ static class Templates
         pg.Pen(0.1).Line(c.X - arm, c.Y, c.X + arm, c.Y).Line(c.X, c.Y - arm, c.X, c.Y + arm);
         pg.Circle(c.X, c.Y, 0.5, fill: true);
         string text = h.Flat > 0 ? $"{h.Label} Ø{h.D:0.##} flat {h.Flat:0.##}" : $"{h.Label} Ø{h.D:0.#}";
+        if (vert != 0) { pg.Text(c.X, vert > 0 ? c.Y + arm + 1 : c.Y - arm - 3, 5.5, text, align: 0.5); return; }
         bool left = h.X > midX;   // label toward the middle of the part, away from the cut line
         pg.Text(left ? c.X - r - 1.5 : c.X + r + 1.5, c.Y + 1.2, 5.5, text, align: left ? 1 : 0);
     }

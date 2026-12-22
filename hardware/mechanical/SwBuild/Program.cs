@@ -67,7 +67,7 @@ switch (command)
               assembly           build all parts, check interference, export STEP/PNG, leave the
                                  review assembly (casting lifted) open in SOLIDWORKS
               assembly --probe   same, plus a deliberate overlap the check must report
-              templates [--a4]   write 1:1 fabrication templates (lid, FR-4, hole table) to
+              templates [--a4]   write 1:1 fabrication templates (lid, FR-4, PTFE, hole table) to
                                  out/templates/fabrication-templates.pdf (US Letter by default)
               close              close every document the generator opened, including the
                                  review assembly; never touches your own documents

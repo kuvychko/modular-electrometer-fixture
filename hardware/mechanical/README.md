@@ -15,7 +15,7 @@ The model is for layout review, not for machining. Purchased parts (casting, con
 | `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print each on its outer 190 × 80 face. The windows are then vertical holes and `rail-far`'s cross beams stand straight up, so no supports are needed |
 | `out/print/ptfe-drill-jig.*` | The PTFE drilling jig. Print top-face down (pocket up), no supports. Not part of the assembly |
 | `out/print/turret-press-tool.*` | Turret press tool for the drill press. Print tip-down (the wide end on the bed), no supports. Not part of the assembly |
-| `out/templates/fabrication-templates.pdf` | 1:1 paper templates: the lid from the experiment side, the lid from the underside, the FR-4 plane, and a hole table. See [Fabrication templates](#fabrication-templates) |
+| `out/templates/fabrication-templates.pdf` | 1:1 paper templates: the lid from the experiment side, the lid from the underside, the FR-4 plane, a PTFE plate hole reference, and a hole table. See [Fabrication templates](#fabrication-templates) |
 
 The PNGs show the colours below. The STEP and 3MF exports carry no colour.
 
@@ -69,7 +69,7 @@ The plate is 102 × 102 × 6.7 mm and gets 22 through holes. Nine take Keystone 
    - Good: that drill is the final size.
    - Loose: the next smaller drill is the final size, and the test position stays as a spare.
 6. Drill the 8 module turret holes in the same steps up to the final size, and chamfer each one.
-7. Open the 4 standoff holes to 3.5 mm (clearance for M3).
+7. Open the 4 standoff holes to 3.5 mm. That is generous clearance for M3 on purpose: it absorbs the hand-drilled FR-4 standoff positions, lets later modules fit the same standoffs, and leaves room for PTFE's much larger thermal expansion. Fit a washer about Ø7 (nylon or metal) under each screw head, so the head does not creep into the soft PTFE, and tighten by hand only.
 8. Open the 9 grid holes to 2.5 mm and tap them M3 right through. To start each tap square, hold it in the drill-press chuck with the power off and turn the chuck by hand for the first few turns, then finish with a tap wrench. Back the tap out often to clear the soft swarf. Only the test turret is in the plate at this point, 24 mm from the nearest grid hole.
 9. Deburr, clean with isopropanol, and handle the plate with gloves from here on.
 
@@ -86,12 +86,13 @@ If you only have half-millimetre drill steps (2.0, 3.0, 3.5), go straight from 3
 
 ## Fabrication templates
 
-`out/templates/fabrication-templates.pdf` is drawn from the same layout as the CAD, so it cannot drift from the model. Regenerate it with the `templates` command after any change to `params.json`. It has four pages:
+`out/templates/fabrication-templates.pdf` is drawn from the same layout as the CAD, so it cannot drift from the model. Regenerate it with the `templates` command after any change to `params.json`. It has five pages:
 
 1. **Lid, experiment side (rib up).** Cut on the heavy line, the rib's inner face. The sheet then drops inside the rib, which locates it.
 2. **Lid, underside (rail side).** This is the lid flipped over its long edge, so the far wall is at the bottom of the page. Cut on the heavy line and align it with the lid's edges. Use this page or page 1, not both.
-3. **FR-4, copper side up.** The cut line plus its 8 Ø3.2 standoff holes, with the PTFE footprint dashed.
-4. **Hole table.** Every hole, measured from the centre lines and from the part's own triax-end and far edges, for marking out with a rule and square instead of paper.
+3. **FR-4, copper side up.** The cut line, including the stud tab at the near-left corner, plus its 9 Ø3.2 holes (8 standoffs and the plane stud), with the PTFE footprint dashed.
+4. **PTFE plate, flange side up.** A hole reference to keep beside the drill press: all 22 holes at their final sizes, a table of their positions from the centre lines and the plate's HI and far edges, and the drill steps for each kind (turret, standoff, M3 grid). The plate is used as received, so the outline is for laying the plate on, not a cut line. The jig does the locating. Without it, centre-punch through this page instead.
+5. **Hole table.** Every hole, measured from the centre lines and from the part's own triax-end and far edges, for marking out with a rule and square instead of paper.
 
 Every hole has a centre-punch cross and its final outline. D holes also have a dashed inner circle at the undersize drill (see the table below). On both lid pages, dashed circles mark the lid's existing screw holes: check that they line up before punching anything.
 
