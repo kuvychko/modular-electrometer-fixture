@@ -22,9 +22,6 @@ public sealed record PtfeP(double X0, double X1, double Width, double Thickness,
 public sealed record TurretP(double FlangeD, double FlangeH, double PinD, double PinH, double BushingD, double BushingL, double HoleD);
 public sealed record PressToolP(double BoreD, double BoreDepth, double BodyD, double BodyL, double ShankD, double ShankL);
 public sealed record JigP(double Clearance, double Top, double Skirt, double Wall, double PilotD, double PrintUnder, double SightWindow, double NotchW);
-/// <summary>Tapping jig for the M3 grid: the tap as measured, guide bore and pin sizes, and the X-shaped body (heights above the plate).</summary>
-public sealed record TapJigP(double TapShankD, double TapL, double TapThreadL, double TapSquareL, double TapChamferL, double WrenchBelowSquare,
-    double BoreD, double PinD, double PrintUnder, double Base, double Top, double PinTop, double TowerD, double ArmW, double Centre, double Relief);
 public sealed record M3GridP(double Pitch, int Count, double TapDrillD, double MinToTurret);
 public sealed record BlockP(double X0, double X1, double Length, double Thickness,
     double BushingD, double BushingH, double BushingFromEnd, double ScrewHoleD,
@@ -48,7 +45,7 @@ public sealed record LinkP(double[] Chassis, double[] Plane, double HoleD, doubl
 
 public sealed record Params(
     LidP Lid, CastingP Casting, ScrewsP Screws, RailsP Rails, BeamsP Beams, InsertsP Inserts, Fr4P Fr4, StandoffP Standoff, PtfeP Ptfe,
-    TurretP Turret, double[][] ModuleTurrets, double[] TestTurret, M3GridP M3Grid, JigP Jig, TapJigP TapJig, PressToolP PressTool, BlockP Block, ConnP Triax, ConnP Bnc, BananaP Banana,
+    TurretP Turret, double[][] ModuleTurrets, double[] TestTurret, M3GridP M3Grid, JigP Jig, PressToolP PressTool, BlockP Block, ConnP Triax, ConnP Bnc, BananaP Banana,
     ExcitationP Excitation, LinkP Link, double CableDrop)
 {
     public static Params Load(string path)

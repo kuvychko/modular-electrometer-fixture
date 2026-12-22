@@ -156,21 +156,6 @@ static class Parts
         foreach (var (x, y) in L.JigWindows()) jig.CutBox(x - sw, y - sw, x + sw, y + sw, L.PtfeZ1, jt);
         yield return new("ptfe-drill-jig", jig, Pla, Print: true, Assemble: false);
 
-        // --- Tapping jig (printed, not assembled): a flat X on the PTFE plate, located by drill-shank pins in
-        // two or four standoff holes. A tower over each grid hole guides the tap's shank. Bores and pin holes
-        // are printed small and reamed; a shallow relief at the bottom of each keeps first-layer squish
-        // from gripping the tap or pin. Printed flat face down. ---
-        var tj = p.TapJig; double tz = L.PtfeZ1;
-        var tap = new Solid()
-            .PolyZ(L.TapJigOutline(), tz, tz + tj.Base);
-        foreach (var (x, y) in L.M3Holes()) tap.Cyl(x, y, tj.TowerD, tz + tj.Base, tz + tj.Top);
-        foreach (var (x, y) in L.UpperStandoffs()) tap.Cyl(x, y, tj.TowerD, tz + tj.Base, tz + tj.PinTop);
-        foreach (var (x, y) in L.M3Holes()) tap.CutCyl(x, y, tj.BoreD - tj.PrintUnder, tz, tz + tj.Top);
-        foreach (var (x, y) in L.UpperStandoffs()) tap.CutCyl(x, y, tj.PinD - tj.PrintUnder, tz, tz + tj.PinTop);
-        foreach (var (x, y) in L.M3Holes()) tap.CutCyl(x, y, tj.BoreD + 0.8, tz, tz + tj.Relief);
-        foreach (var (x, y) in L.UpperStandoffs()) tap.CutCyl(x, y, tj.PinD + 0.8, tz, tz + tj.Relief);
-        yield return new("ptfe-tap-jig", tap, Pla, Print: true, Assemble: false);
-
         // --- Turret press tool (printed, not assembled), standing on its tip at the origin: body with a
         // blind bore for the turret pin, then the chuck shank; the body's top face is the lip on the chuck. ---
         var t = p.PressTool;

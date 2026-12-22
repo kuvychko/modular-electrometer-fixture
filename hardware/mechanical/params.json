@@ -66,17 +66,6 @@
   "jig": { "clearance": 0.25, "top": 8.0, "skirt": 5.0, "wall": 3.0, "pilotD": 2.0, "printUnder": 0.2,
            "sightWindow": 8.0, "notchW": 12.0 },
 
-  // Tapping jig: a flat printed X over the PTFE plate for tapping the M3 grid square. Two or four drill
-  // shanks (pinD) through its corner bosses, in the standoff holes, locate it. Each grid hole has a tower
-  // whose bore guides the tap's shank (the threads only clear it). Bores and pin holes are printed
-  // printUnder small and reamed with a drill of boreD and pinD. The tap (shank, overall, thread and
-  // square lengths, as measured) sets the tower top: it has to stay below the T-handle chuck to the end
-  // of the stroke, which is the plate plus tapChamferL of lead-in taper. wrenchBelowSquare is how far the
-  // chuck nose reaches down past the square. Printed flat face down, no supports.
-  "tapJig": { "tapShankD": 3.2, "tapL": 44.0, "tapThreadL": 15.4, "tapSquareL": 6.5, "tapChamferL": 5.0,
-              "wrenchBelowSquare": 3.0, "boreD": 3.3, "pinD": 3.5, "printUnder": 0.2, "base": 6.0, "top": 21.0,
-              "pinTop": 14.0, "towerD": 11.0, "armW": 12.0, "centre": 26.0, "relief": 0.4 },
-
   // Turret press tool: a pusher held in the drill-press chuck, used as an arbor press (spindle off).
   // A blind bore swallows the turret pin, so the flat tip bears only on the PTFE flange. The shank
   // goes in the chuck, and the shoulder (lip) between shank and body bears on the chuck nose, so the
