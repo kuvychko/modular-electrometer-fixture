@@ -240,6 +240,64 @@ public sealed class Layout(Params p)
                 yield return (PtfeCx + first + i * g.Pitch, Yc + first + k * g.Pitch);
     }
 
+    /// <summary>
+    /// Tapping jig footprint (absolute X, Y, counter-clockwise): a square of half-side Centre over the grid,
+    /// with an arm of width ArmW along each diagonal out to a standoff pin, squared off ArmW/2 past it.
+    /// </summary>
+    public List<(double X, double Y)> TapJigOutline()
+    {
+        var t = P.TapJig; double c = t.Centre, w = t.ArmW / 2, k = w * Math.Sqrt(2);
+        double e = P.Ptfe.HolePattern / 2 + w;
+        (double X, double Y)[] q = [(c, c - k), (e, e - k), (e, e), (e - k, e), (c - k, c)];
+        var pts = new List<(double X, double Y)>();
+        foreach (var (sx, sy) in new[] { (1, 1), (-1, 1), (-1, -1), (1, -1) })
+            foreach (var (x, y) in sx * sy > 0 ? q : q.Reverse())
+                pts.Add((PtfeCx + sx * x, Yc + sy * y));
+        return pts;
+    }
+
+    /// <summary>Distance from a point to a polygon's boundary; negative inside.</summary>
+    static double PolyGap((double X, double Y) a, IReadOnlyList<(double X, double Y)> poly)
+    {
+        double best = double.MaxValue; bool inside = false;
+        for (int i = 0, j = poly.Count - 1; i < poly.Count; j = i++)
+        {
+            var (p, q) = (poly[i], poly[j]);
+            if ((p.Y > a.Y) != (q.Y > a.Y) && a.X < (q.X - p.X) * (a.Y - p.Y) / (q.Y - p.Y) + p.X) inside = !inside;
+            double dx = q.X - p.X, dy = q.Y - p.Y;
+            double u = Math.Clamp(((a.X - p.X) * dx + (a.Y - p.Y) * dy) / (dx * dx + dy * dy), 0, 1);
+            best = Math.Min(best, Dist(a, (p.X + u * dx, p.Y + u * dy)));
+        }
+        return inside ? -best : best;
+    }
+
+    /// <summary>Tapping jig rules: the bore guides the shank and clears the thread, the tower top stays under the
+    /// wrench for the whole stroke, and the jig keeps clear of every turret and inside the plate.</summary>
+    void CheckTapJig()
+    {
+        var t = P.TapJig; var g = P.M3Grid;
+        Require(t.BoreD - t.TapShankD >= 0.05 && t.BoreD - t.TapShankD <= 0.3,
+            $"tap guide bore Ø{t.BoreD} should run 0.05–0.3 over the Ø{t.TapShankD} tap shank");
+        Require(t.BoreD >= 3.0 + 0.2, $"tap guide bore Ø{t.BoreD} must clear the M3 thread by 0.2");
+        double stroke = P.Ptfe.Thickness + t.TapChamferL;
+        double wrenchLow = t.TapL - t.TapSquareL - t.WrenchBelowSquare - stroke;
+        Require(t.Top <= wrenchLow - 1, $"tap jig top {t.Top} above the plate meets the wrench at the end of the stroke (wrench nose ends at {wrenchLow:0.#}; keep 1 clear)");
+        Require(t.Top - t.TapThreadL >= 4, $"tap jig guides only {t.Top - t.TapThreadL:0.#} mm of shank when the tap starts (keep 4)");
+        Require(t.TowerD - t.BoreD >= 2 * 2 && t.TowerD - t.PinD >= 2 * 2, $"tap jig tower Ø{t.TowerD} leaves under 2 mm of wall");
+        Require(g.Pitch - t.TowerD >= 2, $"tap jig towers Ø{t.TowerD} at {g.Pitch} pitch are under 2 mm apart");
+        Require(t.TowerD <= t.ArmW, "tap jig pin bosses are wider than the arms");
+        Require((g.Count - 1) * g.Pitch / 2 + t.TowerD / 2 <= t.Centre, "tap jig towers overhang the centre square");
+        Require(t.Base >= 4 && t.PinTop >= t.Base + 4 && t.PinTop <= t.Top, "tap jig base under 4, or pin bosses not 4 above it and below the tops");
+        var outline = TapJigOutline();
+        Require(outline.All(q => Math.Abs(q.X - PtfeCx) <= P.Ptfe.Width / 2 - 1 && Math.Abs(q.Y - Yc) <= P.Ptfe.Width / 2 - 1),
+            "tap jig overhangs the PTFE plate");
+        foreach (var (x, y, _) in TurretHoles())
+        {
+            double gap = PolyGap((x, y), outline) - P.Turret.FlangeD / 2;
+            Require(gap >= 2, $"tap jig comes {gap:0.#} mm from the turret at ({x - PtfeCx:0.#}, {y - Yc:0.#}); keep 2, so it fits with turrets in");
+        }
+    }
+
     /// <summary>Design rules; fail early with the reason.</summary>
     public void Check()
     {
@@ -330,6 +388,7 @@ public sealed class Layout(Params p)
         foreach (var (wx, wy) in JigWindows())
             Require(holes.All(h => Math.Max(Math.Abs(h.X - wx), Math.Abs(h.Y - wy)) - 1 >= j.SightWindow / 2 + 2),
                 $"jig sight window at ({wx - PtfeCx:0.#}, {wy - Yc:0.#}) comes within 2 mm of a guide hole");
+        CheckTapJig();
         // Turret press tool: the bore swallows the pin, the tip bears on the flange, and the body clears
         // turrets already pressed in.
         var pt = p.PressTool; var tu = p.Turret;

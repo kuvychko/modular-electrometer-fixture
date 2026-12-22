@@ -1,6 +1,6 @@
 # Mechanical: Rev A review model
 
-A SOLIDWORKS generator (`SwBuild/`, C# over the COM API) builds the whole fixture from [`params.json`](params.json), whose values come from [`measurements.md`](measurements.md). It writes a review assembly with the casting lifted straight up off the base, and runs an interference check across every part, fastener and plug envelope. It also exports the printed parts: the two rails, a drilling jig for the PTFE plate, and a press tool for its turrets.
+A SOLIDWORKS generator (`SwBuild/`, C# over the COM API) builds the whole fixture from [`params.json`](params.json), whose values come from [`measurements.md`](measurements.md). It writes a review assembly with the casting lifted straight up off the base, and runs an interference check across every part, fastener and plug envelope. It also exports the printed parts: the two rails, drilling and tapping jigs for the PTFE plate, and a press tool for its turrets.
 
 The model is for layout review, not for machining. Purchased parts (casting, connectors, terminal block) are simplified envelopes, and every feature is a prism: no draft or threads. The lid's connector cutouts are modelled as the datasheet D holes.
 
@@ -14,6 +14,7 @@ The model is for layout review, not for machining. Purchased parts (casting, con
 | `out/fixture-underside.png` | Rails, connector fronts and plug envelopes |
 | `out/print/rail-far.*`, `rail-near.*` | The rails (3MF, STEP, PNG). Print each on its outer 190 × 80 face. The windows are then vertical holes and `rail-far`'s cross beams stand straight up, so no supports are needed |
 | `out/print/ptfe-drill-jig.*` | The PTFE drilling jig. Print top-face down (pocket up), no supports. Not part of the assembly |
+| `out/print/ptfe-tap-jig.*` | The tapping jig for the M3 grid. Print flat face down (towers up), no supports. Not part of the assembly |
 | `out/print/turret-press-tool.*` | Turret press tool for the drill press. Print tip-down (the wide end on the bed), no supports. Not part of the assembly |
 | `out/templates/fabrication-templates.pdf` | 1:1 paper templates: the lid from the experiment side, the lid from the underside, the FR-4 plane, a PTFE plate hole reference, and a hole table. See [Fabrication templates](#fabrication-templates) |
 
@@ -70,8 +71,17 @@ The plate is 102 × 102 × 6.7 mm and gets 22 through holes. Nine take Keystone 
    - Loose: the next smaller drill is the final size, and the test position stays as a spare.
 6. Drill the 8 module turret holes in the same steps up to the final size, and chamfer each one.
 7. Open the 4 standoff holes to 3.5 mm. That is generous clearance for M3 on purpose: it absorbs the hand-drilled FR-4 standoff positions, lets later modules fit the same standoffs, and leaves room for PTFE's much larger thermal expansion. Fit a washer about Ø7 (nylon or metal) under each screw head, so the head does not creep into the soft PTFE, and tighten by hand only.
-8. Open the 9 grid holes to 2.5 mm and tap them M3 right through. To start each tap square, hold it in the drill-press chuck with the power off and turn the chuck by hand for the first few turns, then finish with a tap wrench. Back the tap out often to clear the soft swarf. Only the test turret is in the plate at this point, 24 mm from the nearest grid hole.
+8. Open the 9 grid holes to 2.5 mm and tap them M3 right through with the tapping jig (below). Back the tap out often to clear the soft swarf. Only the test turret is in the plate at this point, 24 mm from the nearest grid hole. Without the jig, hold the tap in the drill-press chuck with the power off for the first few turns, then finish with the wrench.
 9. Deburr, clean with isopropanol, and handle the plate with gloves from here on.
+
+**The tapping jig.** The tapping jig holds the tap square through the whole cut, not just at the start. It is a flat printed X that sits on the plate: a 52 mm square over the grid, with an arm along each diagonal out to a standoff hole. It keeps at least 2 mm from every turret position, so it also fits a finished plate if a thread needs chasing later. Drill shanks through two diagonal corner bosses, into the standoff holes, locate it. Use the 3.5 mm drill, or the 3.4 if the PTFE has closed up. Four pins are fine too. Each grid hole has a Ø11 tower, 21 mm above the plate. Its bore guides the tap's smooth Ø3.2 shank. The threads only pass through. The tap's own tip, in the 2.5 mm hole, centres the bottom.
+
+The guide works only on a tap like the one it was sized for: shank Ø3.2, 44 mm long, 15.4 mm of thread, a 6.5 mm square, taper lead-in. When the tap starts, its threads fill the first 15.4 mm of the bore and the top 5.6 mm guides the shank. The tower top is set by the wrench: at the end of the stroke (the 6.7 mm plate plus about 5 mm of lead-in taper), the T-handle chuck's nose, about 3 mm below the square, stays 1.8 mm above the towers. For a different tap or wrench, put its numbers in `params.json` (`tapJig`) and run `check`.
+
+1. Ream the 9 tower bores with a 3.3 mm drill and the 4 corner bores with a 3.5 mm drill, by hand. They are printed 0.2 mm small. If the tap's shank binds, go to 3.4. A shallow relief at the bottom of each bore keeps the first-layer squish from gripping the tap or a pin.
+2. Lay the plate flange side up on a board with clearance under the grid: a hole about 50 mm across, or two strips either side. The tap comes out about 5 mm below the plate.
+3. Put the jig on, push in the pins, and clamp the jig's centre square to the plate and board.
+4. Tap each hole with the T-handle: a few turns, then back off half a turn, and every few millimetres back out fully to clear the swarf. Stop when the full thread is through, with the lead-in out below the plate.
 
 **The press tool.** The press tool turns the drill press into a small arbor press. It is a Ø16 × 20 mm body with a Ø10 × 25 mm shank on top. A blind Ø3 × 9 mm bore in the tip swallows the turret's pin (Ø2.36 discs, 7.37 mm tall), so the flat tip pushes only on the PTFE flange, never on the brass pin. Grip the shank in the chuck with the body's shoulder hard against the chuck nose. The press force then goes through the shoulder into the chuck, not through the jaws' grip. The Ø16 body clears neighbouring turrets that are already pressed in.
 
@@ -151,6 +161,7 @@ Each run starts with a self-test that measures the extrude and cut direction fla
   - every truss window large enough for its corner radius; an even panel count, with diagonals at 45–70°
   - cross beams at least as large as the insert boss, at least 5 mm inboard of the cable drops; the counterbore sinks the screw head, leaves 2 mm of flange around it and at least 4 mm of rail clamped
 - Jig skirt shorter than the plate; every jig sight window at least 2 mm from a guide hole
+- Tapping jig: bore 0.05–0.3 over the tap shank and at least 0.2 over the thread; at least 4 mm of shank guided when the tap starts; tower top at least 1 mm under the wrench at the end of the stroke; walls and gaps at least 2 mm; inside the plate, and at least 2 mm from every turret flange
 - M3 grid: tap drill 2.4–2.6, every hole at least `m3Grid.minToTurret` (15 mm) from a turret, and spaced like a Ø5.5 head from the other holes and the edge
 - Press tool: bore clears the turret pin, leaves at least 0.5 mm of flange to push on, and is deeper than the pin; shank fits a 13 mm chuck with at least a 2 mm lip; body clears the nearest neighbouring turret
 - At least 10 mm between the module turrets and the casting floor
