@@ -1,17 +1,17 @@
 # Experiment 00: how much current does the triax cable add?
 
-**Short answer.** Of the two cables tested, neither was good at everything. An old Keithley triax cable was about ten times quieter than a budget one, but added a 130 to 250 fA offset that never settled to zero. The budget cable was noisier, but its steady offset was too small to detect, and in a quiet room its noise averages down to 0.1 to 0.2 fA in 30 minutes. For slow measurements, the noisier cable was the better one.
+**Short answer.** Of the two cables tested, neither was good at everything. A Belden 9222 triax cable was about ten times quieter than a budget one, but added a 130 to 250 fA offset that never settled to zero. The budget cable was noisier, but its steady offset was too small to detect, and in a quiet room its noise averages down to 0.1 to 0.2 fA in 30 minutes. For slow measurements, the noisier cable was the better one.
 
 | Setup, far end capped | Current after settling | Reading-to-reading scatter | Behaviour |
 |---|---:|---:|---|
 | 617 alone, no cable | 11.5 fA | 0.3 fA | 30-minute means stayed within 10.7 to 12.0 fA for 23 h |
 | Budget triax cable, 6 ft | 10.3 fA | 3.3 fA | Bursts when the room warms, up to 19 fA in 1-minute means |
-| Old Keithley cable, original banana plugs | 131 fA, still falling | 0.4 fA | Peaked at 471 fA, then fell for the whole 12 h |
-| Old Keithley cable, plugs cut off, cleaned with IPA | 248 fA | 0.3 fA | Levelled out within an hour and stayed there |
+| Belden cable, original banana plugs | 131 fA, still falling | 0.4 fA | Peaked at 471 fA, then fell for the whole 12 h |
+| Belden cable, plugs cut off, cleaned with IPA | 248 fA | 0.3 fA | Levelled out within an hour and stayed there |
 
-The first two currents are means after the first hour. The Keithley currents are means over the last hour of a 12 h run. Scatter is the standard deviation of single readings around their 1-minute running mean.
+The first two currents are means after the first hour. The Belden currents are means over the last hour of a 12 h run. Scatter is the standard deviation of single readings around their 1-minute running mean.
 
-These are results for one sample of each cable, one of them old and of unknown history. They are not a verdict on either type, and they do not establish a leakage floor for the fixture.
+These are results for one sample of each cable, one of them used and of unknown history. They are not a verdict on either type, and they do not establish a leakage floor for the fixture.
 
 ## Why this came first
 
@@ -32,7 +32,9 @@ Low-noise construction addresses the first one. It does nothing for the other tw
 **Cables.**
 
 - *Budget cable:* 6 ft, 3-lug to 2-lug triax, sold as TRX316, no datasheet. Low-noise construction not confirmed.
-- *Old Keithley cable:* yellow, original Keithley low-noise cable with a 2-lug triax plug, ending in banana plugs. It came with the instrument. The model isn't identified yet. If it is as old as the 617, whose manual is dated 1984, it could be 30 to 40 years old, but that is an estimate.
+- *Belden cable:* about 1 m, yellow, 2-lug triax plug on one end and banana plugs on the other. It came with the 617. The jacket reads "Belden 9222 50 Ohm triax 082815 1155 ROHS". The [9222](https://catalog.belden.com/techdata/EN/9222_techdata.pdf) is a general-purpose 50 Ω video triax: tinned copper conductor, polyethylene insulation, two tinned copper braids and a PVC jacket. Its datasheet lists no conductive low-noise layer. The RoHS mark means it is much newer than the 617, and 082815 may be a date code for 28 August 2015, which is a guess.
+
+> **Correction, 2026-12-29.** This note first called it an old, original Keithley low-noise cable. The jacket marking shows that it is neither. The measurements are unchanged.
 
 **Procedure for each setup:**
 
@@ -43,7 +45,7 @@ Low-noise construction addresses the first one. It does nothing for the other tw
 5. Record another 60 readings with zero check on. The zero moved by less than 0.3 fA in every run listed above.
 6. Compare runs at the same **time since start**, not at the same time of day, and log the room temperature alongside.
 
-The runs were done in December 2026 with the Rev A fixture, in this order: budget cable in the empty, unwired fixture; 617 alone; Keithley cable in the fixture; Keithley cable alone; budget cable alone; Keithley cable again with its plugs cut off. The voltage tests came last.
+The runs were done in December 2026 with the Rev A fixture, in this order: budget cable in the empty, unwired fixture; 617 alone; Belden cable in the fixture; Belden cable alone; budget cable alone; Belden cable again with its plugs cut off. The voltage tests came last.
 
 **Analysis.** Drift shows up in the 5-minute means. The Allan deviation shows how far averaging helps. It leaves out the first hour of each run. The 95 % ranges count only non-overlapping pairs of averages, so they are slightly cautious.
 
@@ -63,7 +65,7 @@ The runs were done in December 2026 with the Rev A fixture, in this order: budge
 
 The budget cable reads about 1 fA below the 617 alone. That is within what this comparison can resolve, so its steady offset is not detectable.
 
-The Keithley cable's offset stayed with the cable when the fixture was removed (98 fA at the end of 24 h in the fixture, 131 fA after 12 h alone). Cutting off the plugs and cleaning did not remove it. The current stopped decaying and settled higher.
+The Belden cable's offset stayed with the cable when the fixture was removed (98 fA at the end of 24 h in the fixture, 131 fA after 12 h alone). Cutting off the plugs and cleaning did not remove it. The current stopped decaying and settled higher.
 
 ### Noise and averaging
 
@@ -71,7 +73,7 @@ The Allan deviation is the typical difference between two neighbouring averages.
 
 ![Allan deviation against averaging time, with 95 % ranges for two of the curves](allan.png)
 
-| Averaging time | 617 alone | Budget cable, quiet hours | Budget cable, whole run | Keithley, original plugs | Keithley, plugs cut off |
+| Averaging time | 617 alone | Budget cable, quiet hours | Budget cable, whole run | Belden, original plugs | Belden, plugs cut off |
 |---|---:|---:|---:|---:|---:|
 | 5 s (one reading) | 0.32 fA | 2.7 fA | 2.8 fA | 0.39 fA | 0.33 fA |
 | 1 min | 0.11 fA | 1.5 fA | 1.5 fA | 0.37 fA | 0.35 fA |
@@ -88,16 +90,16 @@ The Allan deviation is the typical difference between two neighbouring averages.
 
 The quiet stretch (hours 1 to 6.5) was picked after looking at the data. As a check, `hourly.csv` treats every hour of three budget-cable runs the same way, two of them in the empty fixture. With 10-minute averages, 14 of the 28 hours came out at 0.31 fA or less, and 8 at 0.8 fA or more. So quiet hours are common, but they can't be taken for granted.
 
-**Keithley cable.** It is best at about 20 s of averaging (0.21 to 0.27 fA) and gets steadily worse after that. The two cables cross between 2 and 5 minutes.
+**Belden cable.** It is best at about 20 s of averaging (0.21 to 0.27 fA) and gets steadily worse after that. The two cables cross between 2 and 5 minutes.
 
 - With the original plugs, most of that was smooth drift. The Hadamard deviation, which ignores steady drift, is 0.5 fA at 10 minutes instead of 2.4 fA. A bias-reversal sequence would remove much of it.
 - With the plugs cut off, it wandered irregularly. The Hadamard deviation is 1.1 fA instead of 1.4 fA, so reversal would help much less.
 
 ### Temperature
 
-The two cables respond differently. The budget cable follows how *fast* the room temperature changes (correlation 0.93 with the rate, 0.14 with the temperature itself), by about 6 fA for a change of 1 °C per half hour. The Keithley cable's offset follows the temperature itself more closely, by roughly 10 to 20 fA/°C. That estimate is loose, because the offset was drifting at the same time.
+The two cables respond differently. The budget cable follows how *fast* the room temperature changes (correlation 0.93 with the rate, 0.14 with the temperature itself), by about 6 fA for a change of 1 °C per half hour. The Belden cable's offset follows the temperature itself more closely, by roughly 10 to 20 fA/°C. That estimate is loose, because the offset was drifting at the same time.
 
-### Where the Keithley offset comes from
+### Where the Belden offset comes from
 
 ![Open-circuit voltage against time](voltage.png)
 
@@ -109,7 +111,7 @@ The centre conductor charged itself to 0.74 V in 30 minutes and was levelling of
 
 ## Pitfalls
 
-1. **A quiet cable is not necessarily an accurate one.** The Keithley cable's readings were smooth and repeatable from second to second, and wrong by about 250 fA. Noise and offset need separate checks.
+1. **A quiet cable is not necessarily an accurate one.** The Belden cable's readings were smooth and repeatable from second to second, and wrong by about 250 fA. It isn't sold as low-noise cable either: a low-noise layer reduces the charge released by movement, and these cables were lying still. Noise and offset need separate checks.
 2. **An offset can't simply be subtracted.** This one drifted for a day, moved with temperature and changed after the cable was handled. Touching the cable shifted it by 100 to 150 fA.
 3. **"Settled" is easy to call too early.** One run looked level at 122 fA, then fell to 80 fA overnight. Compare runs hour by hour, and run overnight before quoting a value.
 4. **A low reading doesn't prove a good connection.** A broken centre conductor also reads close to zero. Check every contact with a DMM with the 617 disconnected, then confirm that the input responds, for example to a hand near the open fixture.
@@ -123,14 +125,15 @@ The centre conductor charged itself to 0.74 V in 30 minutes and was levelling of
 ## What to use
 
 - **Slow measurements with averaging:** the budget cable, taped down, with 10 to 30 minutes per point. Expect about 0.1 to 0.3 fA per point in quiet hours and around 1 fA or worse during bursts. Log the room temperature and set the rule for rejecting bursts before looking at the result. A sequence that reverses the bias (+V, −V, −V, +V) also cancels a steady offset.
-- **Low-current work with the old Keithley cable:** not recommended. It suits only quick comparisons within a minute or so, where its offset cancels.
+- **Low-current work with this Belden cable:** not recommended. It suits only quick comparisons within a minute or so, where its offset cancels.
 - **Any new cable:** run the 10-minute open-circuit voltage test first, then a 12 h run with its far end capped.
 
 ## Limits
 
 - One sample of each cable, in one room, over a few days.
 - The foil caps were improvised.
-- Cable capacitance was not measured directly. The Keithley cable's current and initial charging rate imply about 130 pF, including the 617's input.
+- Cable capacitance was not measured directly. The Belden cable's current and initial charging rate imply about 130 pF, including the 617's input. The Belden datasheet gives 101 pF/m, so about 100 pF of that is the cable, which is about 1 m long. The rest is a plausible share for the 617's input and the plug.
+- No cable known to have a low-noise layer has been tested yet, so these results say nothing about how well that construction works.
 - The runs were not repeated, so differences of 1 to 2 fA between setups are not significant. The Allan deviation describes steadiness within a run, not how well one run agrees with the next.
 - The scatter figures include the 617's own digital filtering.
 

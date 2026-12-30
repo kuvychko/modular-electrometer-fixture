@@ -17,8 +17,8 @@ INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 SERIES = {
     "617_capped": ("617 alone", "#257de0"),
     "budget_cable_capped": ("Budget cable", "#f47230"),
-    "keithley_cable_plugs": ("Old Keithley cable, original plugs", "#00b894"),
-    "keithley_cable_cut": ("Old Keithley cable, plugs cut off, cleaned", "#f2a600"),
+    "belden_cable_plugs": ("Belden cable, original plugs", "#00b894"),
+    "belden_cable_cut": ("Belden cable, plugs cut off, cleaned", "#f2a600"),
 }
 plt.rcParams.update(
     {
@@ -69,15 +69,15 @@ def current():
     for run, (_, colour) in SERIES.items():
         pts = [(h, i) for h, i in zip(*data[run], strict=True) if h <= 12]
         top.plot(*zip(*pts, strict=True), color=colour)
-        if not run.startswith("keithley"):
+        if not run.startswith("belden"):
             low.plot(*zip(*pts, strict=True), color=colour)
     top.set(ylim=(0, 500), ylabel="Current, fA")
     low.set(ylim=(0, 20), xlim=(0, 12), ylabel="Current, fA", xlabel="Hours since the run started")
     low.set_yticks([0, 5, 10, 15, 20])
-    title(top, "The low-noise Keithley cable carries a large offset")
+    title(top, "The quieter Belden cable carries a large offset")
     title(low, "Zoomed in: the budget cable stays near the 617's own reading")
-    label(top, 7.0, 275, "Old Keithley cable, plugs cut off, cleaned")
-    label(top, 7.0, 175, "Old Keithley cable, original plugs")
+    label(top, 7.0, 275, "Belden cable, plugs cut off, cleaned")
+    label(top, 7.0, 175, "Belden cable, original plugs")
     label(top, 7.0, 26, "Budget cable and 617 alone")
     label(low, 4.3, 13.2, "617 alone")
     label(low, 4.3, 7.0, "Budget cable")
@@ -108,20 +108,20 @@ def allan():
     label(ax, 14, 3.1, "Budget cable")
     label(ax, 4100, 0.63, "whole run, with bursts", va="center", ha="center")
     label(ax, 660, 0.36, "quiet hours only", va="center")
-    label(ax, 1000, 6.3, "Old Keithley cable,\noriginal plugs", ha="right", va="center")
-    label(ax, 1500, 2.95, "Old Keithley cable,\nplugs cut off, cleaned", va="center")
+    label(ax, 1000, 6.3, "Belden cable,\noriginal plugs", ha="right", va="center")
+    label(ax, 1500, 2.95, "Belden cable,\nplugs cut off, cleaned", va="center")
     save(fig, "allan.png")
 
 
 def voltage():
     data = load("voltage.csv", "elapsed_s", "voltage_mV")
     fig, ax = plt.subplots(figsize=(8, 4.2), layout="constrained")
-    for run in ("budget_cable_capped", "keithley_cable_cut"):
+    for run in ("budget_cable_capped", "belden_cable_cut"):
         t, v = data[run]
         ax.plot([s / 60 for s in t], v, color=SERIES[run][1])
     ax.set(xlim=(0, 30), ylim=(0, 800), xlabel="Minutes since zero check was released", ylabel="Voltage, mV")
-    title(ax, "Left open, the Keithley cable charges itself towards 0.76 V")
-    label(ax, 13.5, 560, "Old Keithley cable, plugs cut off, cleaned")
+    title(ax, "Left open, the Belden cable charges itself towards 0.76 V")
+    label(ax, 13.5, 560, "Belden cable, plugs cut off, cleaned")
     label(ax, 10.4, 58, "Budget cable (10 min run)")
     save(fig, "voltage.png")
 
