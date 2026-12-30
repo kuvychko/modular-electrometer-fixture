@@ -97,6 +97,11 @@ All of the README's numbers check out:
 
 One addition: at 10 mV, a 100 µV source or thermoelectric offset is a 1 % error, so measure the applied voltage at the resistor with the source connected.
 
+### As-built wiring
+The input wires are attached differently from the design. The HI and INNER wires (26 AWG solid, PTFE insulated) are wrapped around PTFE-insulated posts on the plate, not landed on the left-edge turrets. INNER goes to the plane stud first, detachable as designed, and a second wire takes it on to its post. The plane still follows INNER and the braid is parked, so the circuit is the one designed. The red jack goes straight to the module and the black jack to the INNER post, without the terminal block. The blue jack, BNC and terminal block are not wired yet.
+
+The 617's voltage source is isolated from input LO. The excitation wiring therefore needs one bond from V-source LO to INNER, which the original wiring table did not mention. It is the wire from the black jack to the INNER post, with V-source LO on that jack. Remove it before switching GUARD ON. See [`hardware/electrical/README.md`](../hardware/electrical/README.md).
+
 ## Open items
 - None for the base geometry. The FR-4 is single-sided (copper up, facing the PTFE), so there is no reverse face to connect.
 

@@ -1,5 +1,7 @@
 # Experiment 00: how much current does the triax cable add?
 
+This is the instrument and cable baseline for the fixture. It includes runs with each cable in the empty, unwired enclosure.
+
 **Short answer.** Of the two cables tested, neither was good at everything. A Belden 9222 triax cable was about ten times quieter than a budget one, but added a 130 to 250 fA offset that never settled to zero. The budget cable was noisier, but its steady offset was too small to detect, and in a quiet room its noise averages down to 0.1 to 0.2 fA in 30 minutes. For slow measurements, the noisier cable was the better one.
 
 | Setup, far end capped | Current after settling | Reading-to-reading scatter | Behaviour |
@@ -49,6 +51,8 @@ The runs were done in December 2026 with the Rev A fixture, in this order: budge
 
 **Analysis.** Drift shows up in the 5-minute means. The Allan deviation shows how far averaging helps. It leaves out the first hour of each run. The 95 % ranges count only non-overlapping pairs of averages, so they are slightly cautious.
 
+**Check it yourself.** `budget-cable-5s.csv` holds every reading of the 12 h budget-cable run. `python allan.py` turns it into the budget cable's rows in `allan.csv` and `hourly.csv`, and stops with an error if one doesn't match. It also repeats the analysis with other settling cuts and quiet windows. For a window of your own, in hours, use `python allan.py --start 0.5 --stop 7`.
+
 **Open-circuit voltage test.** The 617 is switched to volts, zero check is released, and the cable's centre conductor is left to charge itself. It takes 10 to 30 minutes, needs no rewiring and applies no voltage. The outcome separates explanations that look the same in a current reading:
 
 | What the voltage does | What it suggests |
@@ -88,7 +92,7 @@ The Allan deviation is the typical difference between two neighbouring averages.
 - *In quiet hours* it keeps improving to about 0.13 fA at 30 minutes (95 % range 0.09 to 0.22 fA). Between 1 and 30 minutes it improves faster than random noise would. That is what you'd expect if small movements shift charge back and forth without a net flow, so the errors largely cancel over time. The shifted charge would be around 0.2 fC, or about 1,000 electrons. This is an interpretation, not a separate measurement.
 - *With bursts included* it stops improving at just under 1 fA. The bursts come in groups, mostly while the heating cycles.
 
-The quiet stretch (hours 1 to 6.5) was picked after looking at the data. As a check, `hourly.csv` treats every hour of three budget-cable runs the same way, two of them in the empty fixture. With 10-minute averages, 14 of the 28 hours came out at 0.31 fA or less, and 8 at 0.8 fA or more. So quiet hours are common, but they can't be taken for granted.
+The quiet stretch (hours 1 to 6.5) was picked after looking at the data. Its exact edges matter little: starting at 0.5 or 2 h, or stopping at 6 or 7 h, still gives 0.28 fA at 10 minutes. Including the first half hour gives 0.37 fA. As a check on the choice of quiet hours itself, `hourly.csv` treats every hour of three budget-cable runs the same way, two of them in the empty fixture. With 10-minute averages, 14 of the 28 hours came out at 0.31 fA or less, and 8 at 0.8 fA or more. So quiet hours are common, but they can't be taken for granted.
 
 **Belden cable.** It is best at about 20 s of averaging (0.21 to 0.27 fA) and gets steadily worse after that. The two cables cross between 2 and 5 minutes.
 
@@ -143,6 +147,8 @@ The centre conductor charged itself to 0.74 V in 30 minutes and was levelling of
 |---|---|
 | `current.csv` | 5-minute means of every run, with the standard deviation, number of readings and room temperature. Includes the two runs with a cable in the empty fixture |
 | `allan.csv` | Allan deviation with 95 % range, and Hadamard deviation, against averaging time. The budget cable is also split into quiet hours (1 to 6.5) and the rest |
+| `budget-cable-5s.csv` | All 8,640 readings of the capped budget-cable run, one every 5 s, as time since the first reading |
+| `allan.py` | Turns that trace into the Allan and Hadamard deviations, with the 95 % range and other windows. Needs Python with NumPy |
 | `hourly.csv` | Mean and 10-minute Allan deviation for each hour of three budget-cable runs |
 | `voltage.csv` | Open-circuit voltage, 10 s means |
 | `plot.py` | Draws the three figures from the CSV files. Needs Python with matplotlib |

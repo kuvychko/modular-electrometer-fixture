@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 585" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img">
+<title>As built on 2026-12-29: no source, no DUT</title>
+<desc>Triax centre to an open HI post. Triax inner to the copper plane and a second post. Triax outer to lid and casting. In the 617, input LO connects to COM through 100 ohms, and COM is linked to chassis.</desc>
+<rect width="1120" height="585" fill="#fff"/>
+<text x="30" y="40" font-size="20" font-weight="bold" fill="#202124">As built on 2026-12-29: no source, no DUT</text>
+<rect x="30" y="70" width="330" height="460" rx="8" fill="#fafafa" stroke="#5f6368" stroke-width="3"/>
+<text x="46" y="98" text-anchor="start" fill="#202124" font-size="16" font-weight="bold">Keithley 617</text>
+<text x="46" y="118" text-anchor="start" fill="#5f6368" font-size="13">amps, V,Ω GUARD OFF</text>
+<text x="345" y="154" text-anchor="end" fill="#c62828" font-size="13">INPUT centre</text>
+<text x="345" y="204" text-anchor="end" fill="#1565c0" font-size="13">INPUT inner = input LO</text>
+<text x="345" y="254" text-anchor="end" fill="#5f6368" font-size="13">INPUT outer</text>
+<polyline points="360,165 500,165" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360,215 500,215" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360,265 500,265" fill="none" stroke="#5f6368" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="430" cy="215" rx="13" ry="74" fill="none" stroke="#9aa0a6" stroke-width="2"/>
+<text x="430" y="130" text-anchor="middle" fill="#5f6368" font-size="13">triax cable</text>
+<polyline points="360,215 70,215 70,325 100,325" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="100" y="317" width="56" height="16" fill="#fff" stroke="#b26a00" stroke-width="2.5"/>
+<polyline points="156,325 215,325" fill="none" stroke="#b26a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215" cy="325" r="6" fill="#b26a00" stroke="#b26a00" stroke-width="2.5"/>
+<text x="128" y="308" text-anchor="middle" fill="#202124" font-size="13">100 Ω</text>
+<text x="227" y="317" text-anchor="start" fill="#b26a00" font-size="14" font-weight="bold">COM</text>
+<polyline points="215,325 215,385" fill="none" stroke="#5f6368" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215" cy="385" r="6" fill="#5f6368" stroke="#5f6368" stroke-width="2.5"/>
+<text x="227" y="360" text-anchor="start" fill="#202124" font-size="13">link, fitted</text>
+<text x="200" y="410" text-anchor="end" fill="#5f6368" font-size="14" font-weight="bold">CHASSIS</text>
+<polyline points="215,385 345,385 345,265 360,265" fill="none" stroke="#5f6368" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,385 300,403" fill="none" stroke="#5f6368" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="282,403 318,403" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="288,410 312,410" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="294,417 306,417" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="322" y="418" text-anchor="start" fill="#5f6368" font-size="12">mains</text>
+<text x="322" y="432" text-anchor="start" fill="#5f6368" font-size="12">earth</text>
+<text x="46" y="464" text-anchor="start" fill="#202124" font-size="13" font-weight="bold">V-SOURCE</text>
+<text x="46" y="482" text-anchor="start" fill="#5f6368" font-size="12">off, isolated</text>
+<text x="336" y="475" text-anchor="end" fill="#6a1b9a" font-size="13" font-weight="bold">HI</text>
+<text x="336" y="513" text-anchor="end" fill="#6a1b9a" font-size="13" font-weight="bold">LO</text>
+<circle cx="360" cy="470" r="6" fill="#fff" stroke="#6a1b9a" stroke-width="2.5"/>
+<circle cx="360" cy="508" r="6" fill="#fff" stroke="#6a1b9a" stroke-width="2.5"/>
+<text x="372" y="494" text-anchor="start" fill="#5f6368" font-size="12">nothing connected</text>
+<rect x="500" y="70" width="470" height="460" rx="8" fill="#fff" stroke="#5f6368" stroke-width="6"/>
+<text x="520" y="98" text-anchor="start" fill="#202124" font-size="16" font-weight="bold">Fixture: lid and casting</text>
+<text x="520" y="118" text-anchor="start" fill="#5f6368" font-size="13">one conductor with the casting screwed on</text>
+<circle cx="500" cy="165" r="5" fill="#c62828" stroke="#c62828" stroke-width="2.5"/>
+<circle cx="500" cy="215" r="5" fill="#1565c0" stroke="#1565c0" stroke-width="2.5"/>
+<circle cx="500" cy="265" r="5" fill="#5f6368" stroke="#5f6368" stroke-width="2.5"/>
+<polyline points="500,165 620,165" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="620" cy="165" r="7" fill="#c62828" stroke="#c62828" stroke-width="2.5"/>
+<text x="620" y="150" text-anchor="middle" fill="#c62828" font-size="13" font-weight="bold">HI post</text>
+<polyline points="500,215 560,215 560,300" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="535,300 850,300" fill="none" stroke="#1565c0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="725" y="324" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="bold">copper plane under the PTFE plate</text>
+<polyline points="790,300 790,165" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790" cy="165" r="7" fill="#1565c0" stroke="#1565c0" stroke-width="2.5"/>
+<text x="790" y="150" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="bold">INNER post</text>
+<text x="705" y="170" text-anchor="middle" fill="#5f6368" font-size="13">open, no DUT</text>
+<polyline points="585,304 570,345 600,345 585,304" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560" y="372" text-anchor="start" fill="#202124" font-size="12">braid, both ends</text>
+<text x="560" y="387" text-anchor="start" fill="#202124" font-size="12">on the plane stud</text>
+<circle cx="700" cy="372" r="7" fill="#fff" stroke="#5f6368" stroke-width="2.5"/>
+<polyline points="700,379 700,400 520,400 520,415 500,415" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="714" y="370" text-anchor="start" fill="#202124" font-size="12">chassis stud, empty</text>
+<text x="714" y="385" text-anchor="start" fill="#5f6368" font-size="12">INNER to chassis if used</text>
+<circle cx="500" cy="470" r="7" fill="#fff" stroke="#202124" stroke-width="2.5"/>
+<circle cx="500" cy="508" r="7" fill="#fff" stroke="#202124" stroke-width="2.5"/>
+<text x="514" y="475" text-anchor="start" fill="#202124" font-size="12">red jack, BIAS</text>
+<text x="514" y="513" text-anchor="start" fill="#202124" font-size="12">black jack, COM</text>
+<circle cx="970" cy="430" r="11" fill="#fff" stroke="#202124" stroke-width="2.5"/>
+<circle cx="970" cy="430" r="3" fill="#202124" stroke="#202124" stroke-width="2.5"/>
+<text x="990" y="420" text-anchor="start" fill="#202124" font-size="12">BNC and blue jack:</text>
+<text x="990" y="436" text-anchor="start" fill="#202124" font-size="12">not wired inside.</text>
+<text x="990" y="452" text-anchor="start" fill="#5f6368" font-size="12">BNC shell isolated</text>
+<text x="990" y="468" text-anchor="start" fill="#5f6368" font-size="12">from the lid</text>
+<text x="650" y="475" text-anchor="start" fill="#5f6368" font-size="12">not wired inside</text>
+<text x="650" y="513" text-anchor="start" fill="#5f6368" font-size="12">not wired inside</text>
+<line x1="30" y1="560" x2="52" y2="560" stroke="#c62828" stroke-width="5"/><text x="58" y="565" font-size="13" fill="#202124">HI</text>
+<line x1="92" y1="560" x2="114" y2="560" stroke="#1565c0" stroke-width="5"/><text x="120" y="565" font-size="13" fill="#202124">INNER, input LO</text>
+<line x1="247" y1="560" x2="269" y2="560" stroke="#b26a00" stroke-width="5"/><text x="275" y="565" font-size="13" fill="#202124">COM</text>
+<line x1="325" y1="560" x2="347" y2="560" stroke="#5f6368" stroke-width="5"/><text x="353" y="565" font-size="13" fill="#202124">chassis</text>
+</svg>

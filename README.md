@@ -2,7 +2,11 @@
 
 A shielded, modular test fixture for low-current, charge, high-resistance and high-impedance voltage measurements with a Keithley 617.
 
-**Rev A · Design in progress.** The mechanical architecture is settled. The layout, wiring and measurement procedures below are proposals awaiting a prototype. No leakage floor or voltage rating has been established.
+**Rev A built · electrical commissioning underway.** The fixture is assembled and connected to a 617, with HI, INNER, and the red and black jacks wired. The blue jack, BNC and terminal block are not wired yet. No leakage floor or voltage rating has been established.
+
+- **Measured so far:** [Experiment 00, the instrument and cable baseline](experiments/00-triax-cable-comparison/README.md). It covers the 617 alone, two triax cables, and both cables in the empty, unwired enclosure.
+- **How it is wired:** [wiring and return paths](hardware/electrical/README.md), as built, without and with a voltage source. A 1 GΩ, 2 % resistor read 0.998 to 0.999 GΩ in the closed fixture.
+- **Next:** leakage across the PTFE at ±10 V.
 
 ## How much of the signal comes from the fixture?
 
@@ -10,7 +14,7 @@ Suppose a conductor sits at 10 V relative to a sensitive input. If the mutual ca
 
 That's why this box is upside down. The flat lid of a Hammond 1550H becomes a stationary work surface on two permanent printed rails. The cables plug in underneath. The deep aluminum casting lifts straight off, leaving the sample, wiring and cables in place.
 
-The first experiment is to measure the fixture itself. Once we know what it contributes, we can use the same platform to compare two ways of generating a picoamp, study dielectric relaxation or measure charge by induction.
+The first job is to measure the instrument, the cable and then the fixture itself. Once we know what it contributes, we can use the same platform to compare two ways of generating a picoamp, study dielectric relaxation or measure charge by induction.
 
 > [!WARNING]
 > Rev A is intended for low-energy bench experiments with controlled low voltages. The Keithley 617 can put up to 300 V on the inner triax shield in guarded operation. Keep hazardous sources and guarded resistance measurements out of the initial build. Disable sources, discharge stored energy and verify safe potentials before opening the shield or changing links. This design has no interlock. See the [617 guarding instructions](https://www.manualslib.com/manual/1313241/Keithley-617.html?page=30).
@@ -51,7 +55,7 @@ The renders come from the SOLIDWORKS review model that [`hardware/mechanical`](h
 | Removable PTFE plate | Carries the experiment | Four corner fasteners and a sparse field of mounting points |
 | Deep aluminum casting | Shields the experiment | Lifts vertically with no signal connections attached |
 
-### First layout to mock up
+### Layout
 
 Looking down on the open fixture, put the triax at the left end and the excitation connectors at the right. Keep the HI connection short. The terminal block on the right takes bias networks and reference components.
 
@@ -70,7 +74,9 @@ The FR-4 plane, about −77 … +33 mm and 110 mm wide, sits under the PTFE plat
 
 Keep the PTFE plate centered across the width. Start the CAD model with an 85 × 85 mm square mounting pattern, giving 7.5 mm edge offsets. Check fastener access and terminal clearance before adopting that pattern for future modules. A sparse 20 mm grid for M3 accessories leaves space for axial components and custom electrode holders.
 
-### Details to resolve before drilling
+### Design details
+
+Most of these notes were written before the build, so some still read as plans.
 
 - **Rails.** Mock up the actual mated triax plug, strain relief and relaxed cable bend. Try 80–100 mm of clearance first. Allow room to turn the coupling by hand and to route the cable without side load. Test stability with the casting removed.
 - **Shield closure.** The lid has six M3.5 screws: four at the corners and one at the middle of each long side. Preserve access to every one of them from below. Rev A uses the M3.5 × 12 screws supplied with the box. The design keeps room for an upgrade to M4 knurled thumb screws (heads up to about Ø16 × 8.5, DIN 464 size class): the model carries a head envelope under each screw, and the rails clear it by 2 mm. The upgrade drills the lid holes out to Ø4.5, drills the casting bosses Ø3.3 and taps them M4. Use a thread of 10–12 mm, which reaches 7–9 mm into the boss. Use steel or stainless screws, not anodized aluminum, so they don't insulate the casting from the lid. Check that a driver can actually reach the screws with the fixture on the bench. If access is awkward, test a short right-angle driver or change the foot geometry. Verify electrical continuity between casting and base after each closure.
@@ -85,9 +91,11 @@ Keep the PTFE plate centered across the width. Start the CAD model with an 85 ×
 
 The aluminum shell shields the experiment. The copper plane follows INNER, which is input LO with GUARD OFF and the driven guard with GUARD ON, to control leakage paths and capacitive coupling. Keep chassis, measurement return and the inner shield individually identifiable throughout the build.
 
-| Interface | Proposed label | Connection |
+The table is the full plan. So far HI, INNER, the plane, the chassis, and the red and black jacks are connected. The jacks are wired straight to the module, not through the terminal block. [Wiring and return paths](hardware/electrical/README.md) shows the as-built circuit and which bonds appear when a source is added.
+
+| Interface | Label | Connection |
 |---|---|---|
-| Triax center | HI | Short supported lead to a PTFE turret on the module's left edge |
+| Triax center | HI | Short supported lead to a PTFE turret on the module's left edge. *As built:* 26 AWG PTFE-insulated wire wrapped around a PTFE-insulated post on the plate |
 | Triax inner shield | INNER | Dedicated point, a turret on the module's left edge, whose function depends on the 617 setup |
 | Triax outer shield | CHASSIS | Bond to the aluminum base and verify continuity to the casting |
 | Black banana | COM | Measurement return with provision for a separate lead to 617 COM |
@@ -184,9 +192,9 @@ Directories are added as the corresponding work becomes available. Entries marke
 | `hardware/bom.csv` | Parts list, quantities, part numbers, datasheet links and status |
 | `hardware/mechanical/measurements.md` | Caliper measurements that drive the CAD |
 | `hardware/mechanical/` | SolidWorks generator, `params.json`, review assembly exports (STEP, PNG), colour key, printable parts (3MF) and 1:1 fabrication templates (PDF) |
-| `hardware/electrical/` | *Planned:* wiring diagram, connector contact map and plane link configurations |
+| [`hardware/electrical/`](hardware/electrical/README.md) | Wiring and return paths, without and with a voltage source, and the DMM checks |
 | `modules/` | *Planned:* one directory per interchangeable assembly, beginning with `general-purpose/` |
-| [`experiments/00-triax-cable-comparison/`](experiments/00-triax-cable-comparison/README.md) | Offset, noise and settling of the 617 and two triax cables, measured before the fixture itself |
+| [`experiments/00-triax-cable-comparison/`](experiments/00-triax-cable-comparison/README.md) | Instrument and cable baseline: offset, noise and settling of the 617 and two triax cables, including runs in the empty, unwired enclosure. Has a 5-second trace and the code that analyses it |
 | `experiments/01-fixture-baseline/` | *Planned:* protocol, run metadata, representative data, analysis and figures |
 | `experiments/02-picoamp-comparison/` | *Planned:* resistive and capacitive current comparison |
 | `software/` | *Planned:* shared acquisition and analysis utilities, once multiple experiments use them |

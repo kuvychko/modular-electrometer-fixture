@@ -6,7 +6,7 @@ Guidance for Claude Code in this repository.
 
 A shielded, modular test fixture for a Keithley 617 electrometer, built on an inverted Hammond 1550H die-cast box. The lid is the base, standing on printed rails. The casting is a shield that lifts straight off. `README.md` is the design overview. `docs/design-review.md` records the decisions and open items. Update both in the same change when a design decision changes.
 
-Rev A is design in progress, with no established leakage floor or voltage rating. Never word anything as if it is a qualified instrument or safe for hazardous voltages.
+Rev A is built and being commissioned, with no established leakage floor or voltage rating. Never word anything as if it is a qualified instrument or safe for hazardous voltages.
 
 ## Public repo rules
 
