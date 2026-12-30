@@ -32,6 +32,12 @@ The fixture has that bond in one place: V-source LO goes to the black jack, and 
 
 *The 1 GΩ resistor wired for the voltage-source check, before closing the casting. Zero check is on, so the display is not a measurement.*
 
+**The black screws and standoffs on the PTFE plate are nylon, not metal.** That covers the four corner fasteners and the two M3 screws standing in the plate's 3 × 3 grid. The only metal on the plate is the turrets, each in its own PTFE insulator, and the wiring.
+
+**The two grid screws hold the device in place.** Rest its leads or wires against them, or wrap them lightly around. They screw into any of the nine tapped holes, so they can be moved to suit the size of the device, and nothing has to be soldered to the plate.
+
+Nylon insulates less well than PTFE and takes up moisture from the air. For leakage or very high resistance measurements, keep HI off the screws, or hold the device by its other lead.
+
 For a leakage test, the DUT is left out and the red jack's wire ends on a post of its own.
 
 ![The open fixture from above with no device: the HI wire and the red jack's wire end separately on the PTFE plate](../../docs/images/fixture-open-leakage-test.jpg)

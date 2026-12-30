@@ -63,7 +63,7 @@ The renders come from the SOLIDWORKS review model that [`hardware/mechanical`](h
 | Nylon M3 standoffs (10 mm) | Separate copper from chassis | Check both faces, screw heads and exposed edges |
 | Copper-clad FR-4 (about 110 × 110) | Carries the module and provides a plane tied to INNER | A tab at the near-left corner carries the M3 plane stud for the INNER lead and the braided link |
 | Nylon M3 standoffs (10 mm) | Carry the PTFE plate above the plane | |
-| Removable PTFE plate | Carries the experiment | Four corner fasteners and a sparse field of mounting points |
+| Removable PTFE plate | Carries the experiment | Four corner fasteners and a 3 × 3 grid of tapped M3 holes. All screws and standoffs here are nylon, not metal. Nylon screws in the grid [lightly hold the device](hardware/electrical/README.md#with-the-617s-voltage-source) |
 | Deep aluminum casting | Shields the experiment | Lifts vertically with no signal connections attached |
 
 ### Layout
