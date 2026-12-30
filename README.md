@@ -186,6 +186,7 @@ Directories are added as the corresponding work becomes available. Entries marke
 | `hardware/mechanical/` | SolidWorks generator, `params.json`, review assembly exports (STEP, PNG), colour key, printable parts (3MF) and 1:1 fabrication templates (PDF) |
 | `hardware/electrical/` | *Planned:* wiring diagram, connector contact map and plane link configurations |
 | `modules/` | *Planned:* one directory per interchangeable assembly, beginning with `general-purpose/` |
+| [`experiments/00-triax-cable-comparison/`](experiments/00-triax-cable-comparison/README.md) | Offset, noise and settling of the 617 and two triax cables, measured before the fixture itself |
 | `experiments/01-fixture-baseline/` | *Planned:* protocol, run metadata, representative data, analysis and figures |
 | `experiments/02-picoamp-comparison/` | *Planned:* resistive and capacitive current comparison |
 | `software/` | *Planned:* shared acquisition and analysis utilities, once multiple experiments use them |

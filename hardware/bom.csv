@@ -9,7 +9,7 @@ item,qty,description,manufacturer,mpn,supplier,supplier_pn,unit_usd,status,datas
 8,1,"Terminal block: 133.6 x 32 x 3.4 mm fiberglass plate, 2 aligned rows of 12 swaged turret posts (10.0 mm pitch, rows 22.5 mm apart), 2 aluminum 4-40 bushings (6.4 mm)",unknown,,,,,on hand,,"Mounted directly on the lid. Bias/excitation/reference networks; rated for vacuum-tube voltages. See docs/images/terminal-block-*.jpg"
 9,1,"PTFE plate 102 x 102 x 6.7 mm",,,,,,on hand,,"Removable general-purpose module; virgin PTFE"
 10,1,"Copper-clad FR-4, ~110 x 110 x 1.6 mm (cut to fit)",,,,,,on hand,,"Plane under the PTFE module only; no notches needed. Single-sided, copper facing the PTFE"
-11,1,"Triax cable, 2-lug instrument end to 3-lug fixture end",,,,,,to source,,"Match the Keithley 617 input connector"
+11,1,"Triax cable, 2-lug instrument end to 3-lug fixture end, 6 ft",unknown,,eBay,,,on hand,,"Listed as: TRB 3-Lug to TRB 2-Lug Triax Male TRX316 Triaxial Cable 6FT (A1 Circuit Code). Budget cable, no datasheet; low-noise (graphite-coated) construction not confirmed. Contact map checked by DMM. Zip-tied to the rail truss: moving it by hand gave pA-scale transients"
 12,1,"Nylon M3 standoff assortment",,,,,,on hand,,"Lid to FR-4 10 mm; FR-4 to PTFE 10 mm"
 13,1,"Nylon M3 screws and nuts, assorted lengths",,,,,,to source,,"Standoffs, PTFE corners, and accessories on the PTFE M3 grid (tapped holes: 2.5 mm drill, M3 tap)"
 14,2,"Printed side rails",,,,,,to print,,"PLA (nothing is heated). hardware/mechanical/out/print/rail-{far,near}.3mf; print on the outer face, no supports. rail-far carries the two cross beams, standing up"
