@@ -2,7 +2,18 @@
 
 A shielded, modular test fixture for low-current, charge, high-resistance and high-impedance voltage measurements with a Keithley 617.
 
-**Rev A built · electrical commissioning underway.** The fixture is assembled and connected to a 617, with HI, INNER, and the red and black jacks wired. The blue jack, BNC and terminal block are not wired yet. No leakage floor or voltage rating has been established.
+**Rev A built · electrical commissioning underway.** The fixture is assembled and connected to a 617, with HI, INNER, and the red and black jacks wired. The blue jack and BNC are not wired yet. No leakage floor or voltage rating has been established.
+
+<table>
+  <tr>
+    <td width="42%"><img src="docs/images/fixture-in-use.jpg" alt="The closed fixture on its white printed rails, standing on a Keithley 617, with red and black leads plugged in underneath"></td>
+    <td width="58%"><img src="docs/images/fixture-open-leakage-test.jpg" alt="The open fixture from above: triax at the left, white PTFE plate over the copper plane, terminal block, and the BNC, red, blue and black jacks at the right"></td>
+  </tr>
+  <tr>
+    <td><b>Closed, on the bench.</b> The fixture stands on the 617, with the voltage-source leads plugged in underneath. Zero check is on, so the display is not a measurement.</td>
+    <td><b>Open, wired for the PTFE leakage test.</b> The triax is at the left. The HI wire (upper left) and the red jack's wire (top) end separately on the PTFE plate, with no device fitted.</td>
+  </tr>
+</table>
 
 - **Measured so far:** [Experiment 00, the instrument and cable baseline](experiments/00-triax-cable-comparison/README.md). It covers the 617 alone, two triax cables, and both cables in the empty, unwired enclosure.
 - **How it is wired:** [wiring and return paths](hardware/electrical/README.md), as built, without and with a voltage source. A 1 GΩ, 2 % resistor read 0.998 to 0.999 GΩ in the closed fixture.
@@ -36,7 +47,7 @@ The device under test (DUT) sits on a removable 102 × 102 × 6.7 mm PTFE plate.
     <td colspan="2"><img src="hardware/mechanical/out/fixture-plan.png" alt="Plan view of the base, triax on the left, far wall at the top"></td>
   </tr>
   <tr>
-    <td colspan="2"><b>Plan view, from the experiment side.</b> The triax is at the left, the far wall at the top. Across the PTFE plate are the eight module turrets, the right-edge test turret, the 3 × 3 M3 accessory grid and the four corner standoffs. Then come the terminal block's 2 × 12 posts and the excitation row (BNC, red, black, blue).</td>
+    <td colspan="2"><b>Plan view, from the experiment side.</b> The triax is at the left, the far wall at the top. Across the PTFE plate are the eight module turrets, the right-edge test turret, the 3 × 3 M3 accessory grid and the four corner standoffs. Then come the terminal block's 2 × 12 posts and the excitation row: BNC, red, blue, black. The render still shows the earlier order, with black in the middle.</td>
   </tr>
 </table>
 
@@ -91,7 +102,7 @@ Most of these notes were written before the build, so some still read as plans.
 
 The aluminum shell shields the experiment. The copper plane follows INNER, which is input LO with GUARD OFF and the driven guard with GUARD ON, to control leakage paths and capacitive coupling. Keep chassis, measurement return and the inner shield individually identifiable throughout the build.
 
-The table is the full plan. So far HI, INNER, the plane, the chassis, and the red and black jacks are connected. The jacks are wired straight to the module, not through the terminal block. [Wiring and return paths](hardware/electrical/README.md) shows the as-built circuit and which bonds appear when a source is added.
+The table is the full plan. So far HI, INNER, the plane, the chassis, and the red and black jacks are connected. Each jack's wire passes one post on the terminal block on its way to the module. [Wiring and return paths](hardware/electrical/README.md) shows the as-built circuit and which bonds appear when a source is added.
 
 | Interface | Label | Connection |
 |---|---|---|

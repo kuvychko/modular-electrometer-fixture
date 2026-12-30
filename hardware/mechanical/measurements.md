@@ -25,7 +25,7 @@ On the lid, the plate and block leave about 30 mm clear at each end inside the r
 | D2 | Terminal block X range (runs across the full width, mounted directly on the lid) | ≈ +36 … +68 | +40 ... +72|
 | D3 | Triax center X (Y on the center line) | ≈ −88 | -88 |
 | D4 | HI and INNER turrets on the PTFE plate's left edge: positions along Y | decided: left-edge module turrets | |
-| D5 | Excitation connectors (3 bananas + isolated BNC, one row across Y at the right end, on the lid): center X, and order along Y | ≈ +88; BNC, red, black, blue | +88 |
+| D5 | Excitation connectors (3 bananas + isolated BNC, one row across Y at the right end, on the lid): center X, and order along Y | ≈ +88; BNC, red, black, blue | +88; built as BNC, red, blue, black from the far wall |
 | D6 | FR-4 outline X range: under the PTFE plate only (the block is on the lid) | ≈ −77 … +33 | -77 ... +33 (was +65 before the block moved to the lid) |
 | D7 | Standoff length, lid to FR-4 | ≈11 | 10 |
 | D8 | Standoff length, FR-4 to PTFE | ≈8 | 10 |

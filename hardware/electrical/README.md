@@ -2,7 +2,9 @@
 
 What is connected to what in the Rev A fixture, without and with a voltage source. Colours are the same in both diagrams.
 
-**Status, 2026-12-30.** HI, INNER, and the red and black jacks are wired. The blue jack, the BNC and the terminal block are not. The background-current runs up to that date used the first diagram or an earlier stage of it.
+**Status, 2026-12-30.** HI, INNER, and the red and black jacks are wired. Each jack's wire passes one post on the terminal block. The blue jack and the BNC are not wired. The background-current runs up to that date used the first diagram or an earlier stage of it.
+
+**Placement.** The fixture stands on top of the 617, which keeps the triax cable free of strain. It stood there for the overnight runs. The 617 gives off heat, so its warmth may add to slow drift. That has not been measured.
 
 ## Without a source
 
@@ -14,7 +16,7 @@ What is connected to what in the Rev A fixture, without and with a voltage sourc
 - **INNER and chassis meet at the 617**, through its internal 100 Ω resistor and the COM-chassis link. Inside the fixture they are separate.
 - **The braid is parked**, with both ends on the plane stud, so it connects nothing new.
 
-Both wires are 26 AWG solid with PTFE insulation, soldered at the triax and wrapped around the posts. The original layout put them on turrets at the plate's left edge.
+Both wires are 26 AWG solid with PTFE insulation, soldered at the triax and wrapped around the posts, which are the two turrets at the plate's left edge.
 
 ## With the 617's voltage source
 
@@ -22,11 +24,19 @@ Both wires are 26 AWG solid with PTFE insulation, soldered at the triax and wrap
 
 The 617's voltage source is isolated from its electrometer section. **V-source LO therefore needs a wire to INNER.** Without it there is no return path, almost no current flows, and a missing wire looks like excellent insulation. The manual's V/I diagram (figure 2-14) shows the same bond.
 
-The fixture has that bond in one place: V-source LO goes to the black jack, and one wire runs from the jack to the INNER post.
+The fixture has that bond in one place: V-source LO goes to the black jack, and one wire runs from the jack, around a terminal block post, and is soldered to the end of the INNER wire on the PTFE plate.
 
 **First check, 2026-12-30.** A 1 GΩ, 2 % resistor between the red jack's wire and the HI post read 0.9989 GΩ at ±10 V. The source values came from an earlier check of the source against the 617's own 20 V range, so this shows a complete circuit and consistent readings, not calibrated accuracy. Between HI and INNER in ohms mode, with no source, the same resistor read 0.9983 GΩ.
 
+![Open fixture with a large blue 1 GΩ resistor on the PTFE plate, next to the 617](../../docs/images/fixture-1g-voltage-source.jpg)
+
+*The 1 GΩ resistor wired for the voltage-source check, before closing the casting. Zero check is on, so the display is not a measurement.*
+
 For a leakage test, the DUT is left out and the red jack's wire ends on a post of its own.
+
+![The open fixture from above with no device: the HI wire and the red jack's wire end separately on the PTFE plate](../../docs/images/fixture-open-leakage-test.jpg)
+
+*Wired for the leakage test. The posts holding the HI wire and the red jack's wire are about 77 mm apart, and the bare wire ends about 33 mm. Both are scaled from this photo, using the 102 mm plate.*
 
 ## Which bonds exist when
 

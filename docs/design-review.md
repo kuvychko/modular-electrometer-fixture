@@ -30,7 +30,7 @@ The lid's inner retainer rib has an outline of 209.76 × 133.76 mm with 1.51 mm 
 - PTFE plate (102 × 102 as received) at X = −71 … +31, on an FR-4 plane at −77 … +33
 - terminal block at +40 … +72
 - triax at −88, with the chassis stud at (−95, −95) and the FR-4's stud tab at the near-left corner
-- the four excitation connectors (three bananas and the isolated BNC) in one row at +88, mounted on the lid
+- the four excitation connectors (three bananas and the isolated BNC) in one row at +88, mounted on the lid. From the far wall: BNC, red (BIAS), blue (AUX), black (COM). The first layout had black in the middle. Rev A was built with blue there, and the design now follows it. The three jacks are the same part, so the holes don't change
 
 The FR-4 stays well clear of the bananas, whose bodies rise about 23 mm above the lid.
 
@@ -98,9 +98,9 @@ All of the README's numbers check out:
 One addition: at 10 mV, a 100 µV source or thermoelectric offset is a 1 % error, so measure the applied voltage at the resistor with the source connected.
 
 ### As-built wiring
-The input wires are attached differently from the design. The HI and INNER wires (26 AWG solid, PTFE insulated) are wrapped around PTFE-insulated posts on the plate, not landed on the left-edge turrets. INNER goes to the plane stud first, detachable as designed, and a second wire takes it on to its post. The plane still follows INNER and the braid is parked, so the circuit is the one designed. The red jack goes straight to the module and the black jack to the INNER post, without the terminal block. The blue jack, BNC and terminal block are not wired yet.
+The HI and INNER wires (26 AWG solid, PTFE insulated) are wrapped around the two PTFE-insulated turrets at the plate's left edge, as designed, but not soldered to them. INNER goes to the plane stud first, detachable as designed, and a second wire takes it on to its post. The plane still follows INNER and the braid is parked, so the circuit is the one designed. The red jack's wire goes to the module and the black jack's to the INNER wire, each around one terminal block post on the way. The blue jack and BNC are not wired yet.
 
-The 617's voltage source is isolated from input LO. The excitation wiring therefore needs one bond from V-source LO to INNER, which the original wiring table did not mention. It is the wire from the black jack to the INNER post, with V-source LO on that jack. Remove it before switching GUARD ON. See [`hardware/electrical/README.md`](../hardware/electrical/README.md).
+The 617's voltage source is isolated from input LO. The excitation wiring therefore needs one bond from V-source LO to INNER, which the original wiring table did not mention. It is the wire from the black jack to the INNER wire on the PTFE plate, with V-source LO on that jack. Remove it before switching GUARD ON. See [`hardware/electrical/README.md`](../hardware/electrical/README.md).
 
 ## Open items
 - None for the base geometry. The FR-4 is single-sided (copper up, facing the PTFE), so there is no reverse face to connect.
