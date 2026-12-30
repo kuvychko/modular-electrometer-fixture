@@ -60,10 +60,10 @@
   // every turret, so accessory screws keep a long leakage path to the signal posts.
   "m3Grid": { "pitch": 20.0, "count": 3, "tapDrillD": 2.5, "minToTurret": 15.0 },
 
-  // Drilling jig: a printed cap over the PTFE plate. Guide holes are printed printUnder small and then
-  // sized by running the pilot drill through them. Printed top-face down (pocket up), no supports.
+  // Drilling jig: a printed cap over the PTFE plate. guideD is the modelled guide hole. It prints
+  // smaller, so the pilotD drill is a tight fit and sizes it on the way through (proven on Rev A). Printed top-face down (pocket up), no supports.
   // Four sightWindow-square windows, one in the middle of each M3 grid cell, show the plate is seated.
-  "jig": { "clearance": 0.25, "top": 8.0, "skirt": 5.0, "wall": 3.0, "pilotD": 2.0, "printUnder": 0.2,
+  "jig": { "clearance": 0.25, "top": 8.0, "skirt": 5.0, "wall": 3.0, "guideD": 1.8, "pilotD": 1.5,
            "sightWindow": 8.0, "notchW": 12.0 },
 
   // Turret press tool: a pusher held in the drill-press chuck, used as an arbor press (spindle off).

@@ -54,33 +54,41 @@ Suggested print settings: PLA, 4 perimeters, 30 % infill. Set the inserts square
 
 The plate is 102 × 102 × 6.7 mm and gets 22 through holes. Nine take Keystone 11306 turrets: the 8 module positions and a test position at the middle of the right edge. Four take the M3 standoff screws. Nine are tapped M3 for accessories (DUT clamps, electrode holders, a guard cap): a sparse 3 × 3 grid at 20 mm pitch, centred on the plate, each at least 24 mm from any turret.
 
-**The fit.** The 11306 datasheet asks for a 0.136 in (3.45 mm) hole with a 60° entry chamfer to 0.160 in (4.06 mm), for a Ø3.76 mm PTFE bushing. That is about 0.3 mm of interference. PTFE closes up slightly after it is drilled. A 3.5 mm drill is therefore the expected final size, and a #29 drill (0.136 in) is the alternative if 3.5 proves loose. A reamer is not worth buying for this. Individual 3.3, 3.4 and 3.5 mm HSS drills (or a #29) cost a few dollars each and cover every outcome.
+**What worked on Rev A.** Three twist drills did the whole plate, with no intermediate steps:
 
-**The jig.** The jig proved very effective on the Rev A plate and is well worth printing. It is a printed cap that drops over the plate with 0.25 mm clearance. Its guide holes are printed 0.2 mm undersize, so first run a 2.0 mm drill through each one by hand. That sizes the guides to the drill. The notch in the skirt marks the HI (−X) edge. The plate is square, so mark that edge on the plate as soon as the pilots are in. Four small sight windows, one in the middle of each grid cell, show that the plate is seated. The skirt is shorter than the plate, so a clamp on the jig presses the plate onto the backing board.
+| Hole | Count | Pilot, through the jig | Final drill | Then |
+|---|---:|---:|---:|---|
+| Turret (8 module + 1 test) | 9 | 1.5 mm | 3.5 mm | Light chamfer, press in the turret |
+| M3 standoff screw | 4 | 1.5 mm | 3.5 mm | Light chamfer |
+| M3 accessory grid | 9 | 1.5 mm | 2.5 mm | Light chamfer, tap M3 by hand |
+
+The turrets went in with light pressure on the drill press and sit very firmly.
+
+**The fit.** The 11306 datasheet asks for a 0.136 in (3.45 mm) hole with a 60° entry chamfer to 0.160 in (4.06 mm), for a Ø3.76 mm PTFE bushing. That is about 0.3 mm of interference. PTFE closes up slightly after it is drilled, so a 3.5 mm drill suits it. No reamer or in-between drill sizes are needed. If a turret is loose in your plate, try a #29 drill (0.136 in) for the remaining holes.
+
+**The jig.** The jig proved very effective on the Rev A plate and is well worth printing. It is a printed cap that drops over the plate with 0.25 mm clearance. Its guide holes are 1.8 mm in the model, but they print smaller, so a 1.5 mm drill is a tight fit. That is what you want from a guide. On Rev A the drill went straight through and shaved off a little PLA as it sized each one. Clear any PLA shavings off the plate before opening the holes. The notch in the skirt marks the HI (−X) edge. The plate is square, so mark that edge on the plate as soon as the pilots are in. Four small sight windows, one in the middle of each grid cell, show that the plate is seated. The skirt is shorter than the plate, so a clamp on the jig presses the plate onto the backing board.
 
 **Steps.**
 
 1. Clamp the plate with the jig on top to a scrap wood or MDF backing board. The backing board stops the exit side from tearing.
-2. Drill all 22 pilots at 2.0 mm through the jig. Use a sharp HSS drill at about 1500–2500 rpm with light feed. Peck every 2–3 mm to clear the ribbons, and don't let it heat up. Remove the jig and mark the HI edge.
-3. Open the test hole (right edge, middle) in steps: 2.0 → 3.0 → 3.3. Each pilot centres the next drill. Wait a few minutes for the PTFE to recover. Then try drill shanks in the hole as plug gauges.
-4. Chamfer the entry lightly, about 4 mm across. A countersink or a 6 mm drill turned by hand both work.
-5. Press in a spare turret, straight, with the drill press and the turret press tool (below). A good fit takes a firm press, seats the flange flat, and won't turn or pull out under finger force.
-   - Won't start, or shaves the bushing: open the hole to 3.4, then 3.5, and retest each time with a fresh spare turret. There are 7 spares.
-   - Good: that drill is the final size.
-   - Loose: the next smaller drill is the final size, and the test position stays as a spare.
-6. Drill the 8 module turret holes in the same steps up to the final size, and chamfer each one.
-7. Open the 4 standoff holes to 3.5 mm. That is generous clearance for M3 on purpose: it absorbs the hand-drilled FR-4 standoff positions, lets later modules fit the same standoffs, and leaves room for PTFE's much larger thermal expansion. Fit a washer about Ø7 (nylon or metal) under each screw head, so the head does not creep into the soft PTFE, and tighten by hand only.
-8. Open the 9 grid holes to 2.5 mm and tap them M3 right through. Do it by hand, with the tap held in a pin vise. This was the easiest way on the Rev A plate, and it needs no jig. Back the tap out often to clear the soft swarf. Only the test turret is in the plate at this point, 24 mm from the nearest grid hole.
-9. Deburr, clean with isopropanol, and handle the plate with gloves from here on.
+2. Drill all 22 pilots at 1.5 mm through the jig. Use a sharp HSS drill with light feed. Lift it often to clear the ribbons, and don't let it heat up. Remove the jig and mark the HI edge.
+3. Open the 9 turret holes and the 4 standoff holes to 3.5 mm. The pilot centres the drill. At the standoffs, 3.5 mm is generous clearance for M3 on purpose: it absorbs the hand-drilled FR-4 standoff positions, lets later modules fit the same standoffs, and leaves room for PTFE's much larger thermal expansion.
+4. Open the 9 grid holes to 2.5 mm.
+5. Chamfer every hole lightly with a chamfering tool. About 4 mm across is right for the turrets.
+6. Tap the 9 grid holes M3 right through, by hand, with the tap held in a pin vise. This was the easiest way on the Rev A plate, and it needs no jig. Back the tap out often to clear the soft swarf.
+7. Press in the turrets with the drill press and the turret press tool (below), starting with the test position at the middle of the right edge. A good fit goes in under light, steady pressure, seats the flange flat, and won't turn or pull out under finger force. If the first one is right, press in the rest.
+8. Deburr, clean with isopropanol, and handle the plate with gloves from here on.
 
-**The press tool.** The press tool turns the drill press into a small arbor press. It is a Ø16 × 20 mm body with a Ø10 × 25 mm shank on top. A blind Ø3 × 9 mm bore in the tip swallows the turret's pin (Ø2.36 discs, 7.37 mm tall), so the flat tip pushes only on the PTFE flange, never on the brass pin. Grip the shank in the chuck with the body's shoulder hard against the chuck nose. The press force then goes through the shoulder into the chuck, not through the jaws' grip. The Ø16 body clears neighbouring turrets that are already pressed in.
+At assembly, fit a washer about Ø7 (nylon or metal) under each standoff screw head, so the head does not creep into the soft PTFE, and tighten by hand only.
+
+On a different plate, or with a different drill, drill and fit only the test position first. There is no undoing an oversize hole, and the test position can be spared.
+
+**The press tool.** The press tool turns the drill press into a small arbor press. It worked very well on Rev A: light pressure gave an excellent, firm fit. It is a Ø16 × 20 mm body with a Ø10 × 25 mm shank on top. A blind Ø3 × 9 mm bore in the tip swallows the turret's pin (Ø2.36 discs, 7.37 mm tall), so the flat tip pushes only on the PTFE flange, never on the brass pin. Grip the shank in the chuck with the body's shoulder hard against the chuck nose. The press force then goes through the shoulder into the chuck, not through the jaws' grip. The Ø16 body clears neighbouring turrets that are already pressed in.
 
 1. Unplug the drill press, or at least lock the switch off. The quill is only a lever here.
 2. Lay the plate on a flat board on the table, flange side up, and start the turret in its chamfered hole by hand.
 3. Lower the quill until the pin enters the bore. Then slide the plate until the tool and turret line up, and the turret stands straight.
-4. Press with a slow, steady pull until the flange sits flat on the plate. The flange is the stop: don't keep leaning on it afterwards.
-
-If you only have half-millimetre drill steps (2.0, 3.0, 3.5), go straight from 3.0 to 3.5 at step 3. A 3.0 mm hole is far too tight for the 3.76 mm bushing.
+4. Press with a slow, light, steady pull until the flange sits flat on the plate. The flange is the stop: don't keep leaning on it afterwards.
 
 **Using the M3 grid.** PTFE threads are soft and creep under load. Prefer nylon or PEEK screws, tightened by fingers only, for light accessories. Metal screws are fine for an accessory that is meant to be at a defined potential, but keep their tips from reaching more than about 3 mm below the plate: the copper plane is 10 mm under it. Keep accessory hardware away from the HI turrets unless it is part of the experiment.
 

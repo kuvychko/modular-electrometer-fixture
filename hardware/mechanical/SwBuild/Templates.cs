@@ -106,11 +106,11 @@ static class Templates
             foreach (var (bold, text) in new (bool, string)[]
             {
                 (true, "Drill steps (all through, peck every 2-3 mm, backing board under the plate)"),
-                (false, $"T, TEST  Keystone 11306 turret: Ø{p.Jig.PilotD} > 3.0 > 3.3 > 3.4 > {tu.HoleD}; final size set by the TEST hole."),
+                (false, $"T, TEST  Keystone 11306 turret: Ø{p.Jig.PilotD} > {tu.HoleD}, light chamfer, then press in with light pressure."),
                 (false, $"              Datasheet hole Ø3.45 (#29, 0.136 in), 60° entry chamfer to Ø4.06. Chamfer each about 4 mm across."),
-                (false, $"SO       M3 standoff clearance: Ø{p.Jig.PilotD} > 3.0 > {t.HoleD}. Generous on purpose. Ø7 washer under each head, hand-tight."),
-                (false, $"M3       Accessory grid: Ø{p.Jig.PilotD} > {p.M3Grid.TapDrillD} tap drill, then tap M3 right through."),
-                (false, "Drill and fit the TEST hole first; the others follow once its fit is right."),
+                (false, $"SO       M3 standoff clearance: Ø{p.Jig.PilotD} > {t.HoleD}, light chamfer. Generous on purpose. Ø7 washer under each head, hand-tight."),
+                (false, $"M3       Accessory grid: Ø{p.Jig.PilotD} > {p.M3Grid.TapDrillD} tap drill, light chamfer, then tap M3 right through."),
+                (false, "Used on Rev A with a firm fit. On a different plate, drill and fit the TEST hole first."),
             })
             { pg.Text(tx, y, 6, text, bold: bold); y -= row; }
         }

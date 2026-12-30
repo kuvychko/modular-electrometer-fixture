@@ -21,7 +21,7 @@ public sealed record StandoffP(double D, double ScrewHoleD);
 public sealed record PtfeP(double X0, double X1, double Width, double Thickness, double Standoff, double HolePattern, double HoleD);
 public sealed record TurretP(double FlangeD, double FlangeH, double PinD, double PinH, double BushingD, double BushingL, double HoleD);
 public sealed record PressToolP(double BoreD, double BoreDepth, double BodyD, double BodyL, double ShankD, double ShankL);
-public sealed record JigP(double Clearance, double Top, double Skirt, double Wall, double PilotD, double PrintUnder, double SightWindow, double NotchW);
+public sealed record JigP(double Clearance, double Top, double Skirt, double Wall, double GuideD, double PilotD, double SightWindow, double NotchW);
 public sealed record M3GridP(double Pitch, int Count, double TapDrillD, double MinToTurret);
 public sealed record BlockP(double X0, double X1, double Length, double Thickness,
     double BushingD, double BushingH, double BushingFromEnd, double ScrewHoleD,

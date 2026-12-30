@@ -149,9 +149,9 @@ static class Parts
             .Box(cx - ox, yc - ox, cx + ox, yc + ox, L.PtfeZ1, jt)
             .Ring(cx - ox, yc - ox, cx + ox, yc + ox, j.Wall, L.PtfeZ1 - j.Skirt, L.PtfeZ1)
             .CutBox(cx - ox - 1, yc - j.NotchW / 2, cx - hx + 0.01, yc + j.NotchW / 2, L.PtfeZ1 - j.Skirt, L.PtfeZ1);
-        foreach (var (x, y, _) in L.TurretHoles()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
-        foreach (var (x, y) in L.UpperStandoffs()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
-        foreach (var (x, y) in L.M3Holes()) jig.CutCyl(x, y, j.PilotD - j.PrintUnder, L.PtfeZ1, jt);
+        foreach (var (x, y, _) in L.TurretHoles()) jig.CutCyl(x, y, j.GuideD, L.PtfeZ1, jt);
+        foreach (var (x, y) in L.UpperStandoffs()) jig.CutCyl(x, y, j.GuideD, L.PtfeZ1, jt);
+        foreach (var (x, y) in L.M3Holes()) jig.CutCyl(x, y, j.GuideD, L.PtfeZ1, jt);
         double sw = j.SightWindow / 2;
         foreach (var (x, y) in L.JigWindows()) jig.CutBox(x - sw, y - sw, x + sw, y + sw, L.PtfeZ1, jt);
         yield return new("ptfe-drill-jig", jig, Pla, Print: true, Assemble: false);

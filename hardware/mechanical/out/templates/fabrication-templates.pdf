@@ -663,13 +663,13 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
 endobj
 11 0 obj
-<< /Length 22164 >>
+<< /Length 22207 >>
 stream
 0.283 w 0 G 0 g
 [] 0 d
 BT /F2 11 Tf 28.346 583.654 Td (PTFE PLATE - FLANGE SIDE UP - 1:1 - hole reference) Tj ET
 BT /F1 7 Tf 28.346 569.48 Td (HI edge LEFT, far wall at the TOP. The plate is used as received \(102 x 102 x 6.7\): lay it on the heavy outline, nothing to cut.) Tj ET
-BT /F1 7 Tf 28.346 558.142 Td (The jig drills every pilot at Ø2 first. Without the jig, centre-punch through this sheet instead. Full steps: hardware/mechanical/README.md.) Tj ET
+BT /F1 7 Tf 28.346 558.142 Td (The jig drills every pilot at Ø1.5 first. Without the jig, centre-punch through this sheet instead. Full steps: hardware/mechanical/README.md.) Tj ET
 0.85 w 0 G 0 g
 [] 0 d
 28.346 19.843 m 311.811 19.843 l S
@@ -1053,11 +1053,11 @@ BT /F1 6 Tf 520.724 272.409 Td (-20.0) Tj ET
 BT /F1 6 Tf 566.079 272.409 Td (71.0) Tj ET
 BT /F1 6 Tf 617.102 272.409 Td (71.0) Tj ET
 BT /F2 6 Tf 390.331 255.685 Td (Drill steps \(all through, peck every 2-3 mm, backing board under the plate\)) Tj ET
-BT /F1 6 Tf 390.331 244.63 Td (T, TEST  Keystone 11306 turret: Ø2 > 3.0 > 3.3 > 3.4 > 3.5; final size set by the TEST hole.) Tj ET
+BT /F1 6 Tf 390.331 244.63 Td (T, TEST  Keystone 11306 turret: Ø1.5 > 3.5, light chamfer, then press in with light pressure.) Tj ET
 BT /F1 6 Tf 390.331 233.575 Td (              Datasheet hole Ø3.45 \(#29, 0.136 in\), 60° entry chamfer to Ø4.06. Chamfer each about 4 mm across.) Tj ET
-BT /F1 6 Tf 390.331 222.52 Td (SO       M3 standoff clearance: Ø2 > 3.0 > 3.5. Generous on purpose. Ø7 washer under each head, hand-tight.) Tj ET
-BT /F1 6 Tf 390.331 211.465 Td (M3       Accessory grid: Ø2 > 2.5 tap drill, then tap M3 right through.) Tj ET
-BT /F1 6 Tf 390.331 200.409 Td (Drill and fit the TEST hole first; the others follow once its fit is right.) Tj ET
+BT /F1 6 Tf 390.331 222.52 Td (SO       M3 standoff clearance: Ø1.5 > 3.5, light chamfer. Generous on purpose. Ø7 washer under each head, hand-tight.) Tj ET
+BT /F1 6 Tf 390.331 211.465 Td (M3       Accessory grid: Ø1.5 > 2.5 tap drill, light chamfer, then tap M3 right through.) Tj ET
+BT /F1 6 Tf 390.331 200.409 Td (Used on Rev A with a firm fit. On a different plate, drill and fit the TEST hole first.) Tj ET
 endstream
 endobj
 12 0 obj
@@ -1326,11 +1326,11 @@ xref
 0000043175 00000 n 
 0000050901 00000 n 
 0000051038 00000 n 
-0000073255 00000 n 
-0000073393 00000 n 
-0000085548 00000 n 
+0000073298 00000 n 
+0000073436 00000 n 
+0000085591 00000 n 
 trailer
 << /Size 15 /Root 1 0 R >>
 startxref
-85686
+85729
 %%EOF
