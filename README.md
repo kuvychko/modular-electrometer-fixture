@@ -15,7 +15,7 @@ A shielded, modular test fixture for low-current, charge, high-resistance and hi
   </tr>
 </table>
 
-- **Measured so far:** [Experiment 00, the instrument and cable baseline](experiments/00-triax-cable-comparison/README.md). It covers the 617 alone, two triax cables, and both cables in the empty, unwired enclosure.
+- **Measured so far:** [Experiment 00, the instrument and cable baseline](experiments/00-triax-cable-comparison/README.md). It covers the 617 alone, two triax cables, and both cables in the empty, unwired enclosure. The better cable, a Belden 9222 with its faulty end cut off, adds no detectable offset and is as quiet as the 617.
 - **How it is wired:** [wiring and return paths](hardware/electrical/README.md), as built, without and with a voltage source. A 1 GΩ, 2 % resistor read 0.998 to 0.999 GΩ in the closed fixture.
 - **Next:** leakage across the PTFE at ±10 V.
 

@@ -19,6 +19,7 @@ SERIES = {
     "budget_cable_capped": ("Budget cable", "#f47230"),
     "belden_cable_plugs": ("Belden cable, original plugs", "#00b894"),
     "belden_cable_cut": ("Belden cable, plugs cut off, cleaned", "#f2a600"),
+    "belden_cable_trimmed_repeat": ("Belden cable, split end cut off", "#8a4fd3"),
 }
 plt.rcParams.update(
     {
@@ -69,18 +70,19 @@ def current():
     for run, (_, colour) in SERIES.items():
         pts = [(h, i) for h, i in zip(*data[run], strict=True) if h <= 12]
         top.plot(*zip(*pts, strict=True), color=colour)
-        if not run.startswith("belden"):
+        if run not in ("belden_cable_plugs", "belden_cable_cut"):
             low.plot(*zip(*pts, strict=True), color=colour)
     top.set(ylim=(0, 500), ylabel="Current, fA")
     low.set(ylim=(0, 20), xlim=(0, 12), ylabel="Current, fA", xlabel="Hours since the run started")
     low.set_yticks([0, 5, 10, 15, 20])
-    title(top, "The quieter Belden cable carries a large offset")
-    title(low, "Zoomed in: the budget cable stays near the 617's own reading")
+    title(top, "The Belden cable's offset went away with its split end")
+    title(low, "Zoomed in: both cables stay near the 617's own reading")
     label(top, 7.0, 275, "Belden cable, plugs cut off, cleaned")
     label(top, 7.0, 175, "Belden cable, original plugs")
-    label(top, 7.0, 26, "Budget cable and 617 alone")
+    label(top, 4.6, 26, "Belden cable with split end cut off, budget cable, 617 alone")
     label(low, 4.3, 13.2, "617 alone")
-    label(low, 4.3, 7.0, "Budget cable")
+    label(low, 9.9, 15.2, "Budget cable", ha="right")
+    label(low, 2.2, 7.3, "Belden cable, split end cut off")
     save(fig, "current.png")
 
 
@@ -102,9 +104,10 @@ def allan():
     ax.set_xticks(list(ticks), list(ticks.values()))
     ax.set_yticks([0.05, 0.1, 0.5, 1, 5, 10], ["0.05", "0.1", "0.5", "1", "5", "10"])
     ax.minorticks_off()
-    ax.set_xlim(4, 11000)
-    title(ax, "In a quiet spell, the budget cable averages down to about 0.1 fA")
-    label(ax, 33, 0.066, "617 alone")
+    ax.set(xlim=(4, 11000), ylim=(0.025, 15))
+    title(ax, "Without its split end, the Belden cable is nearly as quiet as the 617")
+    label(ax, 1300, 0.031, "617 alone", ha="center")
+    label(ax, 6.5, 0.085, "Belden cable,\nsplit end cut off", va="center")
     label(ax, 14, 3.1, "Budget cable")
     label(ax, 4100, 0.63, "whole run, with bursts", va="center", ha="center")
     label(ax, 660, 0.36, "quiet hours only", va="center")
@@ -116,13 +119,15 @@ def allan():
 def voltage():
     data = load("voltage.csv", "elapsed_s", "voltage_mV")
     fig, ax = plt.subplots(figsize=(8, 4.2), layout="constrained")
-    for run in ("budget_cable_capped", "belden_cable_cut"):
+    for run in ("budget_cable_capped", "belden_cable_cut", "belden_cable_trimmed"):
         t, v = data[run]
-        ax.plot([s / 60 for s in t], v, color=SERIES[run][1])
+        colour = SERIES.get(run, SERIES["belden_cable_trimmed_repeat"])[1]
+        ax.plot([s / 60 for s in t], v, color=colour)
     ax.set(xlim=(0, 30), ylim=(0, 800), xlabel="Minutes since zero check was released", ylabel="Voltage, mV")
-    title(ax, "Left open, the Belden cable charges itself towards 0.76 V")
+    title(ax, "Left open, the Belden cable charged itself towards 0.76 V, until its end was cut off")
     label(ax, 13.5, 560, "Belden cable, plugs cut off, cleaned")
-    label(ax, 10.4, 58, "Budget cable (10 min run)")
+    label(ax, 10.4, 92, "Belden cable, split end cut off (10 min run)")
+    label(ax, 10.4, 44, "Budget cable (10 min run)")
     save(fig, "voltage.png")
 
 
